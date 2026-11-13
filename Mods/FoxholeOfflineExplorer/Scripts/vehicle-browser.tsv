@@ -1,0 +1,169 @@
+1	V-1 Tzykalia	AircraftBomberC	Colonial	Planes	4563563558	256	256	5
+2	Tulka P4 Welkinrive	AircraftBomberW	Warden	Planes	4612363302	256	256	5
+3	Mergo-4 “Myrmidon”	AircraftDiveC	Colonial	Planes	0	0	0	0
+4	Toxot-902 “Blind Silver”	AircraftFighterC	Colonial	Planes	4370803752	256	256	5
+5	Luminary Mk. II Harbinger	AircraftFighterW	Warden	Planes	4382207016	256	256	5
+6	V-5b Pegasus	AircraftParatrooperC	Colonial	Planes	4690598960	256	256	5
+7	Rinnspeir Mk. I Zealot	AircraftParatrooperW	Warden	Planes	4386415664	256	256	5
+8	A51 Venti “Daedalus”	AircraftScoutC	Colonial	Planes	4456973348	256	256	5
+9	Luminary Mk. IV Herald	AircraftScoutW	Warden	Planes	4427699236	256	256	5
+10	M925 Austringer Man-O-War	AircraftTorpedoW	Warden	Planes	4492346408	256	256	5
+11	Tulka I1.9 White Raven	AircraftWaterW	Warden	Planes	4500710436	256	256	5
+12	R-12 - “Salus” Ambulance	AmbulanceC	Colonial	Other	7081550866	256	256	5
+13	R-12b - “Salva” Flame Truck	AmbulanceFlameC	Colonial	Other	7095022622	256	256	5
+14	Dunne Dousing Engine 3r	AmbulanceFlameW	Warden	Other	7111836702	256	256	5
+15	Dunne Responder 3e	AmbulanceW	Warden	Other	7114152984	256	256	5
+16	O’Brien V.101 Freeman	ArmoredCar2LargeW	Warden	Tanks	4797418558	256	256	5
+17	O’Brien v.200 Squire	ArmoredCar2MultiW	Warden	Tanks	4758862890	256	256	5
+18	O’Brien V.190 Knave	ArmoredCar2TwinW	Warden	Tanks	4763907110	256	256	5
+19	O’Brien V.113 Gravekeeper	ArmoredCarATW	Warden	Tanks	4766954544	256	256	5
+20	T3 “Xiphos”	ArmoredCarC	Colonial	Tanks	4742048810	256	256	5
+21	O’Brien V.130 Wild Jack	ArmoredCarFlameW	Warden	Tanks	4781456442	256	256	5
+22	O’Brien V.121 Highlander	ArmoredCarMobilityW	Warden	Tanks	4781995072	256	256	5
+23	T5 “Percutio”	ArmoredCarOffensiveC	Colonial	Tanks	4796238910	256	256	5
+24	T8 “Gemini”	ArmoredCarTwinC	Colonial	Tanks	4811459630	256	256	5
+25	O’Brien V.110	ArmoredCarW	Warden	Tanks	4747197488	256	256	5
+26	BMS - Aquatipper	Barge	Neutral	Boats	7942007840	256	256	5
+27	Lance-25 “Hasta”	BattleTankATC	Colonial	Tanks	4843193378	256	256	5
+28	Flood Juggernaut Mk. VII	BattleTankDefensiveW	Warden	Tanks	4879178818	256	256	5
+29	Lance-46 “Sarissa”	BattleTankHeavyArtilleryC	Colonial	Tanks	4890412090	256	256	5
+30	Flood Mk. IX Stain	BattleTankHeavyArtilleryW	Warden	Tanks	4919231546	256	256	5
+31	Flood Mk. I	BattleTankW	Warden	Tanks	4862598170	256	256	5
+32	Blumfield LK205	Bicycle	Neutral	Other	10138084398	256	256	5
+33	R-15 - “Chariot”	BusC	Colonial	Other	7120974862	256	256	5
+34	Dunne Caravaner 2f	BusW	Warden	Other	7128587284	256	256	5
+35	BMS - Universal Assembly Rig	Construction	Neutral	Other	1374972974	256	256	5
+36	BMS - Fabricator	ConstructionUtility	Neutral	Other	7144782910	256	256	5
+37	BMS - Class 2 Mobile Auto-Crane	Crane	Neutral	Other	1381415968	256	256	5
+38	Noble Firebrand Mk. XVII	DestroyerTankFlameW	Warden	Tanks	4951788590	256	256	5
+39	GA6 “Cestus”	FieldAT2C	Colonial	Field Guns	4973507610	256	256	5
+40	Duncan’s Coin 14.5mm	FieldAT2W	Warden	Field Guns	4976970778	256	256	5
+41	AA-2 "Battering Ram"	FieldATC	Colonial	Field Guns	4978074678	256	256	5
+42	Balfour Rampart 68mm	FieldATDamageW	Warden	Field Guns	4983952434	256	256	5
+43	Collins Cannon 68mm	FieldATW	Warden	Field Guns	4985611318	256	256	5
+44	40-45 “Smelter”	FieldCannonDamageC	Colonial	Field Guns	4988820522	256	256	5
+45	Balfour Wolfhound 40mm	FieldCannonW	Warden	Field Guns	4990608430	256	256	5
+46	G40 “Sagittarii”	FieldMGC	Colonial	Field Guns	4965444638	256	256	5
+47	Swallowtail 988/127-2	FieldMGW	Warden	Field Guns	5008423972	256	256	5
+48	30-250 “Tisiphone” Field Cannon	FieldMortarC	Colonial	Field Guns	5021695008	256	256	5
+49	Balfour Falconer 250mm	FieldMortarW	Warden	Field Guns	5014058016	256	256	5
+50	BMS - Packmule Flatbed	FlatbedTruck	Neutral	Other	7951291438	256	256	5
+51	BMS - Ironship	Freighter	Neutral	Boats	7985650726	256	256	5
+52	Das Krokodil by VAC	FreighterLight	Neutral	Boats	6928518194	256	256	5
+53	Type B - “Lucian”	Gunboat2C	Colonial	Boats	5089952875	256	256	5
+54	81f-f Ronan Blackguard	Gunboat2W	Warden	Boats	5146510362	256	256	5
+55	Type C - “Charon”	GunboatC	Colonial	Boats	5113578528	256	256	5
+56	74b-1 Ronan Gunship	GunboatW	Warden	Boats	5185354776	256	256	5
+57	HH-d “Peltast”	HalfTrackArtilleryC	Colonial	Tanks	5199086638	256	256	5
+58	HH-a “Javelin”	HalfTrackC	Colonial	Tanks	5191040046	256	256	5
+59	HH-b “Hoplite”	HalfTrackDefensiveC	Colonial	Tanks	5201419330	256	256	5
+60	Niska Mk. II Blinder	HalfTrackOffensiveW	Warden	Tanks	5224424512	256	256	5
+61	Niska Mk. III Scar Twin	HalfTrackTwinW	Warden	Tanks	5230066709	256	256	5
+62	Niska Mk. I Gun Motor Carriage	HalfTrackW	Warden	Tanks	5218880558	256	256	5
+63	Niska-Rycker Mk. IX Skycaller	HalftrackMultiW	Warden	Tanks	5215554598	256	256	5
+64	BMS - Scrap Hauler	Harvester	Neutral	Other	7999075346	256	256	5
+65	AU-A150 Taurine Rigger	HeavyTruckC	Colonial	Other	5252095020	256	256	5
+66	Cnute Cliffwrest	HeavyTruckW	Warden	Other	5277584432	256	256	5
+67	AB-8 “Acheron”	LandingCraftC	Colonial	Boats	5278237742	256	256	5
+68	AB-11 “Doru”	LandingCraftOffensiveC	Colonial	Boats	5288666176	256	256	5
+69	Mulloy LPC	LandingCraftW	Warden	Boats	9225829428	256	256	5
+70	Interceptor PA-12	LandingShipC	Colonial	Boats	5333005344	256	256	5
+71	MacConmara Shorerunner	LandingShipW	Warden	Boats	5362367520	256	256	5
+72	BMS - Overseer Sky-Hauler	LargeCrane	Neutral	Trains	1889145939	256	256	5
+73	945g “Stygian Bolt”	LargeFieldATC	Colonial	Field Guns	5031027813	100	100	5
+74	Balfour Stockade 75mm	LargeFieldCannonW	Warden	Field Guns	5038732330	256	256	5
+75	120-68 “Koronides” Field Gun	LargeFieldLightArtilleryC	Colonial	Field Guns	4030688312	256	256	5
+76	40-250 “Alekto” Heavy Cannon	LargeFieldMortarC	Colonial	Field Guns	5042246698	256	256	5
+77	Rycker 4/3-F Wasp Nest	LargeFieldMultiW	Warden	Field Guns	5049668646	256	256	5
+78	Poseidon	LargeShipAircraftC	Colonial	Boats	6193196133	256	256	5
+79	Mercy	LargeShipBattleshipAircraftW	Warden	Boats	5682402368	256	256	5
+80	Titan	LargeShipBattleshipC	Colonial	Boats	5886802992	256	256	5
+81	Callahan	LargeShipBattleshipW	Warden	Boats	5991320624	256	256	5
+82	Conqueror	LargeShipDestroyerC	Colonial	Boats	6067401774	256	256	5
+83	Blacksteele	LargeShipDestroyerW	Warden	Boats	6414081070	256	256	5
+84	BMS - Bowhead	LargeShipResourceShip	Neutral	Boats	6671543338	256	256	5
+85	BMS - Bluefin	LargeShipStorageShip	Neutral	Boats	6725940272	256	256	5
+86	AC-b “Trident”	LargeShipSubmarineC	Colonial	Boats	6832135211	256	256	5
+87	Nakki	LargeShipSubmarineW	Warden	Boats	6896098350	256	256	5
+88	K-81e “Sombre”	LightBoatInfantryC	Colonial	Boats	6950386732	256	256	5
+89	68A-4 Ronan Fathomer	LightBoatInfantryW	Warden	Boats	6984555645	256	256	5
+90	HC-2 “Scorpion”	LightTank2InfantryC	Colonial	Tanks	7409665084	256	256	5
+91	Devitt-Caine Mk. IV MMR	LightTankArtilleryW	Warden	Tanks	7010274346	256	256	5
+92	H-5 "Hatchet"	LightTankC	Colonial	Tanks	6987719793	128	128	5
+93	Devitt Ironhide Mk. IV	LightTankDefensiveW	Warden	Tanks	7017860160	256	256	5
+94	H-19 “Vulcan”	LightTankFlameC	Colonial	Tanks	7046464550	256	256	5
+95	H-8 “Kranesca”	LightTankMobilityC	Colonial	Tanks	7057108030	256	256	5
+96	H-10 “Pelekys”	LightTankOffensiveC	Colonial	Tanks	7065869372	256	256	5
+97	Devitt Mk. III	LightTankW	Warden	Tanks	6995844142	256	256	5
+98	Centurion MV-2	Mech	Colonial	Tanks	4031228948	256	256	5
+99	Herne QMW 1a Scourge Hunter	MechW	Warden	Tanks	7169283104	256	256	5
+100	Strider	MediumBoatC	Colonial	Boats	7204408350	256	256	5
+101	Rinnspeir Ornitier-Class Gunship	MediumBoatW	Warden	Boats	7248360559	256	256	5
+102	86K-a “Bardiche”	MediumTank2C	Colonial	Tanks	0	0	0	0
+103	Gallagher Thornfall Mk. VI	MediumTank2IndirectW	Warden	Tanks	0	0	0	0
+104	Gallagher Highwayman Mk. III	MediumTank2MultiW	Warden	Tanks	7298282605	256	256	5
+105	Gallagher Outlaw Mk. II	MediumTank2RangeW	Warden	Tanks	0	0	0	0
+106	86K-c “Ranseur”	MediumTank2TwinC	Colonial	Tanks	7305593977	256	256	5
+107	Gallagher Brigand Mk. I	MediumTank2W	Warden	Tanks	7310801952	256	256	5
+108	90T-v “Nemesis”	MediumTank3C	Colonial	Tanks	7319155812	256	256	5
+109	Silverhand Lordscar - Mk. X	MediumTankATW	Warden	Tanks	7331472418	256	256	5
+110	85K-b “Falchion”	MediumTankC	Colonial	Tanks	7338404908	256	256	5
+111	85V-g "Talos"	MediumTankLargeC	Colonial	Tanks	0	0	0	0
+112	85K-a “Spatha”	MediumTankOffensiveC	Colonial	Tanks	7370894390	256	256	5
+113	Silverhand Chieftain - Mk. VI	MediumTankSiegeW	Warden	Tanks	7376845878	256	256	5
+114	Bellweather by VAC	MineBoat	Neutral	Boats	7396938776	256	256	5
+115	HC-7 "Ballista"	MortarTankC	Colonial	Tanks	7411319850	256	256	5
+116	BMS - Grouper	Motorboat	Neutral	Boats	2030726162	256	256	5
+117	03MM “Caster”	MotorcycleC	Colonial	Other	962675754	256	256	5
+118	00MS “Stinger”	MotorcycleOffensiveC	Colonial	Other	7420666940	256	256	5
+119	Kivela Power Wheel 80-1	MotorcycleW	Warden	Other	9235516446	256	256	5
+120	Player Imposter	PlayerImposter	Neutral	Other	1174393881	256	256	5
+121	Heavy Infantry Carrier	RelicAPC	Neutral	Tanks	962765840	256	256	5
+122	Armoured Fighting Tractor	RelicArmouredCar	Neutral	Other	4079420470	256	256	5
+123	Storm Tank	RelicLightTank	Neutral	Tanks	4079991858	256	256	5
+124	PL-1 “Phalanx”	RelicMediumTank	Neutral	Tanks	4086068292	256	256	5
+125	Staff Car	RelicScoutVehicle	Neutral	Other	4094356518	256	256	5
+126	Repurposed Truck	RelicTruck	Neutral	Other	4097602602	256	256	5
+127	King Jester Mk. I-1	ScoutTankMultiW	Warden	Tanks	7631496297	256	256	5
+128	King Gallant Mk. II	ScoutTankOffensiveW	Warden	Tanks	7638918257	100	100	5
+129	King Spire Mk. I	ScoutTankW	Warden	Tanks	7634787356	256	256	5
+130	UV-05a “Argonaut”	ScoutVehicleMobilityC	Colonial	Other	8007294014	256	256	5
+131	UV-24 “Icarus”	ScoutVehicleOffensiveC	Colonial	Other	7652133952	256	256	5
+132	Drummond Spitfire 100d	ScoutVehicleOffensiveW	Warden	Other	7661360198	256	256	5
+133	UV-5c “Odyssey”	ScoutVehicleUtilityC	Colonial	Other	7664899134	256	256	5
+134	Drummond Loscann 55c	ScoutVehicleUtilityW	Warden	Other	7669195848	256	256	5
+135	Drummond 100a	ScoutVehicleW	Warden	Other	7657784372	256	256	5
+136	BMS Mineseeker	SmallTrainEngine	Neutral	Trains	7428619318	256	256	5
+137	BMS Tinderbox	SmallTrainLiquid	Neutral	Trains	7437454390	256	256	5
+138	BMS Linerunner	SmallTrainMaterial	Neutral	Trains	7438335038	256	256	5
+139	BMS Railtruck	SmallTrainResource	Neutral	Trains	7439334464	256	256	5
+140	BMS Stowheel	SmallTrainShipping	Neutral	Trains	7443276862	256	256	5
+141	O-75b "Ares"	SuperTankC	Colonial	Tanks	7680961570	256	256	5
+142	Cullen Predator Mk. III	SuperTankW	Warden	Tanks	7699868714	256	256	5
+143	T12 “Actaeon” Tankette	TanketteC	Colonial	Tanks	7708531752	256	256	5
+144	T14 “Vesta” Tankette	TanketteFlameC	Colonial	Tanks	7721458724	256	256	5
+145	T13 “Deioneus” Rocket Battery	TanketteMultiC	Colonial	Tanks	7726009380	256	256	5
+146	T20 “Ixion” Tankette	TanketteOffensiveC	Colonial	Tanks	7726754874	256	256	5
+147	Rooster - Lamploader	TrailerLiquid	Neutral	Other	7736509470	256	256	5
+148	Rooster - Tumblebox	TrailerMaterial	Neutral	Other	7737027622	256	256	5
+149	Rooster - Junkwagon	TrailerResource	Neutral	Other	7737431078	256	256	5
+150	BMS Roadhouse	TrainCaboose	Neutral	Trains	7475760228	256	256	5
+151	BMS Rockhold	TrainCoal	Neutral	Trains	7492135982	256	256	5
+152	Aegis Steelbreaker K5a	TrainCombatCarC	Colonial	Trains	7509390378	256	256	5
+153	O’Brien Warsmith v.215	TrainCombatCarW	Warden	Trains	7526540330	256	256	5
+154	BMS Black Bolt	TrainEngine	Neutral	Trains	7538566188	256	256	5
+155	BMS Longrider	TrainFlatbed	Neutral	Trains	7541214246	256	256	5
+156	BMS Bloodtender	TrainHospital	Neutral	Trains	7605818407	256	256	5
+157	BMS Holdout	TrainInfantry	Neutral	Trains	7609377836	256	256	5
+158	Tempest Cannon RA-2	TrainLRArtillery	Neutral	Trains	7609642038	256	256	5
+159	R-1 Hauler	TruckC	Colonial	Other	7738864672	256	256	5
+160	Dunne Leatherback 2a	TruckDefensiveW	Warden	Other	7743880230	256	256	5
+161	RR-3 “Stolon” Tanker	TruckLiquidC	Colonial	Other	7156124698	256	256	5
+162	Dunne Fuelrunner 2d	TruckLiquidW	Warden	Other	7163788320	256	256	5
+163	R-5b “Sisyphus” Hauler	TruckMobilityC	Colonial	Other	7750736946	256	256	5
+164	Dunne Landrunner 12c	TruckMobilityW	Warden	Other	7753382966	256	256	5
+165	R-17 “Retiarius” Skirmisher	TruckMultiC	Colonial	Other	7770739742	256	256	5
+166	R-9 “Speartip” Escort	TruckOffensiveC	Colonial	Other	7774149682	256	256	5
+167	R-5 “Atlas” Hauler	TruckResourceC	Colonial	Other	7747664942	256	256	5
+168	Dunne Loadlugger 3c	TruckResourceW	Warden	Other	7776568372	256	256	5
+169	Dunne Transport	TruckW	Warden	Other	7741391910	256	256	5

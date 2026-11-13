@@ -1,0 +1,847 @@
+[
+  {
+    "code": "AircraftBomberC",
+    "name": "V-1 Tzykalia",
+    "class": "/Game/Blueprints/Vehicles/AircraftBomberC/BPAircraftBomberC.BPAircraftBomberC_C"
+  },
+  {
+    "code": "AircraftBomberW",
+    "name": "Tulka P4 Welkinrive",
+    "class": "/Game/Blueprints/Vehicles/AircraftBomberW/BPAircraftBomberW.BPAircraftBomberW_C"
+  },
+  {
+    "code": "AircraftDiveC",
+    "name": "Mergo-4 \u201cMyrmidon\u201d",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftDiveC/BPAircraftDiveC.BPAircraftDiveC_C"
+  },
+  {
+    "code": "AircraftFighterC",
+    "name": "Toxot-902 \u201cBlind Silver\u201d",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftFighterC/BPAircraftFighterC.BPAircraftFighterC_C"
+  },
+  {
+    "code": "AircraftFighterW",
+    "name": "Luminary Mk. II Harbinger",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftFighterW/BPAircraftFighterW.BPAircraftFighterW_C"
+  },
+  {
+    "code": "AircraftParatrooperC",
+    "name": "V-5b Pegasus",
+    "class": "/Game/Blueprints/Vehicles/AircraftParatrooperC/BPAircraftParatrooperC.BPAircraftParatrooperC_C"
+  },
+  {
+    "code": "AircraftParatrooperW",
+    "name": "Rinnspeir Mk. I Zealot",
+    "class": "/Game/Blueprints/Vehicles/AircraftParatrooperW/BPAircraftParatrooperW.BPAircraftParatrooperW_C"
+  },
+  {
+    "code": "AircraftScoutC",
+    "name": "A51 Venti \u201cDaedalus\u201d",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftScoutC/BPAircraftScoutC.BPAircraftScoutC_C"
+  },
+  {
+    "code": "AircraftScoutW",
+    "name": "Luminary Mk. IV Herald",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftScoutW/BPAircraftScoutW.BPAircraftScoutW_C"
+  },
+  {
+    "code": "AircraftTorpedoW",
+    "name": "M925 Austringer Man-O-War",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftTorpedoW/BPAircraftTorpedoW.BPAircraftTorpedoW_C"
+  },
+  {
+    "code": "AircraftWaterW",
+    "name": "Tulka I1.9 White Raven",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftWaterW/BPAircraftWaterW.BPAircraftWaterW_C"
+  },
+  {
+    "code": "AmbulanceC",
+    "name": "R-12 - \u201cSalus\u201d Ambulance",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceC.BPAmbulanceC_C"
+  },
+  {
+    "code": "AmbulanceFlameC",
+    "name": "R-12b - \u201cSalva\u201d Flame Truck",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceFlameC.BPAmbulanceFlameC_C"
+  },
+  {
+    "code": "AmbulanceFlameW",
+    "name": "Dunne Dousing Engine 3r",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceFlameW.BPAmbulanceFlameW_C"
+  },
+  {
+    "code": "AmbulanceW",
+    "name": "Dunne Responder 3e",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceW.BPAmbulanceW_C"
+  },
+  {
+    "code": "ArmoredCar2LargeW",
+    "name": "O\u2019Brien V.101 Freeman",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2LargeW.BPArmoredCar2LargeW_C"
+  },
+  {
+    "code": "ArmoredCar2MultiW",
+    "name": "O\u2019Brien v.200 Squire",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2MultiW.BPArmoredCar2MultiW_C"
+  },
+  {
+    "code": "ArmoredCar2TwinW",
+    "name": "O\u2019Brien V.190 Knave",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2TwinW.BPArmoredCar2TwinW_C"
+  },
+  {
+    "code": "ArmoredCarATW",
+    "name": "O\u2019Brien V.113 Gravekeeper",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarATW.BPArmoredCarATW_C"
+  },
+  {
+    "code": "ArmoredCarC",
+    "name": "T3 \u201cXiphos\u201d",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarC.BPArmoredCarC_C"
+  },
+  {
+    "code": "ArmoredCarFlameW",
+    "name": "O\u2019Brien V.130 Wild Jack",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarFlameW.BPArmoredCarFlameW_C"
+  },
+  {
+    "code": "ArmoredCarMobilityW",
+    "name": "O\u2019Brien V.121 Highlander",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarMobilityW.BPArmoredCarMobilityW_C"
+  },
+  {
+    "code": "ArmoredCarOffensiveC",
+    "name": "T5 \u201cPercutio\u201d",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarOffensiveC.BPArmoredCarOffensiveC_C"
+  },
+  {
+    "code": "ArmoredCarTwinC",
+    "name": "T8 \u201cGemini\u201d",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarTwinC.BPArmoredCarTwinC_C"
+  },
+  {
+    "code": "ArmoredCarW",
+    "name": "O\u2019Brien V.110",
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarW.BPArmoredCarW_C"
+  },
+  {
+    "code": "Barge",
+    "name": "BMS - Aquatipper",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPBarge.BPBarge_C"
+  },
+  {
+    "code": "BattleTankATC",
+    "name": "Lance-25 \u201cHasta\u201d",
+    "class": "/Game/Blueprints/Vehicles/BattleTanks/BPBattleTankATC.BPBattleTankATC_C"
+  },
+  {
+    "code": "BattleTankDefensiveW",
+    "name": "Flood Juggernaut Mk. VII",
+    "class": "/Game/Blueprints/Vehicles/BattleTanks/BPBattleTankDefensiveW.BPBattleTankDefensiveW_C"
+  },
+  {
+    "code": "BattleTankHeavyArtilleryC",
+    "name": "Lance-46 \u201cSarissa\u201d",
+    "class": "/Game/Blueprints/Vehicles/BattleTanks/BPBattleTankHeavyArtilleryC.BPBattleTankHeavyArtilleryC_C"
+  },
+  {
+    "code": "BattleTankHeavyArtilleryW",
+    "name": "Flood Mk. IX Stain",
+    "class": "/Game/Blueprints/Vehicles/BattleTanks/BPBattleTankHeavyArtilleryW.BPBattleTankHeavyArtilleryW_C"
+  },
+  {
+    "code": "BattleTankW",
+    "name": "Flood Mk. I",
+    "class": "/Game/Blueprints/Vehicles/BattleTanks/BPBattleTankW.BPBattleTankW_C"
+  },
+  {
+    "code": "Bicycle",
+    "name": "Blumfield LK205",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPBicycle.BPBicycle_C"
+  },
+  {
+    "code": "BusC",
+    "name": "R-15 - \u201cChariot\u201d",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPBusC.BPBusC_C"
+  },
+  {
+    "code": "BusW",
+    "name": "Dunne Caravaner 2f",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPBusW.BPBusW_C"
+  },
+  {
+    "code": "Construction",
+    "name": "BMS - Universal Assembly Rig",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPConstruction.BPConstruction_C"
+  },
+  {
+    "code": "ConstructionUtility",
+    "name": "BMS - Fabricator",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPConstructionUtility.BPConstructionUtility_C"
+  },
+  {
+    "code": "Crane",
+    "name": "BMS - Class 2 Mobile Auto-Crane",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPCrane.BPCrane_C"
+  },
+  {
+    "code": "DestroyerTankFlameW",
+    "name": "Noble Firebrand Mk. XVII",
+    "class": "/Game/Blueprints/Vehicles/DestroyerTank/BPDestroyerTankFlameW.BPDestroyerTankFlameW_C"
+  },
+  {
+    "code": "FieldAT2C",
+    "name": "GA6 \u201cCestus\u201d",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldAT2C.BPFieldAT2C_C"
+  },
+  {
+    "code": "FieldAT2W",
+    "name": "Duncan\u2019s Coin 14.5mm",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldAT2W.BPFieldAT2W_C"
+  },
+  {
+    "code": "FieldATC",
+    "name": "AA-2 \"Battering Ram\"",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATC.BPFieldATC_C"
+  },
+  {
+    "code": "FieldATDamageW",
+    "name": "Balfour Rampart 68mm",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATDamageW.BPFieldATDamageW_C"
+  },
+  {
+    "code": "FieldATW",
+    "name": "Collins Cannon 68mm",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATW.BPFieldATW_C"
+  },
+  {
+    "code": "FieldCannonDamageC",
+    "name": "40-45 \u201cSmelter\u201d",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldCannonDamageC.BPFieldCannonDamageC_C"
+  },
+  {
+    "code": "FieldCannonW",
+    "name": "Balfour Wolfhound 40mm",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldCannonW.BPFieldCannonW_C"
+  },
+  {
+    "code": "FieldMGC",
+    "name": "G40 \u201cSagittarii\u201d",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMGC.BPFieldMGC_C"
+  },
+  {
+    "code": "FieldMGW",
+    "name": "Swallowtail 988/127-2",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMGW.BPFieldMGW_C"
+  },
+  {
+    "code": "FieldMortarC",
+    "name": "30-250 \u201cTisiphone\u201d Field Cannon",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMortarC.BPFieldMortarC_C"
+  },
+  {
+    "code": "FieldMortarW",
+    "name": "Balfour Falconer 250mm",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMortarW.BPFieldMortarW_C"
+  },
+  {
+    "code": "FlatbedTruck",
+    "name": "BMS - Packmule Flatbed",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPFlatbedTruck.BPFlatbedTruck_C"
+  },
+  {
+    "code": "Freighter",
+    "name": "BMS - Ironship",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPFreighter.BPFreighter_C"
+  },
+  {
+    "code": "FreighterLight",
+    "name": "Das Krokodil by VAC",
+    "class": "/Game/Blueprints/Vehicles/LightBoats/FreighterLight/BPFreighterLight.BPFreighterLight_C"
+  },
+  {
+    "code": "Gunboat2C",
+    "name": "Type B - \u201cLucian\u201d",
+    "class": "/Game/Blueprints/Vehicles/Gunboats/GunboatC/BPGunboat2C.BPGunboat2C_C"
+  },
+  {
+    "code": "Gunboat2W",
+    "name": "81f-f Ronan Blackguard",
+    "class": "/Game/Blueprints/Vehicles/Gunboats/GunboatW/BPGunboat2W.BPGunboat2W_C"
+  },
+  {
+    "code": "GunboatC",
+    "name": "Type C - \u201cCharon\u201d",
+    "class": "/Game/Blueprints/Vehicles/Gunboats/GunboatC/BPGunboatC.BPGunboatC_C"
+  },
+  {
+    "code": "GunboatW",
+    "name": "74b-1 Ronan Gunship",
+    "class": "/Game/Blueprints/Vehicles/Gunboats/GunboatW/BPGunboatW.BPGunboatW_C"
+  },
+  {
+    "code": "HalfTrackArtilleryC",
+    "name": "HH-d \u201cPeltast\u201d",
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackArtilleryC.BPHalfTrackArtilleryC_C"
+  },
+  {
+    "code": "HalfTrackC",
+    "name": "HH-a \u201cJavelin\u201d",
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackC.BPHalfTrackC_C"
+  },
+  {
+    "code": "HalfTrackDefensiveC",
+    "name": "HH-b \u201cHoplite\u201d",
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackDefensiveC.BPHalfTrackDefensiveC_C"
+  },
+  {
+    "code": "HalfTrackOffensiveW",
+    "name": "Niska Mk. II Blinder",
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackOffensiveW.BPHalfTrackOffensiveW_C"
+  },
+  {
+    "code": "HalfTrackTwinW",
+    "name": "Niska Mk. III Scar Twin",
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalftrackTwinW.BPHalftrackTwinW_C"
+  },
+  {
+    "code": "HalfTrackW",
+    "name": "Niska Mk. I Gun Motor Carriage",
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackW.BPHalfTrackW_C"
+  },
+  {
+    "code": "HalftrackMultiW",
+    "name": "Niska-Rycker Mk. IX Skycaller",
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalftrackMultiW.BPHalftrackMultiW_C"
+  },
+  {
+    "code": "Harvester",
+    "name": "BMS - Scrap Hauler",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPHarvester.BPHarvester_C"
+  },
+  {
+    "code": "HeavyTruckC",
+    "name": "AU-A150 Taurine Rigger",
+    "class": "/Game/Blueprints/Vehicles/HeavyTruck/BPHeavyTruckC.BPHeavyTruckC_C"
+  },
+  {
+    "code": "HeavyTruckW",
+    "name": "Cnute Cliffwrest",
+    "class": "/Game/Blueprints/Vehicles/HeavyTruck/BPHeavyTruckW.BPHeavyTruckW_C"
+  },
+  {
+    "code": "LandingCraftC",
+    "name": "AB-8 \u201cAcheron\u201d",
+    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftC.BPLandingCraftC_C"
+  },
+  {
+    "code": "LandingCraftOffensiveC",
+    "name": "AB-11 \u201cDoru\u201d",
+    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftOffensiveC.BPLandingCraftOffensiveC_C"
+  },
+  {
+    "code": "LandingCraftW",
+    "name": "Mulloy LPC",
+    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftW.BPLandingCraftW_C"
+  },
+  {
+    "code": "LandingShipC",
+    "name": "Interceptor PA-12",
+    "class": "/Game/Blueprints/Vehicles/LandingShips/LandingShipC/BPLandingShipC.BPLandingShipC_C"
+  },
+  {
+    "code": "LandingShipW",
+    "name": "MacConmara Shorerunner",
+    "class": "/Game/Blueprints/Vehicles/LandingShips/LandingShipW/BPLandingShipW.BPLandingShipW_C"
+  },
+  {
+    "code": "LargeCrane",
+    "name": "BMS - Overseer Sky-Hauler",
+    "class": "/Game/Blueprints/Vehicles/Cranes/BPLargeCrane.BPLargeCrane_C"
+  },
+  {
+    "code": "LargeFieldATC",
+    "name": "945g \u201cStygian Bolt\u201d",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldATC.BPLargeFieldATC_C"
+  },
+  {
+    "code": "LargeFieldCannonW",
+    "name": "Balfour Stockade 75mm",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldCannonW.BPLargeFieldCannonW_C"
+  },
+  {
+    "code": "LargeFieldLightArtilleryC",
+    "name": "120-68 \u201cKoronides\u201d Field Gun",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldLightArtilleryC.BPLargeFieldLightArtilleryC_C"
+  },
+  {
+    "code": "LargeFieldMortarC",
+    "name": "40-250 \u201cAlekto\u201d Heavy Cannon",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldMortarC.BPLargeFieldMortarC_C"
+  },
+  {
+    "code": "LargeFieldMultiW",
+    "name": "Rycker 4/3-F Wasp Nest",
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldMultiW.BPLargeFieldMultiW_C"
+  },
+  {
+    "code": "LargeShipAircraftC",
+    "name": "Poseidon",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/LargeShipAircraftC/BPLargeShipAircraftC.BPLargeShipAircraftC_C"
+  },
+  {
+    "code": "LargeShipBattleshipAircraftW",
+    "name": "Mercy",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/BattleShipAircraftW/BPLargeShipBattleshipAircraftW.BPLargeShipBattleshipAircraftW_C"
+  },
+  {
+    "code": "LargeShipBattleshipC",
+    "name": "Titan",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/BattleShipC/BPLargeShipBattleshipC.BPLargeShipBattleshipC_C"
+  },
+  {
+    "code": "LargeShipBattleshipW",
+    "name": "Callahan",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/BattleShipW/BPLargeShipBattleshipW.BPLargeShipBattleshipW_C"
+  },
+  {
+    "code": "LargeShipDestroyerC",
+    "name": "Conqueror",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/DestroyerC/BPLargeShipDestroyerC.BPLargeShipDestroyerC_C"
+  },
+  {
+    "code": "LargeShipDestroyerW",
+    "name": "Blacksteele",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/LargeShipDestroyerW/BPLargeShipDestroyerW.BPLargeShipDestroyerW_C"
+  },
+  {
+    "code": "LargeShipResourceShip",
+    "name": "BMS - Bowhead",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/ResourceShip/BPLargeShipResourceShip.BPLargeShipResourceShip_C"
+  },
+  {
+    "code": "LargeShipStorageShip",
+    "name": "BMS - Bluefin",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/StorageShip/BPLargeShipStorageShip.BPLargeShipStorageShip_C"
+  },
+  {
+    "code": "LargeShipSubmarineC",
+    "name": "AC-b \u201cTrident\u201d",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/SubmarineC/BPLargeShipSubmarineC.BPLargeShipSubmarineC_C"
+  },
+  {
+    "code": "LargeShipSubmarineW",
+    "name": "Nakki",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/SubmarineW/BPLargeShipSubmarineW.BPLargeShipSubmarineW_C"
+  },
+  {
+    "code": "LightBoatInfantryC",
+    "name": "K-81e \u201cSombre\u201d",
+    "class": "/Game/Blueprints/Vehicles/LightBoats/LightBoatInfantryC/BPLightBoatInfantryC.BPLightBoatInfantryC_C"
+  },
+  {
+    "code": "LightBoatInfantryW",
+    "name": "68A-4 Ronan Fathomer",
+    "class": "/Game/Blueprints/Vehicles/LightBoats/LightBoatInfantryW/BPLightBoatInfantryW.BPLightBoatInfantryW_C"
+  },
+  {
+    "code": "LightTank2InfantryC",
+    "name": "HC-2 \u201cScorpion\u201d",
+    "class": "/Game/Blueprints/Vehicles/MortarTank/BPLightTank2InfantryC.BPLightTank2InfantryC_C"
+  },
+  {
+    "code": "LightTankArtilleryW",
+    "name": "Devitt-Caine Mk. IV MMR",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankArtilleryW.BPLightTankArtilleryW_C"
+  },
+  {
+    "code": "LightTankC",
+    "name": "H-5 \"Hatchet\"",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankC.BPLightTankC_C"
+  },
+  {
+    "code": "LightTankDefensiveW",
+    "name": "Devitt Ironhide Mk. IV",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankDefensiveW.BPLightTankDefensiveW_C"
+  },
+  {
+    "code": "LightTankFlameC",
+    "name": "H-19 \u201cVulcan\u201d",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankFlameC.BPLightTankFlameC_C"
+  },
+  {
+    "code": "LightTankMobilityC",
+    "name": "H-8 \u201cKranesca\u201d",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankMobilityC.BPLightTankMobilityC_C"
+  },
+  {
+    "code": "LightTankOffensiveC",
+    "name": "H-10 \u201cPelekys\u201d",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankOffensiveC.BPLightTankOffensiveC_C"
+  },
+  {
+    "code": "LightTankW",
+    "name": "Devitt Mk. III",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankW.BPLightTankW_C"
+  },
+  {
+    "code": "Mech",
+    "name": "Centurion MV-2",
+    "class": "/Game/Blueprints/Vehicles/BPMech.BPMech_C"
+  },
+  {
+    "code": "MechW",
+    "name": "Herne QMW 1a Scourge Hunter",
+    "class": "/Game/Blueprints/Vehicles/Mech/BPMechW.BPMechW_C"
+  },
+  {
+    "code": "MediumBoatC",
+    "name": "Strider",
+    "class": "/Game/Blueprints/Vehicles/MediumBoats/MediumBoatC/BPMediumBoatC.BPMediumBoatC_C"
+  },
+  {
+    "code": "MediumBoatW",
+    "name": "Rinnspeir Ornitier-Class Gunship",
+    "class": "/Game/Blueprints/Vehicles/MediumBoats/MediumBoatW/BPMediumBoatW.BPMediumBoatW_C"
+  },
+  {
+    "code": "MediumTank2C",
+    "name": "86K-a \u201cBardiche\u201d",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2C.BPMediumTank2C_C"
+  },
+  {
+    "code": "MediumTank2IndirectW",
+    "name": "Gallagher Thornfall Mk. VI",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2IndirectW.BPMediumTank2IndirectW_C"
+  },
+  {
+    "code": "MediumTank2MultiW",
+    "name": "Gallagher Highwayman Mk. III",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2MultiW.BPMediumTank2MultiW_C"
+  },
+  {
+    "code": "MediumTank2RangeW",
+    "name": "Gallagher Outlaw Mk. II",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2RangeW.BPMediumTank2RangeW_C"
+  },
+  {
+    "code": "MediumTank2TwinC",
+    "name": "86K-c \u201cRanseur\u201d",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2TwinC.BPMediumTank2TwinC_C"
+  },
+  {
+    "code": "MediumTank2W",
+    "name": "Gallagher Brigand Mk. I",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2W.BPMediumTank2W_C"
+  },
+  {
+    "code": "MediumTank3C",
+    "name": "90T-v \u201cNemesis\u201d",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank3C.BPMediumTank3C_C"
+  },
+  {
+    "code": "MediumTankATW",
+    "name": "Silverhand Lordscar - Mk. X",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankATW.BPMediumTankATW_C"
+  },
+  {
+    "code": "MediumTankC",
+    "name": "85K-b \u201cFalchion\u201d",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankC.BPMediumTankC_C"
+  },
+  {
+    "code": "MediumTankLargeC",
+    "name": "85V-g \"Talos\"",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankLargeC.BPMediumTankLargeC_C"
+  },
+  {
+    "code": "MediumTankOffensiveC",
+    "name": "85K-a \u201cSpatha\u201d",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankOffensiveC.BPMediumTankOffensiveC_C"
+  },
+  {
+    "code": "MediumTankSiegeW",
+    "name": "Silverhand Chieftain - Mk. VI",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankSiegeW.BPMediumTankSiegeW_C"
+  },
+  {
+    "code": "MineBoat",
+    "name": "Bellweather by VAC",
+    "class": "/Game/Blueprints/Vehicles/MineBoat/BPMineBoat.BPMineBoat_C"
+  },
+  {
+    "code": "MortarTankC",
+    "name": "HC-7 \"Ballista\"",
+    "class": "/Game/Blueprints/Vehicles/MortarTank/BPMortarTankC.BPMortarTankC_C"
+  },
+  {
+    "code": "Motorboat",
+    "name": "BMS - Grouper",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPMotorboat.BPMotorboat_C"
+  },
+  {
+    "code": "MotorcycleC",
+    "name": "03MM \u201cCaster\u201d",
+    "class": "/Game/Blueprints/Vehicles/Motorcycle/BPMotorcycleC.BPMotorcycleC_C"
+  },
+  {
+    "code": "MotorcycleOffensiveC",
+    "name": "00MS \u201cStinger\u201d",
+    "class": "/Game/Blueprints/Vehicles/Motorcycle/BPMotorcycleOffensiveC.BPMotorcycleOffensiveC_C"
+  },
+  {
+    "code": "MotorcycleW",
+    "name": "Kivela Power Wheel 80-1",
+    "class": "/Game/Blueprints/Vehicles/Motorcycle/BPMotorcycleW.BPMotorcycleW_C"
+  },
+  {
+    "code": "PlayerImposter",
+    "name": "Player Imposter",
+    "class": "/Game/Blueprints/Vehicles/BPPlayerImposter.BPPlayerImposter_C"
+  },
+  {
+    "code": "RelicAPC",
+    "name": "Heavy Infantry Carrier",
+    "class": "/Game/Blueprints/Vehicles/BPRelicAPC.BPRelicAPC_C"
+  },
+  {
+    "code": "RelicArmouredCar",
+    "name": "Armoured Fighting Tractor",
+    "class": "/Game/Blueprints/Vehicles/BPRelicArmouredCar.BPRelicArmouredCar_C"
+  },
+  {
+    "code": "RelicLightTank",
+    "name": "Storm Tank",
+    "class": "/Game/Blueprints/Vehicles/BPRelicLightTank.BPRelicLightTank_C"
+  },
+  {
+    "code": "RelicMediumTank",
+    "name": "PL-1 \u201cPhalanx\u201d",
+    "class": "/Game/Blueprints/Vehicles/BPRelicMediumTank.BPRelicMediumTank_C"
+  },
+  {
+    "code": "RelicScoutVehicle",
+    "name": "Staff Car",
+    "class": "/Game/Blueprints/Vehicles/BPRelicScoutVehicle.BPRelicScoutVehicle_C"
+  },
+  {
+    "code": "RelicTruck",
+    "name": "Repurposed Truck",
+    "class": "/Game/Blueprints/Vehicles/BPRelicTruck.BPRelicTruck_C"
+  },
+  {
+    "code": "ScoutTankMultiW",
+    "name": "King Jester Mk. I-1",
+    "class": "/Game/Blueprints/Vehicles/ScoutTank/BPScoutTankMultiW.BPScoutTankMultiW_C"
+  },
+  {
+    "code": "ScoutTankOffensiveW",
+    "name": "King Gallant Mk. II",
+    "class": "/Game/Blueprints/Vehicles/ScoutTank/BPScoutTankOffensiveW.BPScoutTankOffensiveW_C"
+  },
+  {
+    "code": "ScoutTankW",
+    "name": "King Spire Mk. I",
+    "class": "/Game/Blueprints/Vehicles/ScoutTank/BPScoutTankW.BPScoutTankW_C"
+  },
+  {
+    "code": "ScoutVehicleMobilityC",
+    "name": "UV-05a \u201cArgonaut\u201d",
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleMobilityC.BPScoutVehicleMobilityC_C"
+  },
+  {
+    "code": "ScoutVehicleOffensiveC",
+    "name": "UV-24 \u201cIcarus\u201d",
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleOffensiveC.BPScoutVehicleOffensiveC_C"
+  },
+  {
+    "code": "ScoutVehicleOffensiveW",
+    "name": "Drummond Spitfire 100d",
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleOffensiveW.BPScoutVehicleOffensiveW_C"
+  },
+  {
+    "code": "ScoutVehicleUtilityC",
+    "name": "UV-5c \u201cOdyssey\u201d",
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleUtilityC.BPScoutVehicleUtilityC_C"
+  },
+  {
+    "code": "ScoutVehicleUtilityW",
+    "name": "Drummond Loscann 55c",
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleUtilityW.BPScoutVehicleUtilityW_C"
+  },
+  {
+    "code": "ScoutVehicleW",
+    "name": "Drummond 100a",
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleW.BPScoutVehicleW_C"
+  },
+  {
+    "code": "SmallTrainEngine",
+    "name": "BMS Mineseeker",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPSmallTrainEngine.BPSmallTrainEngine_C"
+  },
+  {
+    "code": "SmallTrainLiquid",
+    "name": "BMS Tinderbox",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPSmallTrainLiquid.BPSmallTrainLiquid_C"
+  },
+  {
+    "code": "SmallTrainMaterial",
+    "name": "BMS Linerunner",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPSmallTrainMaterial.BPSmallTrainMaterial_C"
+  },
+  {
+    "code": "SmallTrainResource",
+    "name": "BMS Railtruck",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPSmallTrainResource.BPSmallTrainResource_C"
+  },
+  {
+    "code": "SmallTrainShipping",
+    "name": "BMS Stowheel",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPSmallTrainShipping.BPSmallTrainShipping_C"
+  },
+  {
+    "code": "SuperTankC",
+    "name": "O-75b \"Ares\"",
+    "class": "/Game/Blueprints/Vehicles/SuperTank/BPSuperTankC.BPSuperTankC_C"
+  },
+  {
+    "code": "SuperTankW",
+    "name": "Cullen Predator Mk. III",
+    "class": "/Game/Blueprints/Vehicles/SuperTank/BPSuperTankW.BPSuperTankW_C"
+  },
+  {
+    "code": "TanketteC",
+    "name": "T12 \u201cActaeon\u201d Tankette",
+    "class": "/Game/Blueprints/Vehicles/Tankette/BPTanketteC.BPTanketteC_C"
+  },
+  {
+    "code": "TanketteFlameC",
+    "name": "T14 \u201cVesta\u201d Tankette",
+    "class": "/Game/Blueprints/Vehicles/Tankette/BPTanketteFlameC.BPTanketteFlameC_C"
+  },
+  {
+    "code": "TanketteMultiC",
+    "name": "T13 \u201cDeioneus\u201d Rocket Battery",
+    "class": "/Game/Blueprints/Vehicles/Tankette/BPTanketteMultiC.BPTanketteMultiC_C"
+  },
+  {
+    "code": "TanketteOffensiveC",
+    "name": "T20 \u201cIxion\u201d Tankette",
+    "class": "/Game/Blueprints/Vehicles/Tankette/BPTanketteOffensiveC.BPTanketteOffensiveC_C"
+  },
+  {
+    "code": "TrailerLiquid",
+    "name": "Rooster - Lamploader",
+    "class": "/Game/Blueprints/Vehicles/Trailers/BPTrailerLiquid.BPTrailerLiquid_C"
+  },
+  {
+    "code": "TrailerMaterial",
+    "name": "Rooster - Tumblebox",
+    "class": "/Game/Blueprints/Vehicles/Trailers/BPTrailerMaterial.BPTrailerMaterial_C"
+  },
+  {
+    "code": "TrailerResource",
+    "name": "Rooster - Junkwagon",
+    "class": "/Game/Blueprints/Vehicles/Trailers/BPTrailerResource.BPTrailerResource_C"
+  },
+  {
+    "code": "TrainCaboose",
+    "name": "BMS Roadhouse",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainCaboose.BPTrainCaboose_C"
+  },
+  {
+    "code": "TrainCoal",
+    "name": "BMS Rockhold",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainCoal.BPTrainCoal_C"
+  },
+  {
+    "code": "TrainCombatCarC",
+    "name": "Aegis Steelbreaker K5a",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainCombatCarC.BPTrainCombatCarC_C"
+  },
+  {
+    "code": "TrainCombatCarW",
+    "name": "O\u2019Brien Warsmith v.215",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainCombatCarW.BPTrainCombatCarW_C"
+  },
+  {
+    "code": "TrainEngine",
+    "name": "BMS Black Bolt",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainEngine.BPTrainEngine_C"
+  },
+  {
+    "code": "TrainFlatbed",
+    "name": "BMS Longrider",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainFlatbed.BPTrainFlatbed_C"
+  },
+  {
+    "code": "TrainHospital",
+    "name": "BMS Bloodtender",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainHospital.BPTrainHospital_C"
+  },
+  {
+    "code": "TrainInfantry",
+    "name": "BMS Holdout",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainInfantry.BPTrainInfantry_C"
+  },
+  {
+    "code": "TrainLRArtillery",
+    "name": "Tempest Cannon RA-2",
+    "class": "/Game/Blueprints/Vehicles/Rail/BPTrainLRArtillery.BPTrainLRArtillery_C"
+  },
+  {
+    "code": "TruckC",
+    "name": "R-1 Hauler",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckC.BPTruckC_C"
+  },
+  {
+    "code": "TruckDefensiveW",
+    "name": "Dunne Leatherback 2a",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckDefensiveW.BPTruckDefensiveW_C"
+  },
+  {
+    "code": "TruckLiquidC",
+    "name": "RR-3 \u201cStolon\u201d Tanker",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPTruckLiquidC.BPTruckLiquidC_C"
+  },
+  {
+    "code": "TruckLiquidW",
+    "name": "Dunne Fuelrunner 2d",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPTruckLiquidW.BPTruckLiquidW_C"
+  },
+  {
+    "code": "TruckMobilityC",
+    "name": "R-5b \u201cSisyphus\u201d Hauler",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckMobilityC.BPTruckMobilityC_C"
+  },
+  {
+    "code": "TruckMobilityW",
+    "name": "Dunne Landrunner 12c",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckMobilityW.BPTruckMobilityW_C"
+  },
+  {
+    "code": "TruckMultiC",
+    "name": "R-17 \u201cRetiarius\u201d Skirmisher",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckMultiC.BPTruckMultiC_C"
+  },
+  {
+    "code": "TruckOffensiveC",
+    "name": "R-9 \u201cSpeartip\u201d Escort",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckOffensiveC.BPTruckOffensiveC_C"
+  },
+  {
+    "code": "TruckResourceC",
+    "name": "R-5 \u201cAtlas\u201d Hauler",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckResourceC.BPTruckResourceC_C"
+  },
+  {
+    "code": "TruckResourceW",
+    "name": "Dunne Loadlugger 3c",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckResourceW.BPTruckResourceW_C"
+  },
+  {
+    "code": "TruckW",
+    "name": "Dunne Transport",
+    "class": "/Game/Blueprints/Vehicles/Truck/BPTruckW.BPTruckW_C"
+  }
+]

@@ -1,0 +1,524 @@
+{
+  "coal_refinery_adv_liquifier": {
+    "1": {
+      "nativeOffset": [
+        345.9941,
+        125.6709,
+        0.0001,
+        90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefineryCoalLiquefier2_C__2",
+      "x": 84.977,
+      "y": -35.392,
+      "yaw": 90
+    },
+    "3": {
+      "nativeOffset": [
+        241.7754,
+        344.3916,
+        0.0012,
+        90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefineryCoalLiquefier2_C__0",
+      "x": 52.017,
+      "y": 106.688,
+      "yaw": 90
+    }
+  },
+  "coal_refinery_liquifier": {
+    "1": {
+      "nativeOffset": [
+        345.9946,
+        -100.7607,
+        0.0001,
+        90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefineryCoalLiquefier_C__2",
+      "x": 84.977,
+      "y": -35.392,
+      "yaw": 90
+    },
+    "2": {
+      "nativeOffset": [
+        250.0503,
+        127.5068,
+        0.0005,
+        90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefineryCoalLiquefier_C__0",
+      "x": 51.697,
+      "y": 41.088,
+      "yaw": 90
+    }
+  },
+  "fuel_silo": {
+    "0": {
+      "nativeOffset": [
+        0,
+        124,
+        0,
+        90
+      ],
+      "nativeSocket": "FrontSocket",
+      "x": 1.0,
+      "y": 40.0,
+      "yaw": 90
+    },
+    "1": {
+      "nativeOffset": [
+        0,
+        -124,
+        0,
+        -90
+      ],
+      "nativeSocket": "BackSocket",
+      "x": 1,
+      "y": -40,
+      "yaw": -90
+    }
+  },
+  "liquid_transfer_station": {
+    "0": {
+      "nativeOffset": [
+        52.2744,
+        -307.8408,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": -100.705,
+      "y": -12.47,
+      "yaw": 180
+    },
+    "1": {
+      "nativeOffset": [
+        314.7979,
+        -308.0215,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeOutput0",
+      "x": -100.705,
+      "y": -96.31,
+      "yaw": 180
+    }
+  },
+  "materials_factory_forge": {
+    "1": {
+      "nativeOffset": [
+        -43.5376,
+        -688.6211,
+        0.0,
+        -180.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefinery1Forge_C__5",
+      "x": -12.092,
+      "y": -191.256,
+      "yaw": 180
+    }
+  },
+  "materials_factory_metal_press": {
+    "2": {
+      "nativeOffset": [
+        -295.7017,
+        -557.6797,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefinery1Metal_C__0",
+      "x": -102.216,
+      "y": -167.719,
+      "yaw": 270
+    }
+  },
+  "metalworks_factory_blast_furnace": {
+    "1": {
+      "nativeOffset": [
+        -139.7285,
+        -562.2607,
+        -0.0003,
+        -180.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefinery2Furnace_C__1",
+      "x": -75.603,
+      "y": -184.32,
+      "yaw": 180
+    }
+  },
+  "metalworks_factory_engineering_station": {
+    "2": {
+      "nativeOffset": [
+        268.5005,
+        -653.1719,
+        -0.0008,
+        -90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefinery2Engineering_C__3",
+      "x": 77.256,
+      "y": -201.784,
+      "yaw": 270
+    },
+    "3": {
+      "nativeOffset": [
+        448.7183,
+        -588.998,
+        -0.0003,
+        -90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefinery2Engineering_C__1",
+      "x": 131.016,
+      "y": -184.824,
+      "yaw": 270
+    }
+  },
+  "metalworks_factory_recycler": {
+    "1": {
+      "nativeOffset": [
+        -139.7285,
+        -562.2607,
+        -0.0003,
+        -180.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefinery2Recycler_C__5",
+      "x": -84.429,
+      "y": -184.32,
+      "yaw": 180
+    }
+  },
+  "oil_refinery": {
+    "1": {
+      "nativeOffset": [
+        -192.1309,
+        511.8496,
+        0.0001,
+        90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": -50.667,
+      "y": 166.824,
+      "yaw": 90
+    },
+    "2": {
+      "nativeOffset": [
+        -2.7661,
+        -566.917,
+        0.9453,
+        -90.0
+      ],
+      "nativeSocket": "PipeOutput0",
+      "x": 10.453,
+      "y": -166.936,
+      "yaw": 270
+    }
+  },
+  "oil_refinery_cracking_unit": {
+    "1": {
+      "nativeOffset": [
+        -192.1309,
+        511.8496,
+        0.0001,
+        90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": -50.667,
+      "y": 166.824,
+      "yaw": 90
+    },
+    "2": {
+      "nativeOffset": [
+        -2.7661,
+        -566.917,
+        0.9453,
+        -90.0
+      ],
+      "nativeSocket": "PipeOutput0",
+      "x": 10.453,
+      "y": -166.936,
+      "yaw": 270
+    }
+  },
+  "oil_refinery_petro_plant": {
+    "1": {
+      "nativeOffset": [
+        -192.1309,
+        511.8496,
+        0.0001,
+        90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": -50.667,
+      "y": 166.824,
+      "yaw": 90
+    },
+    "2": {
+      "nativeOffset": [
+        -2.7661,
+        -566.917,
+        0.9453,
+        -90.0
+      ],
+      "nativeSocket": "PipeOutput0",
+      "x": 10.453,
+      "y": -166.936,
+      "yaw": 270
+    }
+  },
+  "oil_refinery_reformer": {
+    "1": {
+      "nativeOffset": [
+        -192.1309,
+        511.8496,
+        0.0001,
+        90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": -50.987,
+      "y": 143.794,
+      "yaw": 90
+    },
+    "2": {
+      "nativeOffset": [
+        -2.7661,
+        -566.917,
+        0.9453,
+        -90.0
+      ],
+      "nativeSocket": "PipeOutput0",
+      "x": 10.453,
+      "y": -189.966,
+      "yaw": 270
+    },
+    "3": {
+      "nativeOffset": [
+        43.897,
+        645.2949,
+        0.003,
+        90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityRefineryOilReformer_C__1",
+      "x": 23.573,
+      "y": 189.554,
+      "yaw": 90
+    }
+  },
+  "oil_well_electric_oil": {
+    "1": {
+      "nativeOffset": [
+        0.0,
+        -454.3516,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityMineOilElectric_C__0",
+      "x": 14.769,
+      "y": -120.573,
+      "yaw": 270
+    }
+  },
+  "oil_well_fracking_oil": {
+    "1": {
+      "nativeOffset": [
+        0.0,
+        -454.3516,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityMineOilFracker_C__0",
+      "x": 0.305,
+      "y": -120.572,
+      "yaw": 270
+    },
+    "2": {
+      "nativeOffset": [
+        182.792,
+        -454.1719,
+        -0.0001,
+        -90.0
+      ],
+      "nativeSocket": "T_00_BPFacilityMineOilFracker_C__2",
+      "x": 69.745,
+      "y": -120.252,
+      "yaw": 270
+    }
+  },
+  "pipeline_valve": {
+    "0": {
+      "nativeOffset": [
+        0,
+        0,
+        0,
+        -180
+      ],
+      "nativeSocket": "BackSocket",
+      "x": -28.0,
+      "y": 0.0,
+      "yaw": 180
+    },
+    "1": {
+      "nativeOffset": [
+        173.84949,
+        0,
+        0,
+        0
+      ],
+      "nativeSocket": "FrontSocket",
+      "x": 27.36,
+      "y": 0,
+      "yaw": 0
+    }
+  },
+  "power_station": {
+    "0": {
+      "nativeOffset": [
+        516.1123,
+        -203.5146,
+        0.0001,
+        0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 56.213,
+      "y": 178.921,
+      "yaw": 90
+    }
+  },
+  "power_station_sulfuric_reactor": {
+    "0": {
+      "nativeOffset": [
+        516.1123,
+        -203.5146,
+        0.0001,
+        0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 62.914,
+      "y": 169.275,
+      "yaw": 90
+    }
+  },
+  "stationary_harvester_coal": {
+    "0": {
+      "nativeOffset": [
+        -185.4678,
+        -423.5986,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 61.59,
+      "y": 118.385,
+      "yaw": 90
+    }
+  },
+  "stationary_harvester_coal_excavator": {
+    "0": {
+      "nativeOffset": [
+        -185.4678,
+        -423.5986,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 64.32,
+      "y": 118.385,
+      "yaw": 90
+    }
+  },
+  "stationary_harvester_components": {
+    "0": {
+      "nativeOffset": [
+        -185.4678,
+        -423.5986,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 61.59,
+      "y": 118.385,
+      "yaw": 90
+    }
+  },
+  "stationary_harvester_components_excavator": {
+    "0": {
+      "nativeOffset": [
+        -185.4678,
+        -423.5986,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 64.32,
+      "y": 118.385,
+      "yaw": 90
+    }
+  },
+  "stationary_harvester_scrap": {
+    "0": {
+      "nativeOffset": [
+        -185.4678,
+        -423.5986,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 61.59,
+      "y": 118.385,
+      "yaw": 90
+    }
+  },
+  "stationary_harvester_scrap_excavator": {
+    "0": {
+      "nativeOffset": [
+        -185.4678,
+        -423.5986,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 64.32,
+      "y": 118.385,
+      "yaw": 90
+    }
+  },
+  "stationary_harvester_sulfur": {
+    "0": {
+      "nativeOffset": [
+        -185.4678,
+        -423.5986,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 61.59,
+      "y": 118.385,
+      "yaw": 90
+    }
+  },
+  "stationary_harvester_sulfur_excavator": {
+    "0": {
+      "nativeOffset": [
+        -185.4678,
+        -423.5986,
+        0.0,
+        -90.0
+      ],
+      "nativeSocket": "PipeInput0",
+      "x": 64.32,
+      "y": 118.385,
+      "yaw": 90
+    }
+  },
+  "water_pump_electric_water": {
+    "0": {
+      "nativeOffset": [
+        313.5928,
+        0.001,
+        0.0001,
+        0
+      ],
+      "nativeSocket": "T_00_BPFacilityMineWaterElectric_C__0",
+      "x": 87.498,
+      "y": 9.433,
+      "yaw": 0
+    }
+  }
+}

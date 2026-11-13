@@ -1,0 +1,252 @@
+[
+  {
+    "source": "building-inventory.lua",
+    "action": "Fire",
+    "default": "LeftMouseButton"
+  },
+  {
+    "source": "building-inventory.lua",
+    "action": "BuildingInventory",
+    "default": "I"
+  },
+  {
+    "source": "building-saves.lua",
+    "action": "SaveBuildings",
+    "default": "Ctrl+S"
+  },
+  {
+    "source": "building-saves.lua",
+    "action": "LoadBuildings",
+    "default": "Ctrl+O"
+  },
+  {
+    "source": "building-saves.lua",
+    "action": "ExportPlanner",
+    "default": "Ctrl+Shift+S"
+  },
+  {
+    "source": "building-saves.lua",
+    "action": "ImportPlanner",
+    "default": "Ctrl+Shift+O"
+  },
+  {
+    "source": "main.lua",
+    "action": "NextRegion",
+    "default": "F5"
+  },
+  {
+    "source": "main.lua",
+    "action": "PreviousRegion",
+    "default": "Shift+F5"
+  },
+  {
+    "source": "main.lua",
+    "action": "ToggleCamera",
+    "default": "F2"
+  },
+  {
+    "source": "main.lua",
+    "action": "RepairHammer",
+    "default": "F3"
+  },
+  {
+    "source": "main.lua",
+    "action": "BuildMenuRepair",
+    "default": "F4"
+  },
+  {
+    "source": "main.lua",
+    "action": "LoadRegion",
+    "default": "F6"
+  },
+  {
+    "source": "main.lua",
+    "action": "RecoverPlayer",
+    "default": "F7"
+  },
+  {
+    "source": "main.lua",
+    "action": "HideLoadingScreen",
+    "default": "Home"
+  },
+  {
+    "source": "main.lua",
+    "action": "ReloadRegion",
+    "default": "F9"
+  },
+  {
+    "source": "main.lua",
+    "action": "BuildDiagnostics",
+    "default": "F10"
+  },
+  {
+    "source": "main.lua",
+    "action": "DumpDiagnostics",
+    "default": "F8"
+  },
+  {
+    "source": "map-teleport.lua",
+    "action": "MapTeleport",
+    "default": "MiddleMouseButton"
+  },
+  {
+    "source": "map-teleport.lua",
+    "action": "Map",
+    "default": "M"
+  },
+  {
+    "source": "map-teleport.lua",
+    "action": "Cancel",
+    "default": "Escape"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Fire",
+    "default": "LeftMouseButton"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Weapon1",
+    "default": "1"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Weapon2",
+    "default": "2"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Weapon3",
+    "default": "3"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Weapon4",
+    "default": "4"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Weapon5",
+    "default": "5"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Weapon6",
+    "default": "6"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Weapon7",
+    "default": "7"
+  },
+  {
+    "source": "player-loadout.lua",
+    "action": "Weapon8",
+    "default": "8"
+  },
+  {
+    "source": "power-lines.lua",
+    "action": "Fire",
+    "default": "LeftMouseButton"
+  },
+  {
+    "source": "power-lines.lua",
+    "action": "Cancel",
+    "default": "Escape"
+  },
+  {
+    "source": "power-lines.lua",
+    "action": "BuildMenu",
+    "default": "B"
+  },
+  {
+    "source": "rail-coupling.lua",
+    "action": "TrainCoupling",
+    "default": "Y"
+  },
+  {
+    "source": "vehicle-browser.lua",
+    "action": "VehicleMenu",
+    "default": "T"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat1",
+    "default": "Ctrl+1"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat2",
+    "default": "Ctrl+2"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat3",
+    "default": "Ctrl+3"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat4",
+    "default": "Ctrl+4"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat5",
+    "default": "Ctrl+5"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat6",
+    "default": "Ctrl+6"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat7",
+    "default": "Ctrl+7"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat8",
+    "default": "Ctrl+8"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleSeat9",
+    "default": "Ctrl+9"
+  },
+  {
+    "source": "vehicle-entry.lua",
+    "action": "VehicleEnterExit",
+    "default": "Q"
+  },
+  {
+    "source": "vehicle-placement.lua",
+    "action": "SpawnSelectedVehicle",
+    "default": "Insert"
+  },
+  {
+    "source": "vehicle-placement.lua",
+    "action": "NextVehicle",
+    "default": "PageUp"
+  },
+  {
+    "source": "vehicle-placement.lua",
+    "action": "PreviousVehicle",
+    "default": "PageDown"
+  },
+  {
+    "source": "vehicle-weapons.lua",
+    "action": "ReloadWeapon",
+    "default": "R"
+  },
+  {
+    "source": "vehicle-weapons.lua",
+    "action": "Fire",
+    "default": "LeftMouseButton"
+  },
+  {
+    "source": "zombie-waves.lua",
+    "action": "ZombieWaves",
+    "default": "Ctrl+P"
+  }
+]

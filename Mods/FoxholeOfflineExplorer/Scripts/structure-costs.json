@@ -1,0 +1,1389 @@
+{
+  "source": "BPStructureDynamicData.ResourceAmounts",
+  "costs": {
+    "AmmoFactory": {
+      "Cloth": 400
+    },
+    "ArtilleryAIT3": {
+      "Concrete": 20
+    },
+    "ATGunAIT2": {
+      "Cloth": 200
+    },
+    "ATGunAIT3": {
+      "Concrete": 20
+    },
+    "BarbedWireBuildSite": {},
+    "BPRelicApcStructure": {
+      "Wood": 200
+    },
+    "TrenchBuildSite": {},
+    "Campsite": {
+      "Cloth": 50
+    },
+    "CampsiteBuildSite": {},
+    "ComponentMine": {
+      "Cloth": 200
+    },
+    "ComponentMineBuildSite": {},
+    "ComponentsField": {},
+    "ConcreteBridge": {
+      "Cloth": 300
+    },
+    "ConcreteBridgeBuildSite": {},
+    "ConcreteMixer": {
+      "Wood": 75
+    },
+    "Construction": {
+      "Cloth": 100
+    },
+    "ConstructionYard": {
+      "Cloth": 400
+    },
+    "ConstructionYardBuildSite": {},
+    "Crane": {
+      "Cloth": 125
+    },
+    "DeployedISG": {
+      "Cloth": 40
+    },
+    "DeployedTripod": {
+      "Cloth": 20
+    },
+    "DestroyedAmmoFactory": {},
+    "DestroyedBarn": {},
+    "DestroyedBarn2": {},
+    "DestroyedComponentMine": {},
+    "DestroyedConcreteBridge": {},
+    "DestroyedConstructionYard": {},
+    "DestroyedDrawbridge": {},
+    "DestroyedDrawbridgeWood": {},
+    "DestroyedEngineeringCenter": {},
+    "DestroyedFactory": {},
+    "DestroyedFortForwardBaseT1": {},
+    "DestroyedFortForwardBaseT2": {},
+    "DestroyedFortForwardBaseT3": {},
+    "DestroyedForwardBase1": {},
+    "DestroyedGarage": {},
+    "DestroyedGarrisonFishHut": {},
+    "DestroyedGarrisonFishHut2": {},
+    "DestroyedGarrisonOutHouse": {},
+    "DestroyedHospital": {},
+    "DestroyedKeep": {},
+    "DestroyedLandingDock": {},
+    "DestroyedMassProduction": {},
+    "DestroyedObservationTower": {},
+    "DestroyedOilWell": {},
+    "DestroyedRefinery": {},
+    "DestroyedRelicBase1": {},
+    "DestroyedRelicBase2": {},
+    "DestroyedRelicBase3": {},
+    "DestroyedRocket": {},
+    "DestroyedRVWallT1": {},
+    "DestroyedRVWallT2": {},
+    "DestroyedRVWallT3": {},
+    "DestroyedSafeHouse": {},
+    "DestroyedScrapMine": {},
+    "DestroyedShipyard": {},
+    "DestroyedStaticBase1": {},
+    "DestroyedStaticBase2": {},
+    "DestroyedStaticBase3": {},
+    "DestroyedStaticCrane": {},
+    "DestroyedSeaport": {},
+    "DestroyedStorageFacility": {},
+    "DestroyedSulfurMine": {},
+    "DestroyedVehicleFactory": {},
+    "DestroyedWoodBridge": {},
+    "DestructableRock": {},
+    "Drawbridge": {
+      "Cloth": 250
+    },
+    "DrawbridgeBuildSite": {},
+    "DrawbridgeWood": {
+      "Cloth": 150
+    },
+    "DrawbridgeWoodBuildSite": {},
+    "DroppedItemStash": {},
+    "EngineeringCenter": {
+      "Cloth": 400
+    },
+    "EngineRoomT3": {
+      "Concrete": 15
+    },
+    "Factory": {
+      "Cloth": 400
+    },
+    "FactoryBuildSite": {},
+    "FestivalFlagHolder": {
+      "Cloth": 5
+    },
+    "FestivalPortal": {
+      "Cloth": 5
+    },
+    "FieldHospital": {
+      "Cloth": 200
+    },
+    "FortBaseT1": {
+      "Cloth": 300
+    },
+    "FortBaseT2": {
+      "Cloth": 100
+    },
+    "FortBaseT3": {
+      "Concrete": 25
+    },
+    "FortBuildSite": {},
+    "FortCornerT3": {
+      "Concrete": 15
+    },
+    "FortDestroyedT1": {
+      "Excavation": 40
+    },
+    "FortDestroyedT2": {
+      "Cloth": 75
+    },
+    "FortDestroyedT3": {
+      "Concrete": 15
+    },
+    "FortMachineGunAIBase": {
+      "Cloth": 50
+    },
+    "FortRampT1": {
+      "Cloth": 50
+    },
+    "FortRampT2": {
+      "Cloth": 50
+    },
+    "FortRampT3": {
+      "Concrete": 10
+    },
+    "FortT1": {
+      "Excavation": 75
+    },
+    "FortT2": {
+      "Cloth": 75
+    },
+    "FortT3": {
+      "Concrete": 15
+    },
+    "ForwardBase1": {
+      "Cloth": 300
+    },
+    "ForwardBase1BuildSite": {},
+    "Foxhole": {
+      "Excavation": 20
+    },
+    "FrontierBase": {
+      "Cloth": 50
+    },
+    "FrontierBaseBuildSite": {},
+    "Garage": {
+      "Cloth": 400
+    },
+    "GarrisonBarn1": {
+      "Cloth": 120
+    },
+    "GarrisonBarn2": {
+      "Cloth": 120
+    },
+    "GarrisonFishHut1": {
+      "Cloth": 120
+    },
+    "GarrisonFishHut2": {
+      "Cloth": 120
+    },
+    "GarrisonStation": {
+      "Cloth": 250
+    },
+    "GarrisonStation1": {
+      "Cloth": 250
+    },
+    "GateT1": {
+      "Cloth": 25
+    },
+    "GateT2": {
+      "Cloth": 50
+    },
+    "GateT3": {
+      "Concrete": 25
+    },
+    "GunNest": {
+      "Cloth": 100
+    },
+    "HomeRegionBase": {},
+    "Hospital": {
+      "Cloth": 400
+    },
+    "ItemStash": {},
+    "Keep": {
+      "Cloth": 300
+    },
+    "KeepBuildSite": {},
+    "LandingDock": {
+      "Cloth": 200
+    },
+    "LandingDockBuildSite": {},
+    "LRArtillery": {
+      "Concrete": 200
+    },
+    "MagicBox": {
+      "Cloth": 5
+    },
+    "MassProduction": {
+      "Cloth": 400
+    },
+    "MGAIT1": {
+      "Cloth": 75
+    },
+    "MGAIT2": {
+      "Cloth": 100
+    },
+    "MGAIT3": {
+      "Concrete": 15
+    },
+    "Motorboat": {
+      "Cloth": 60
+    },
+    "ObservationTower": {
+      "Cloth": 200
+    },
+    "OilWell": {
+      "Cloth": 200
+    },
+    "OilWellBuildSite": {},
+    "Refinery": {
+      "Cloth": 400
+    },
+    "RefineryBuildSite": {},
+    "RelicAPCHusk": {},
+    "RelicBase1": {
+      "Cloth": 200
+    },
+    "RelicBase1BuildSite": {},
+    "RelicBase2": {
+      "Cloth": 250
+    },
+    "RelicBase2BuildSite": {},
+    "RelicBase3": {
+      "Cloth": 300
+    },
+    "RelicBase3BuildSite": {},
+    "RelicBaseBase": {
+      "Cloth": 300
+    },
+    "ResourceBox": {
+      "Cloth": 5
+    },
+    "ResourceContainer": {
+      "Cloth": 50
+    },
+    "RifleAIT1": {
+      "Cloth": 50
+    },
+    "RifleAIT2": {
+      "Cloth": 75
+    },
+    "RifleAIT3": {
+      "Concrete": 15
+    },
+    "Rocket": {},
+    "RocketSite": {
+      "FacilityMaterials9": 100
+    },
+    "RVT1Room": {},
+    "RVT2Room": {},
+    "RVWallT1": {},
+    "RVWallT2": {},
+    "RVWallT3": {},
+    "SalvageField": {},
+    "ScrapMine": {
+      "Cloth": 200
+    },
+    "ScrapMineBuildSite": {},
+    "Seaport": {
+      "Cloth": 400
+    },
+    "Shippable": {
+      "Cloth": 100
+    },
+    "SeaportBuildSite": {},
+    "ShippingContainer": {
+      "Cloth": 100
+    },
+    "Shipyard": {
+      "Cloth": 400
+    },
+    "ShipyardBuildSite": {},
+    "SignPost": {
+      "Cloth": 25
+    },
+    "SignPostBuildSite": {},
+    "StaticArtillery": {
+      "Cloth": 150
+    },
+    "StaticBase1": {
+      "Cloth": 300
+    },
+    "StaticBase1BuildSite": {},
+    "StaticBase2": {
+      "Cloth": 200
+    },
+    "StaticBase2BuildSite": {},
+    "StaticBase3": {
+      "Cloth": 200
+    },
+    "StaticBase3BuildSite": {},
+    "StaticCrane": {
+      "Cloth": 100
+    },
+    "StorageBox": {
+      "Cloth": 25
+    },
+    "StorageBoxBuildSite": {},
+    "StorageFacility": {
+      "Cloth": 400
+    },
+    "StorageFacilityBuildSite": {},
+    "StructureItemStash": {},
+    "SulfurField": {},
+    "SulfurMine": {
+      "Cloth": 200
+    },
+    "SulfurMineBuildSite": {},
+    "TankStop": {
+      "MetalBeamMaterials": 3
+    },
+    "TownWExtraSmallG1": {
+      "Cloth": 150
+    },
+    "TownWExtraSmallG1Destroyed": {},
+    "TownWLargeG1BuildSite": {},
+    "TownWLargeG1Destroyed": {},
+    "TownWLargeG2": {
+      "Cloth": 150
+    },
+    "TownWLargeG2Destroyed": {},
+    "TownWLargeGS1BuildSite": {},
+    "TownWLargeGS1Destroyed": {},
+    "TownWMedAttachedG1": {
+      "Cloth": 150
+    },
+    "TownWMedAttachedG1Destroyed": {},
+    "TownWMedAttachedG2": {
+      "Cloth": 150
+    },
+    "TownWMedAttachedG2Destroyed": {},
+    "TownWMedG1": {
+      "Cloth": 150
+    },
+    "TownWMedG1Destroyed": {},
+    "TownWSmall1": {
+      "Cloth": 200
+    },
+    "TownWSmall1Destroyed": {},
+    "TrenchConnectorBuildSite": {},
+    "TrenchConnectorDestroyedT1": {
+      "Excavation": 115
+    },
+    "TrenchConnectorDestroyedT2": {
+      "Cloth": 75
+    },
+    "TrenchConnectorDestroyedT3": {
+      "Concrete": 15
+    },
+    "TrenchConnectorT1": {
+      "Excavation": 90
+    },
+    "TrenchConnectorT2": {
+      "Cloth": 60
+    },
+    "TrenchConnectorT3": {
+      "Concrete": 15
+    },
+    "TrenchDestroyedT1": {
+      "Excavation": 50
+    },
+    "TrenchDestroyedT2": {
+      "Excavation": 50
+    },
+    "TrenchDestroyedT3": {
+      "Excavation": 50
+    },
+    "TrenchT1": {
+      "Excavation": 75
+    },
+    "TrenchT2": {
+      "Cloth": 50
+    },
+    "TrenchT3": {
+      "Concrete": 10
+    },
+    "TroopShipBase": {
+      "Cloth": 100
+    },
+    "Tunnel": {
+      "Cloth": 250
+    },
+    "UniqueWBellTowerG1": {
+      "Cloth": 150
+    },
+    "UniqueWBellTowerG1Destroyed": {},
+    "UniqueWChurchG1": {
+      "Cloth": 150
+    },
+    "UniqueWChurchG1Destroyed": {},
+    "UniqueWCoalPlantG1": {
+      "Cloth": 150
+    },
+    "UniqueWCoalPlantG1Destroyed": {},
+    "UniqueWPubG1": {
+      "Cloth": 150
+    },
+    "UniqueWPubG1Destroyed": {},
+    "UniqueWTrainStationG1": {
+      "Cloth": 150
+    },
+    "UniqueWTrainStationG1Destroyed": {},
+    "UniqueWWarehouseG1": {
+      "Cloth": 150
+    },
+    "UniqueWWarehouseG1Destroyed": {},
+    "GarrisonStation2": {
+      "Cloth": 250
+    },
+    "UniqueWWarehouseG2Destroyed": {},
+    "UniqueWWarehouseG4": {
+      "Cloth": 150
+    },
+    "UniqueWWarehouseG4Destroyed": {},
+    "UniqueWWaterMillG1": {
+      "Cloth": 150
+    },
+    "UniqueWWaterMillG1Destroyed": {},
+    "UniqueWWindMillG1": {
+      "Cloth": 150
+    },
+    "UniqueWWindMillG1Destroyed": {},
+    "VehicleCrate": {
+      "Cloth": 50
+    },
+    "VehicleFactory": {
+      "Cloth": 400
+    },
+    "VehicleFactoryBuildSite": {},
+    "VehicleItemStash": {},
+    "VillageWLargeG1": {
+      "Cloth": 150
+    },
+    "VillageWLargeG1Destroyed": {},
+    "VillageWLargeG2": {
+      "Cloth": 150
+    },
+    "VillageWLargeG2Destroyed": {},
+    "VillageWMedAttachedG1": {
+      "Cloth": 150
+    },
+    "VillageWMedAttachedG1Destroyed": {},
+    "VillageWMedAttachedG2": {
+      "Cloth": 150
+    },
+    "VillageWMedAttachedG2Destroyed": {},
+    "VillageWSmallG1": {
+      "Cloth": 150
+    },
+    "VillageWSmallG1Destroyed": {},
+    "WallT1": {
+      "Cloth": 15
+    },
+    "WallT2": {
+      "Cloth": 30
+    },
+    "WallT3": {
+      "Concrete": 15
+    },
+    "WatchTower": {
+      "Cloth": 60
+    },
+    "WaterStorageFacility": {
+      "Cloth": 400
+    },
+    "WeaponRack": {
+      "Cloth": 25
+    },
+    "WoodBridge": {
+      "Cloth": 150
+    },
+    "WoodBridgeBuildSite": {},
+    "WorldSignPost": {
+      "Cloth": 25
+    },
+    "TrenchEmpT1": {
+      "Excavation": 75
+    },
+    "TrenchEmpT2": {
+      "Cloth": 50
+    },
+    "TrenchEmpT3": {
+      "Concrete": 10
+    },
+    "TrenchEmpBuildSite": {},
+    "TrenchEmpDestroyedT1": {
+      "Excavation": 50
+    },
+    "TrenchEmpDestroyedT2": {
+      "Excavation": 50
+    },
+    "TrenchEmpDestroyedT3": {
+      "Excavation": 50
+    },
+    "EmplacedInfantryW": {
+      "Cloth": 75
+    },
+    "EmplacedATW": {
+      "Cloth": 150
+    },
+    "UniqueWWarehouseG2BuildSite": {},
+    "CoastalGun": {
+      "Cloth": 200
+    },
+    "TunnelNodeProxy": {},
+    "StructureCrate": {
+      "Cloth": 50
+    },
+    "DestroyedCoastalGun": {},
+    "FortForwardBaseBuildSite": {},
+    "FortCornerT2": {
+      "Cloth": 75
+    },
+    "FortCornerT1": {
+      "Excavation": 75
+    },
+    "FortCornerBuildSite": {},
+    "FortCornerDestroyedT1": {
+      "Excavation": 40
+    },
+    "FortCornerDestroyedT2": {
+      "Cloth": 75
+    },
+    "FortCornerDestroyedT3": {
+      "Concrete": 15
+    },
+    "SoulFactory": {
+      "Cloth": 400
+    },
+    "DestroyedSoulFactory": {},
+    "SoulFactoryBuildSite": {},
+    "DestroyedBorderBase": {},
+    "BorderBase": {
+      "Cloth": 100
+    },
+    "DrawbridgeA": {
+      "Cloth": 300
+    },
+    "DrawbridgeB": {
+      "Cloth": 250
+    },
+    "DrawbridgeC": {
+      "Cloth": 350
+    },
+    "DestroyedDrawbridgeA": {},
+    "DestroyedDrawbridgeB": {},
+    "DestroyedDrawbridgeC": {},
+    "DrawbridgeABuildSite": {},
+    "DrawbridgeBBuildSite": {},
+    "DrawbridgeCBuildSite": {},
+    "EmplacedLightArtilleryW": {
+      "Wood": 35
+    },
+    "AmmoRoomT3": {
+      "Concrete": 10
+    },
+    "FirePitT1": {
+      "Cloth": 35
+    },
+    "FirePitBuildSite": {},
+    "EmplacedHeavyArtilleryW": {
+      "Wood": 175
+    },
+    "CraterMedium": {},
+    "EmplacedHeavyArtilleryC": {
+      "Wood": 195
+    },
+    "DeployedATRPGTW": {
+      "Cloth": 40
+    },
+    "TownBase1": {
+      "Cloth": 200
+    },
+    "TownBase2": {
+      "Cloth": 200
+    },
+    "TownBase3": {
+      "Cloth": 200
+    },
+    "TownBaseBuildSite": {},
+    "DestroyedTownBase1": {},
+    "DestroyedTownBase2": {},
+    "DestroyedTownBase3": {},
+    "TownCMedGarrisonG1": {
+      "Cloth": 150
+    },
+    "TownCMedGarrisonG1Destroyed": {},
+    "TownCMedGarrisonG2": {
+      "Cloth": 150
+    },
+    "TownCMedGarrisonG2Destroyed": {},
+    "TownCLargeGarrisonGS1": {
+      "Cloth": 250
+    },
+    "TownCLargeGarrisonGS1BuildSite": {},
+    "TownCLargeGarrisonGS1Destroyed": {},
+    "RockLarge": {
+      "Cloth": 5
+    },
+    "TownCSmallG1": {
+      "Cloth": 150
+    },
+    "TownCSmallG1Destroyed": {},
+    "TownCSmallG2": {
+      "Cloth": 150
+    },
+    "TownCSmallG2Destroyed": {},
+    "DeployedMGTW": {
+      "Cloth": 40
+    },
+    "DeployedMGTC": {
+      "Cloth": 40
+    },
+    "IntelCenter": {
+      "Concrete": 125
+    },
+    "OilPipelineSegment": {
+      "Cloth": 100
+    },
+    "SandbagHalfSpline": {
+      "SandbagMaterials": 3
+    },
+    "BarbedWireSpline": {
+      "BarbedWireMaterials": 3
+    },
+    "SandbagFullSpline": {
+      "SandbagMaterials": 3
+    },
+    "EngineRoomT2": {
+      "Cloth": 100
+    },
+    "DeployedListeningKit": {},
+    "TrenchFill": {
+      "Excavation": 75
+    },
+    "TrenchConnectorFill": {
+      "Excavation": 90
+    },
+    "TrenchEmpFill": {
+      "Excavation": 75
+    },
+    "FortFill": {
+      "Excavation": 75
+    },
+    "FortCornerFill": {
+      "Excavation": 75
+    },
+    "ObservationBunkerT2": {
+      "Cloth": 125
+    },
+    "ObservationBunkerT3": {
+      "Concrete": 10
+    },
+    "RiflePillbox": {
+      "Cloth": 60
+    },
+    "MGPillbox": {
+      "Cloth": 75
+    },
+    "ATPillbox": {
+      "Cloth": 75
+    },
+    "BarbedWireWallSpline": {
+      "BarbedWireMaterials": 3
+    },
+    "FoxholeFill": {
+      "Excavation": 20
+    },
+    "FieldBridge": {
+      "MetalBeamMaterials": 5
+    },
+    "CraterLarge": {},
+    "CraterMediumFill": {
+      "Excavation": 200
+    },
+    "CraterLargeFill": {
+      "Excavation": 250
+    },
+    "DeployedATRifleTC": {
+      "Cloth": 40
+    },
+    "DeployedRPGTW": {
+      "Cloth": 40
+    },
+    "WallSplineT1": {
+      "Cloth": 15
+    },
+    "WallSplineT2": {
+      "Cloth": 30
+    },
+    "WallSplineT3": {
+      "Concrete": 15
+    },
+    "TrainBridgeA": {
+      "Cloth": 200
+    },
+    "TrainBridgeC": {
+      "Cloth": 300
+    },
+    "TrainBridgeB": {
+      "Cloth": 300
+    },
+    "LargeCrane": {
+      "FacilityMaterials2": 250
+    },
+    "MaintenanceTunnel": {
+      "Cloth": 50
+    },
+    "EmplacedInfantryC": {
+      "Cloth": 100
+    },
+    "EmplacedATLargeW": {},
+    "EmplacedCannonLargeC": {},
+    "EmplacedIndirectC": {
+      "Cloth": 125
+    },
+    "FacilityPipe": {
+      "PipeMaterials": 1
+    },
+    "FacilitySiloOil": {
+      "PipeMaterials": 5
+    },
+    "FacilityPipeUnderground": {
+      "PipeMaterials": 6
+    },
+    "RailTrackSpline": {
+      "FacilityMaterials2": 5
+    },
+    "Foundation01T3": {
+      "Concrete": 5
+    },
+    "Foundation02T3": {
+      "Concrete": 5
+    },
+    "FoundationRamp01T3": {
+      "Concrete": 5
+    },
+    "FoundationRamp02T3": {
+      "Concrete": 5
+    },
+    "PowerPole": {
+      "Cloth": 20
+    },
+    "PowerLine": {},
+    "OilField": {},
+    "Foundation011x2T3": {
+      "Concrete": 10
+    },
+    "Foundation012x2T3": {
+      "Concrete": 15
+    },
+    "FoundationRamp011x2T3": {
+      "Concrete": 10
+    },
+    "FoundationRamp012x2T3": {
+      "Concrete": 15
+    },
+    "MaterialPlatform": {
+      "Cloth": 25
+    },
+    "FacilityRefinery1": {
+      "Cloth": 200
+    },
+    "EmplacedMultiC": {
+      "Wood": 35
+    },
+    "FacilityRefineryOil": {
+      "FacilityMaterials1": 50
+    },
+    "FacilityRefineryCoal": {
+      "FacilityMaterials1": 50
+    },
+    "FacilityRefinery2": {
+      "FacilityMaterials1": 125
+    },
+    "FacilityVehicleFactory1": {
+      "FacilityMaterials1": 75
+    },
+    "FacilityVehicleFactory2": {
+      "FacilityMaterials2": 250
+    },
+    "FacilityMineResource1": {
+      "FacilityMaterials1": 150
+    },
+    "FacilityMineResource2": {
+      "FacilityMaterials2": 45
+    },
+    "FacilityMineResource3": {
+      "FacilityMaterials2": 45
+    },
+    "FacilityMineResource4": {
+      "FacilityMaterials1": 175
+    },
+    "FacilityMineOil": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityMineWater": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityPowerDiesel": {
+      "Cloth": 150
+    },
+    "FacilityPowerOil": {
+      "FacilityMaterials2": 25
+    },
+    "FacilityFactoryAmmo": {
+      "FacilityMaterials2": 25
+    },
+    "FacilityTransferResource": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityTransferMaterial": {
+      "FacilityMaterials1": 35
+    },
+    "CoalField": {},
+    "FacilityModificationCenter": {
+      "FacilityMaterials2": 150
+    },
+    "Foundation01T1": {
+      "GroundMaterials": 75
+    },
+    "Foundation02T1": {
+      "GroundMaterials": 75
+    },
+    "FoundationRamp01T1": {
+      "GroundMaterials": 75
+    },
+    "FoundationRamp02T1": {
+      "GroundMaterials": 75
+    },
+    "Foundation011x2T1": {
+      "GroundMaterials": 115
+    },
+    "Foundation012x2T1": {
+      "GroundMaterials": 150
+    },
+    "FoundationRamp011x2T1": {
+      "GroundMaterials": 115
+    },
+    "FoundationRamp012x2T1": {
+      "GroundMaterials": 150
+    },
+    "FacilityRoad": {
+      "GroundMaterials": 150
+    },
+    "SmallRailTrackSpline": {
+      "FacilityMaterials1": 25
+    },
+    "RailTrackSplineBiarc": {
+      "FacilityMaterials2": 5
+    },
+    "SmallRailTrackSplineBiarc": {
+      "FacilityMaterials1": 25
+    },
+    "FacilityCrane": {
+      "FacilityMaterials2": 10
+    },
+    "CraneRailTrackSpline": {
+      "FacilityMaterials2": 25
+    },
+    "NoVisRailTrackSpline": {
+      "FacilityMaterials2": 5
+    },
+    "FacilityPipeOverhead": {
+      "PipeMaterials": 2
+    },
+    "FacilityTransferLiquid": {
+      "FacilityMaterials1": 35
+    },
+    "LiquidContainer": {
+      "Cloth": 100
+    },
+    "FacilityPipeValve": {
+      "PipeMaterials": 2
+    },
+    "FacilityCatwalkBridge": {
+      "FacilityMaterials2": 10
+    },
+    "RailTrackSplineFoundation": {
+      "FacilityMaterials2": 5
+    },
+    "FacilityCatwalkStairs": {
+      "FacilityMaterials2": 10
+    },
+    "FacilityCatwalkPlatform": {
+      "FacilityMaterials2": 10
+    },
+    "SmallRailTrackSplineFoundation": {
+      "FacilityMaterials1": 25
+    },
+    "DestroyedTrainBridgeA": {},
+    "DestroyedTrainBridgeC": {},
+    "TrainBridgeABuildSite": {},
+    "TrainBridgeCBuildSite": {},
+    "PowerBox": {
+      "FacilityMaterials1": 25
+    },
+    "DeployedGrenadeLauncherTC": {
+      "Cloth": 40
+    },
+    "TankStopSplineT3": {
+      "Concrete": 10
+    },
+    "AmmoRoomT2": {
+      "Cloth": 35
+    },
+    "PreplacedRailTrackSplineBiarc": {
+      "FacilityMaterials2": 5
+    },
+    "PreplacedRailTrackSplineFoundation": {
+      "FacilityMaterials2": 5
+    },
+    "TrenchT2Fill": {
+      "Cloth": 50
+    },
+    "TrenchEmpT2Fill": {
+      "Cloth": 50
+    },
+    "FortT2Fill": {
+      "Cloth": 75
+    },
+    "FortCornerT2Fill": {
+      "Cloth": 75
+    },
+    "TrenchConnectorT2Fill": {
+      "Cloth": 60
+    },
+    "DeployedExplosiveTripod": {
+      "Cloth": 20
+    },
+    "DeployedSatchelChargeT": {
+      "Cloth": 20
+    },
+    "RocketPartBottom": {},
+    "RocketPartCenter": {},
+    "RocketPartTop": {},
+    "RocketTarget": {},
+    "RocketGroundZero": {},
+    "FacilityVehicleFactory3": {
+      "FacilityMaterials9": 35
+    },
+    "FieldPier": {
+      "MetalBeamMaterials": 50
+    },
+    "FacilityMineOilRig": {
+      "FacilityMaterials1": 100
+    },
+    "DestroyedFacilityMineOilRig": {},
+    "ShipPart1": {
+      "Cloth": 100
+    },
+    "ShipPart2": {
+      "FacilityMaterials1": 2
+    },
+    "ShipPart3": {},
+    "FacilityRefinery1Destroyed": {
+      "Cloth": 200
+    },
+    "FacilityRefinery2Destroyed": {
+      "FacilityMaterials1": 125
+    },
+    "FacilityRefineryCoalDestroyed": {
+      "FacilityMaterials1": 50
+    },
+    "FacilityRefineryOilDestroyed": {
+      "FacilityMaterials1": 50
+    },
+    "FacilityTransferResourceDestroyed": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityTransferMaterialDestroyed": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityTransferLiquidDestroyed": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityVehicleFactory1Destroyed": {
+      "FacilityMaterials1": 75
+    },
+    "FacilityVehicleFactory2Destroyed": {
+      "FacilityMaterials2": 250
+    },
+    "FacilityVehicleFactory3Destroyed": {
+      "FacilityMaterials9": 35
+    },
+    "FacilityModificationCenterDestroyed": {
+      "FacilityMaterials2": 150
+    },
+    "FacilityPowerDieselDestroyed": {
+      "Cloth": 150
+    },
+    "FacilityPowerOilDestroyed": {
+      "FacilityMaterials2": 25
+    },
+    "FacilityFactoryAmmoDestroyed": {
+      "FacilityMaterials2": 25
+    },
+    "FacilitySiloOilDestroyed": {
+      "FacilityMaterials1": 15
+    },
+    "FacilityMineResourceDestroyed": {
+      "FacilityMaterials1": 150
+    },
+    "FacilityMineOilDestroyed": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityMineWaterDestroyed": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityMineResource1Destroyed": {
+      "FacilityMaterials1": 150
+    },
+    "FacilityMineResource2Destroyed": {
+      "FacilityMaterials1": 150
+    },
+    "FacilityMineResource3Destroyed": {
+      "FacilityMaterials1": 150
+    },
+    "FacilityMineResource4Destroyed": {
+      "FacilityMaterials1": 150
+    },
+    "RocketSiteDestroyed": {
+      "FacilityMaterials9": 100
+    },
+    "TrenchEmpFirePitT1": {
+      "Cloth": 25
+    },
+    "TrenchEmpFirePitT2": {
+      "Cloth": 25
+    },
+    "TrenchEmpFirePitT3": {
+      "Cloth": 25
+    },
+    "FortFirePitT1": {
+      "Cloth": 35
+    },
+    "FortFirePitT2": {
+      "Cloth": 40
+    },
+    "FortFirePitT3": {
+      "Concrete": 15
+    },
+    "FirePitT2": {
+      "MetalBeamMaterials": 3
+    },
+    "WeatherStation": {
+      "Concrete": 125
+    },
+    "DeployedWindsockT": {},
+    "FirePitLore": {
+      "Cloth": 35
+    },
+    "FacilityFactorySmallArms": {
+      "FacilityMaterials1": 250
+    },
+    "FacilityFactorySmallArmsDestroyed": {
+      "FacilityMaterials1": 250
+    },
+    "MedicalRoomT2": {
+      "Cloth": 75
+    },
+    "MedicalRoomT3": {
+      "Concrete": 10
+    },
+    "MedicalRoomT1": {
+      "Cloth": 75
+    },
+    "FacilityTransferCrate": {
+      "FacilityMaterials1": 35
+    },
+    "FacilityTransferCrateDestroyed": {
+      "FacilityMaterials1": 35
+    },
+    "MGAIT1Destroyed": {
+      "Excavation": 40
+    },
+    "MGAIT2Destroyed": {
+      "Cloth": 75
+    },
+    "MGAIT3Destroyed": {
+      "Concrete": 15
+    },
+    "RifleAIT1Destroyed": {
+      "Excavation": 40
+    },
+    "RifleAIT2Destroyed": {
+      "Cloth": 75
+    },
+    "RifleAIT3Destroyed": {
+      "Concrete": 15
+    },
+    "ATGunAIT2Destroyed": {
+      "Cloth": 75
+    },
+    "ATGunAIT3Destroyed": {
+      "Concrete": 15
+    },
+    "ArtilleryAIT3Destroyed": {
+      "Concrete": 15
+    },
+    "ObservationBunkerT2Destroyed": {
+      "Cloth": 75
+    },
+    "ObservationBunkerT3Destroyed": {
+      "Concrete": 15
+    },
+    "TankMineSpline": {
+      "TankMine": 10
+    },
+    "InfantryMineSpline": {
+      "InfantryMine": 10
+    },
+    "MineSpline": {
+      "Excavation": 75
+    },
+    "TankMineProxy": {},
+    "InfantryMineProxy": {},
+    "UniqueCChurchG1": {
+      "Cloth": 150
+    },
+    "UniqueCChurchG1Destroyed": {},
+    "DeployedBannerTC": {},
+    "DeployedBannerTW": {},
+    "TrenchIntT1": {
+      "Excavation": 75
+    },
+    "ATGunAIT1": {
+      "Cloth": 125
+    },
+    "TrenchIntBuildSite": {},
+    "ArtilleryAIT1": {
+      "Cloth": 120
+    },
+    "ArtilleryAIT2": {
+      "Cloth": 200
+    },
+    "ATGunAIT1Destroyed": {
+      "Cloth": 75
+    },
+    "ArtilleryAIT2Destroyed": {
+      "Cloth": 75
+    },
+    "ArtilleryAIT1Destroyed": {
+      "Cloth": 75
+    },
+    "ATGunAIT1Breached": {
+      "Cloth": 75
+    },
+    "ATGunAIT2Breached": {
+      "Cloth": 75
+    },
+    "ATGunAIT3Breached": {
+      "Concrete": 15
+    },
+    "RifleAIT1Breached": {
+      "Excavation": 40
+    },
+    "RifleAIT2Breached": {
+      "Cloth": 75
+    },
+    "RifleAIT3Breached": {
+      "Concrete": 15
+    },
+    "MGAIT1Breached": {
+      "Excavation": 40
+    },
+    "MGAIT2Breached": {
+      "Cloth": 75
+    },
+    "MGAIT3Breached": {
+      "Concrete": 15
+    },
+    "ArtilleryAIT1Breached": {
+      "Excavation": 40
+    },
+    "ArtilleryAIT2Breached": {
+      "Cloth": 75
+    },
+    "ArtilleryAIT3Breached": {
+      "Concrete": 15
+    },
+    "ObservationBunkerT2Breached": {
+      "Cloth": 75
+    },
+    "ObservationBunkerT3Breached": {
+      "Concrete": 15
+    },
+    "ConstructionEquipment": {
+      "Wood": 50
+    },
+    "FortBreachedT1": {
+      "Excavation": 40
+    },
+    "FortBreachedT2": {
+      "Cloth": 75
+    },
+    "FortBreachedT3": {
+      "Concrete": 15
+    },
+    "FortCornerBreachedT1": {
+      "Excavation": 40
+    },
+    "FortCornerBreachedT2": {
+      "Cloth": 75
+    },
+    "FortCornerBreachedT3": {
+      "Concrete": 15
+    },
+    "FortArtilleryShelterT1": {
+      "Cloth": 75
+    },
+    "FortArtilleryShelterT2": {
+      "Cloth": 150
+    },
+    "FortArtilleryShelterT3": {
+      "Concrete": 25
+    },
+    "ObservationBunkerT1": {
+      "Cloth": 75
+    },
+    "ObservationBunkerT1Destroyed": {
+      "Cloth": 75
+    },
+    "ObservationBunkerT1Breached": {
+      "Cloth": 75
+    },
+    "FortFlameT1": {
+      "Excavation": 75
+    },
+    "FortFlameT2": {
+      "Cloth": 75
+    },
+    "FortFlameT3": {
+      "Concrete": 15
+    },
+    "FacilityWeaponAssembly": {
+      "FacilityMaterials1": 250
+    },
+    "TrenchIntT2": {
+      "Cloth": 50
+    },
+    "TrenchIntDestroyedT1": {
+      "Excavation": 50
+    },
+    "TrenchIntT3": {
+      "Concrete": 10
+    },
+    "TrenchIntDestroyedT2": {
+      "Excavation": 50
+    },
+    "TrenchIntDestroyedT3": {
+      "Excavation": 50
+    },
+    "TrenchIntFill": {
+      "Excavation": 75
+    },
+    "TrenchIntT2Fill": {
+      "Cloth": 50
+    },
+    "FortEmpT3": {
+      "Concrete": 125
+    },
+    "FortGarrisonStation": {
+      "Concrete": 125
+    },
+    "FortLRArtilleryPart": {
+      "Cloth": 100
+    },
+    "FortIntelCenterPart": {
+      "Cloth": 100
+    },
+    "FortWeatherStationPart": {
+      "Cloth": 100
+    },
+    "FortConstructionPart": {
+      "Cloth": 100
+    },
+    "FortStructurePart": {
+      "Cloth": 100
+    },
+    "FortGarrisonStationPart": {
+      "Cloth": 100
+    },
+    "LRArtilleryDestroyed": {
+      "Concrete": 15
+    },
+    "AircraftCrate": {
+      "Cloth": 50
+    },
+    "ISGPillbox": {
+      "Cloth": 85
+    },
+    "AircraftFactory": {
+      "Cloth": 400
+    },
+    "AircraftDepot": {
+      "Cloth": 400
+    },
+    "FortLargeRadar": {
+      "Concrete": 125
+    },
+    "FortLargeRadarPart": {
+      "Cloth": 100
+    },
+    "WaterMineSpline": {
+      "WaterMine": 10
+    },
+    "SurfaceWaterMineSpline": {
+      "SurfaceWaterMine": 10
+    },
+    "FacilityFactoryAircraft": {
+      "FacilityMaterials2": 250
+    },
+    "AircraftDepotDestroyed": {},
+    "AircraftRunwayT1": {
+      "Cloth": 400
+    },
+    "AircraftRunwayT2": {
+      "concrete": 125
+    },
+    "AircraftRunwayDestroyed": {
+      "Cloth": 400
+    },
+    "AircraftFactoryDestroyed": {
+      "Cloth": 400
+    },
+    "FacilityFactoryAircraftDestroyed": {
+      "FacilityMaterials2": 25
+    },
+    "EmplacedAircraftW": {
+      "Wood": 175
+    },
+    "EmplacedAircraftC": {
+      "Wood": 175
+    },
+    "ConcreteBridgeNoBlocker": {
+      "Cloth": 300
+    },
+    "ConcreteBridgeBuildSiteNoBlocker": {},
+    "DestroyedConcreteBridgeNoBlocker": {},
+    "FortLargeRadarDestroyed": {
+      "Concrete": 15
+    }
+  }
+}

@@ -1,0 +1,2114 @@
+{
+  "source": "Original cooked ModificationSlotData.ResourceAmounts (before sandbox overrides)",
+  "slots": {
+    "BPFacilityFactoryAircraft_UpgradeSlotComponent_C": {
+      "AircraftStrategic": {
+        "T1": {
+          "FacilityMaterials9": 15
+        }
+      },
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPFacilityFactoryAmmo_UpgradeSlotComponent_C": {
+      "TripodFactory": {
+        "T1": {
+          "FacilityMaterials1": 50
+        }
+      },
+      "RocketFactory": {
+        "T1": {
+          "FacilityMaterials2": 35
+        }
+      },
+      "LargeShellFactory": {
+        "T1": {
+          "FacilityMaterials2": 175
+        }
+      },
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPFacilityFactorySmallArms_UpgradeSlotComponent_C": {
+      "SpecialWeapons": {
+        "T1": {
+          "FacilityMaterials2": 35
+        }
+      },
+      "InfantryAmmo": {
+        "T1": {
+          "FacilityMaterials2": 175
+        }
+      },
+      "HeavyAmmo": {
+        "T1": {
+          "FacilityMaterials2": 250
+        }
+      },
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPFacilityMineOil_UpgradeSlotComponent_C": {
+      "Electric": {
+        "T1": {
+          "FacilityMaterials2": 25
+        }
+      },
+      "Fracker": {
+        "T1": {
+          "FacilityMaterials3": 25
+        }
+      }
+    },
+    "BPFacilityMineResource1_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Excavator": {
+        "T1": {
+          "FacilityMaterials3": 10
+        }
+      }
+    },
+    "BPFacilityMineResource2_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Excavator": {
+        "T1": {
+          "FacilityMaterials2": 75
+        }
+      }
+    },
+    "BPFacilityMineResource3_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Excavator": {
+        "T1": {
+          "FacilityMaterials3": 20
+        }
+      }
+    },
+    "BPFacilityMineResource4_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Excavator": {
+        "T1": {
+          "FacilityMaterials3": 10
+        }
+      }
+    },
+    "BPFacilityMineResource_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPFacilityMineWater_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Electric": {
+        "T1": {
+          "FacilityMaterials1": 150
+        }
+      }
+    },
+    "BPFacilityPipeOverhead_UpgradeSlotComponent_C": {
+      "Insulation": {
+        "T1": {
+          "PipeMaterials": 1
+        }
+      }
+    },
+    "BPFacilityPipeUnderground_UpgradeSlotComponent_C": {
+      "Insulation": {
+        "T1": {
+          "PipeMaterials": 1
+        }
+      }
+    },
+    "BPFacilityPipeValve_UpgradeSlotComponent_C": {
+      "Insulation": {
+        "T1": {
+          "PipeMaterials": 1
+        }
+      }
+    },
+    "BPFacilityPipe_UpgradeSlotComponent_C": {
+      "Insulation": {
+        "T1": {
+          "PipeMaterials": 1
+        }
+      }
+    },
+    "BPFacilityPowerDiesel_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Petrol": {
+        "T1": {
+          "FacilityMaterials1": 100
+        }
+      },
+      "Coal": {
+        "T1": {
+          "FacilityMaterials1": 100
+        }
+      }
+    },
+    "BPFacilityPowerOil_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "SulfuricReactor": {
+        "T1": {
+          "FacilityMaterials3": 25
+        }
+      }
+    },
+    "BPFacilityRefinery1_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Forge": {
+        "T1": {
+          "FacilityMaterials1": 200
+        }
+      },
+      "MetalPress": {
+        "T1": {
+          "FacilityMaterials1": 25
+        }
+      },
+      "Recycler": {
+        "T1": {
+          "cloth": 50
+        }
+      },
+      "Smelter": {
+        "T1": {
+          "FacilityMaterials1": 25
+        }
+      }
+    },
+    "BPFacilityRefinery2_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Recycler": {
+        "T1": {
+          "FacilityMaterials1": 150
+        }
+      },
+      "BlastFurnace": {
+        "T1": {
+          "FacilityMaterials2": 200
+        }
+      },
+      "EngineeringStation": {
+        "T1": {
+          "FacilityMaterials2": 150
+        }
+      }
+    },
+    "BPFacilityRefineryCoal_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "CokeFurnace": {
+        "T1": {
+          "FacilityMaterials1": 200
+        }
+      },
+      "CoalLiquefier": {
+        "T1": {
+          "FacilityMaterials2": 20
+        }
+      },
+      "AdvCoalLiquefier": {
+        "T1": {
+          "FacilityMaterials3": 40
+        }
+      }
+    },
+    "BPFacilityRefineryOil_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      },
+      "Reformer": {
+        "T1": {
+          "FacilityMaterials1": 200
+        }
+      },
+      "CrackingUnit": {
+        "T1": {
+          "FacilityMaterials2": 20
+        }
+      },
+      "PetrochemicalPlant": {
+        "T1": {
+          "FacilityMaterials3": 25
+        }
+      }
+    },
+    "BPFacilitySiloOil_UpgradeSlotComponent_C": {
+      "Insulation": {
+        "T1": {
+          "PipeMaterials": 1
+        }
+      }
+    },
+    "BPFacilityVehicleFactory1_UpgradeSlotComponent_C": {
+      "ShipAssembly": {
+        "T1": {
+          "FacilityMaterials9": 10
+        }
+      },
+      "MotorPool": {
+        "T1": {
+          "FacilityMaterials1": 200
+        }
+      },
+      "ArtilleryFactory": {
+        "T1": {
+          "FacilityMaterials2": 65
+        }
+      },
+      "LightVehicleAssembly": {
+        "T1": {
+          "FacilityMaterials2": 25
+        }
+      },
+      "TankAssembly": {
+        "T1": {
+          "FacilityMaterials2": 200
+        }
+      },
+      "WeaponsPlatformAssembly": {
+        "T1": {
+          "FacilityMaterials3": 20
+        }
+      },
+      "RocketAssembly": {
+        "T1": {
+          "FacilityMaterials9": 35
+        }
+      },
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPFacilityVehicleFactory2_UpgradeSlotComponent_C": {
+      "AircraftAssembly": {
+        "T1": {
+          "FacilityMaterials9": 5
+        }
+      },
+      "TrainAssembly": {
+        "T1": {
+          "FacilityMaterials3": 150
+        }
+      },
+      "HeavyTankAssembly": {
+        "T1": {
+          "FacilityMaterials3": 150
+        }
+      },
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPFacilityVehicleFactory3_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPFacilityWeaponAssembly_UpgradeSlotComponent_C": {
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPFortCommonDefenseMods_BackDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCommonDefenseMods_FrontDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCommonDefenseMods_LeftDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCommonDefenseMods_RightDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCommonModsMinimal_BackModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonModsMinimal_FrontModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonModsMinimal_LeftModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonModsMinimal_RightModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonMods_BackInfraModSlot_C": {
+      "BunkBed": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Desk": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Module": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Lockers": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "RadioStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Chalkboard": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "StrategicMap": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "DishWashStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Latrine": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Kitchen": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Pantry": {
+        "T2": {
+          "Cloth": 50
+        }
+      }
+    },
+    "BPFortCommonMods_BackModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonMods_FrontInfraModSlot_C": {
+      "BunkBed": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Desk": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Module": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Lockers": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "RadioStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Chalkboard": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "StrategicMap": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "DishWashStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Latrine": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Kitchen": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Pantry": {
+        "T2": {
+          "Cloth": 50
+        }
+      }
+    },
+    "BPFortCommonMods_FrontModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonMods_LeftInfraModSlot_C": {
+      "BunkBed": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Desk": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Module": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Lockers": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "RadioStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Chalkboard": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "StrategicMap": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "DishWashStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Latrine": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Kitchen": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Pantry": {
+        "T2": {
+          "Cloth": 50
+        }
+      }
+    },
+    "BPFortCommonMods_LeftModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonMods_RightInfraModSlot_C": {
+      "BunkBed": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Desk": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Module": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Lockers": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "RadioStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Chalkboard": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "StrategicMap": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "DishWashStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Latrine": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Kitchen": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Pantry": {
+        "T2": {
+          "Cloth": 50
+        }
+      }
+    },
+    "BPFortCommonMods_RightModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonT2T3ModsMinimal_BackFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT2T3ModsMinimal_FrontFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT2T3ModsMinimal_LeftFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT2T3ModsMinimal_RightFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT2T3Mods_BackFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT2T3Mods_FortRoofModSlot_C": {
+      "Default": {
+        "T2": {},
+        "T3": {}
+      },
+      "Ladder": {
+        "T2": {
+          "cloth": 20
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT2T3Mods_FrontFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT2T3Mods_LeftFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT2T3Mods_RightFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCommonT3Mods_BackFortInteriorFiringPortModSlot_C": {
+      "InteriorFiringPort": {
+        "T3": {
+          "Cloth": 10
+        }
+      }
+    },
+    "BPFortCommonT3Mods_FrontFortInteriorFiringPortModSlot_C": {
+      "InteriorFiringPort": {
+        "T3": {
+          "Cloth": 10
+        }
+      }
+    },
+    "BPFortCommonT3Mods_LeftFortInteriorFiringPortModSlot_C": {
+      "InteriorFiringPort": {
+        "T3": {
+          "Cloth": 10
+        }
+      }
+    },
+    "BPFortCommonT3Mods_RightFortInteriorFiringPortModSlot_C": {
+      "InteriorFiringPort": {
+        "T3": {
+          "Cloth": 10
+        }
+      }
+    },
+    "BPFortCommonThreeWallsMods_BackModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonThreeWallsMods_FrontModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCommonThreeWallsMods_RightModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCornerCommonDefenseMods_AngleDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCornerCommonDefenseMods_BackDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCornerCommonDefenseMods_FrontDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCornerCommonDefenseMods_LeftDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCornerCommonDefenseMods_RightDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortCornerCommonMods_AngleInfraModSlot_C": {
+      "BunkBed": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Desk": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Module": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Lockers": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "RadioStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Chalkboard": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "StrategicMap": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "DishWashStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Latrine": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Kitchen": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Pantry": {
+        "T2": {
+          "Cloth": 50
+        }
+      }
+    },
+    "BPFortCornerCommonMods_AngleModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCornerCommonMods_BackInfraModSlot_C": {
+      "BunkBed": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Desk": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Module": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Lockers": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "RadioStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Chalkboard": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "StrategicMap": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "DishWashStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Latrine": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Kitchen": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Pantry": {
+        "T2": {
+          "Cloth": 50
+        }
+      }
+    },
+    "BPFortCornerCommonMods_BackModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCornerCommonMods_LeftInfraModSlot_C": {
+      "BunkBed": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Desk": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Module": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Lockers": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "RadioStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Chalkboard": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "StrategicMap": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "DishWashStation": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Latrine": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Kitchen": {
+        "T2": {
+          "Cloth": 50
+        }
+      },
+      "Pantry": {
+        "T2": {
+          "Cloth": 50
+        }
+      }
+    },
+    "BPFortCornerCommonMods_LeftModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortCornerCommonT2T3Mods_AngleFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCornerCommonT2T3Mods_BackFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortCornerCommonT2T3Mods_LeftFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {}
+      }
+    },
+    "BPFortEngineRoomModSlot_C": {
+      "PowerConnection": {
+        "T2": {
+          "Cloth": 100
+        },
+        "T3": {
+          "Cloth": 100
+        }
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortEngineRoomMods_BackModSlot_C": {
+      "PowerConnection": {
+        "T2": {
+          "Cloth": 100
+        },
+        "T3": {
+          "Cloth": 100
+        }
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortEngineRoomMods_FrontModSlot_C": {
+      "PowerConnection": {
+        "T2": {
+          "Cloth": 100
+        },
+        "T3": {
+          "Cloth": 100
+        }
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortEngineRoomMods_LeftModSlot_C": {
+      "PowerConnection": {
+        "T2": {
+          "Cloth": 100
+        },
+        "T3": {
+          "Cloth": 100
+        }
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortEngineRoomMods_RightModSlot_C": {
+      "PowerConnection": {
+        "T2": {
+          "Cloth": 100
+        },
+        "T3": {
+          "Cloth": 100
+        }
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortFlameCommonThreeWallsMods_BackModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortFlameCommonThreeWallsMods_FrontModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortFlameCommonThreeWallsMods_LeftModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortInfraModSlot_C": {
+      "BunkBed": {
+        "T2": {}
+      },
+      "Desk": {
+        "T2": {}
+      },
+      "Module": {
+        "T2": {}
+      },
+      "Lockers": {
+        "T2": {}
+      },
+      "RadioStation": {
+        "T2": {}
+      },
+      "Chalkboard": {
+        "T2": {}
+      },
+      "StrategicMap": {
+        "T2": {}
+      },
+      "DishWashStation": {
+        "T2": {}
+      },
+      "Latrine": {
+        "T2": {}
+      },
+      "Kitchen": {
+        "T2": {}
+      },
+      "Pantry": {
+        "T2": {}
+      }
+    },
+    "BPFortInteriorFiringPortModSlot_C": {
+      "InteriorFiringPort": {
+        "T3": {}
+      }
+    },
+    "BPFortRampCommonDefenseMods_BackDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortRampCommonDefenseMods_FrontDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortRampCommonDefenseMods_LeftDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortRampCommonDefenseMods_RightDefenseModSlot_C": {
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPFortRampCommonMods_BackModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortRampCommonMods_LeftModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortRampCommonMods_RightModSlot_C": {
+      "Door": {
+        "T1": {
+          "Cloth": 20
+        },
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortRampCommonT2T3Mods_BackFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortRampCommonT2T3Mods_LeftFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortRampCommonT2T3Mods_RightFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {
+          "Cloth": 30
+        },
+        "T3": {}
+      }
+    },
+    "BPFortRoofModSlot_C": {
+      "Default": {
+        "T2": {},
+        "T3": {}
+      },
+      "Ladder": {
+        "T2": {},
+        "T3": {}
+      }
+    },
+    "BPFortStairsModSlot_C": {
+      "Stairs": {
+        "T2": {},
+        "T3": {}
+      }
+    },
+    "BPFortWallModSlot_C": {
+      "Door": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "FiringPort": {
+        "T1": {},
+        "T2": {},
+        "T3": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPFortWallModSlotMinimal_C": {
+      "Door": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      },
+      "Default": {
+        "T1": {},
+        "T2": {},
+        "T3": {},
+        "T3AI": {}
+      }
+    },
+    "BPPowerPole_UpgradeModificationSlot_C": {
+      "Light": {
+        "T1": {
+          "FacilityMaterials1": 5
+        }
+      }
+    },
+    "BPTrenchBridgeModSlot_C": {
+      "Bridge": {
+        "T1": {}
+      }
+    },
+    "BPTrenchCommonMods_BackDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchCommonMods_BackEndModSlot_C": {
+      "Stairs": {
+        "T1": {
+          "Cloth": 30
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "OneWay": {
+        "T1": {
+          "Cloth": 30
+        },
+        "T2": {},
+        "T3": {}
+      }
+    },
+    "BPTrenchCommonMods_BridgeModSlot_C": {
+      "Bridge": {
+        "T1": {
+          "MetalBeamMaterials": 1
+        }
+      },
+      "Default": {
+        "T1": {}
+      }
+    },
+    "BPTrenchCommonMods_FrontDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchCommonMods_FrontEndModSlot_C": {
+      "Stairs": {
+        "T1": {
+          "Cloth": 30
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "OneWay": {
+        "T1": {
+          "Cloth": 30
+        },
+        "T2": {},
+        "T3": {}
+      }
+    },
+    "BPTrenchCommonMods_LeftBackDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchCommonMods_LeftFrontDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchCommonMods_LeftMiddleDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchCommonMods_RightBackDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchCommonMods_RightFrontDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchCommonMods_RightMiddleDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchConnectorCommonMods_LeftDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchConnectorCommonMods_RightDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchConnectorRoofModSlot_C": {
+      "TrenchRoof": {
+        "T3": {}
+      }
+    },
+    "BPTrenchConnectorT3_TrenchConnectorRoofModSlot_C": {
+      "TrenchRoof": {
+        "T3": {
+          "Cloth": 200
+        }
+      }
+    },
+    "BPTrenchDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {},
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {}
+      }
+    },
+    "BPTrenchEmpCommonMods_BackDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchEmpCommonMods_BackLeftDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchEmpCommonMods_BackRightDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchEmpCommonMods_FrontDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchEmpCommonMods_FrontLeftDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchEmpCommonMods_FrontRightDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchEmpCommonMods_LeftDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchEmpCommonMods_RightDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchEndModSlot_C": {
+      "Stairs": {
+        "T1": {},
+        "T2": {},
+        "T3": {}
+      }
+    },
+    "BPTrenchIntCommonMods_BackDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchIntCommonMods_FrontDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchIntCommonMods_LeftMiddleDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchIntCommonMods_RightMiddleDefenseModSlot_C": {
+      "BarbedWire": {
+        "T1": {
+          "BarbedWireMaterials": 1
+        },
+        "T2": {},
+        "T3": {}
+      },
+      "Sandbags": {
+        "T1": {
+          "SandbagMaterials": 1
+        }
+      }
+    },
+    "BPTrenchIntT3_TrenchRoofModSlot_C": {
+      "TrenchRoof": {
+        "T3": {
+          "Cloth": 200
+        }
+      }
+    },
+    "BPTrenchRoofModSlot_C": {
+      "TrenchRoof": {
+        "T3": {}
+      }
+    },
+    "BPTrenchSideModSlot_C": {
+      "BarbedWire": {
+        "T1": {},
+        "T2": {},
+        "T3": {}
+      }
+    },
+    "BPTrenchT3_TrenchRoofModSlot_C": {
+      "TrenchRoof": {
+        "T3": {
+          "Cloth": 200
+        }
+      }
+    }
+  },
+  "parents": {
+    "AircraftRunwayT2": [
+      "AircraftRunwayT1"
+    ],
+    "AmmoRoomT3": [
+      "AmmoRoomT2"
+    ],
+    "ArtilleryAIT1": [
+      "ArtilleryAIT1Breached"
+    ],
+    "ATGunAIT1": [
+      "ATGunAIT1Breached"
+    ],
+    "EngineRoomT3": [
+      "EngineRoomT2"
+    ],
+    "FirePitT2": [
+      "FirePitT1"
+    ],
+    "FortArtilleryShelterT2": [
+      "FortArtilleryShelterT1"
+    ],
+    "FortArtilleryShelterT3": [
+      "FortArtilleryShelterT2"
+    ],
+    "FortBaseT2": [
+      "FortBaseT1"
+    ],
+    "FortBaseT3": [
+      "FortBaseT2"
+    ],
+    "FortCornerT2": [
+      "FortCornerT1"
+    ],
+    "FortFirePitT2": [
+      "FortFirePitT1"
+    ],
+    "FortFirePitT3": [
+      "FortFirePitT2"
+    ],
+    "FortFlameT3": [
+      "FortFlameT2"
+    ],
+    "FortRampT2": [
+      "FortRampT1"
+    ],
+    "FortRampT3": [
+      "FortRampT2"
+    ],
+    "FortT2": [
+      "FortT1"
+    ],
+    "FortT3": [
+      "FortT2"
+    ],
+    "Foundation011x2T3": [
+      "Foundation011x2T1"
+    ],
+    "Foundation012x2T3": [
+      "Foundation012x2T1"
+    ],
+    "Foundation01T3": [
+      "Foundation01T1"
+    ],
+    "Foundation02T3": [
+      "Foundation02T1"
+    ],
+    "GateT2": [
+      "GateT1"
+    ],
+    "GateT3": [
+      "GateT2"
+    ],
+    "MedicalRoomT2": [
+      "MedicalRoomT1"
+    ],
+    "MedicalRoomT3": [
+      "MedicalRoomT2"
+    ],
+    "MGAIT1": [
+      "MGAIT1Breached"
+    ],
+    "ObservationBunkerT1": [
+      "ObservationBunkerT1Breached"
+    ],
+    "RifleAIT1": [
+      "RifleAIT1Breached"
+    ],
+    "SandbagFullSpline": [
+      "SandbagHalfSpline"
+    ],
+    "TrenchConnectorT2": [
+      "TrenchConnectorT1"
+    ],
+    "TrenchConnectorT3": [
+      "TrenchConnectorT2"
+    ],
+    "TrenchEmpT2": [
+      "TrenchEmpT1"
+    ],
+    "TrenchEmpT3": [
+      "TrenchEmpT2"
+    ],
+    "TrenchIntT2": [
+      "TrenchIntT1"
+    ],
+    "TrenchIntT3": [
+      "TrenchIntT2"
+    ],
+    "TrenchT2": [
+      "TrenchT1"
+    ],
+    "TrenchT3": [
+      "TrenchT2"
+    ],
+    "WallSplineT2": [
+      "WallSplineT1"
+    ],
+    "WallSplineT3": [
+      "WallSplineT2"
+    ]
+  }
+}
