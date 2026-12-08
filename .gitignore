@@ -3,8 +3,18 @@
 *.lib
 *.exp
 *.pdb
+*.log
+*.bak-*
 __pycache__/
+build-r3/
 runtime/
 OfflineClient/
 dist/
 Paks/
+LoadingScreen/
+diagnostics/
+Mods/FoxholeOfflineExplorer/Scripts/planner-python.txt
+# Generated from the game by docs/generate_function_help.py and generate_structure_codes.py
+docs/foxhole-functions.html
+docs/foxhole-functions.json
+docs/structure-code-names-all-raw.json

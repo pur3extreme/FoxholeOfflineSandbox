@@ -5,18 +5,18 @@ local state = _G.FoxholeNativeCameraState or {mode='native', started=false}
 _G.FoxholeNativeCameraState=state
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local hotkeys=dofile(directory..'hotkeys.lua')
-local cameraInput=assert(package.loadlib(directory..'foxhole-vehicle-v54.dll','explorer_camera_input'))
-local freeScroll=assert(package.loadlib(directory..'foxhole-layout-input-v4.dll','free_camera_scroll'))
-local freeWheel=assert(package.loadlib(directory..'foxhole-layout-input-v4.dll','free_camera_wheel'))
-local vehicleScroll=assert(package.loadlib(directory..'foxhole-layout-input-v4.dll','vehicle_zoom_scroll'))
-local vehicleWheel=assert(package.loadlib(directory..'foxhole-layout-input-v4.dll','vehicle_zoom_wheel'))
-local cursorRay=assert(package.loadlib(directory..'foxhole-placement-v10.dll','cursor_ray'))
-local cameraBasis=assert(package.loadlib(directory..'foxhole-vehicle-v29.dll','explorer_camera_basis'))
+local cameraInput=assert(package.loadlib(directory..'foxhole-vehicle-v54-r3.dll','explorer_camera_input'))
+local freeScroll=assert(package.loadlib(directory..'foxhole-layout-input-v4-r3.dll','free_camera_scroll'))
+local freeWheel=assert(package.loadlib(directory..'foxhole-layout-input-v4-r3.dll','free_camera_wheel'))
+local vehicleScroll=assert(package.loadlib(directory..'foxhole-layout-input-v4-r3.dll','vehicle_zoom_scroll'))
+local vehicleWheel=assert(package.loadlib(directory..'foxhole-layout-input-v4-r3.dll','vehicle_zoom_wheel'))
+local cursorRay=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
+local cameraBasis=assert(package.loadlib(directory..'foxhole-vehicle-v29-r3.dll','explorer_camera_basis'))
 local stance=dofile(directory..'free-camera-stance.lua')
 local loadout=dofile(directory..'player-loadout.lua')
 local playerCamera=dofile(directory..'player-camera.lua')
 local function valid(o) return o ~= nil and o:IsValid() end
-local keyDown=assert(package.loadlib(directory..'foxhole-vehicle-v54.dll','explorer_key_down'))
+local keyDown=assert(package.loadlib(directory..'foxhole-vehicle-v54-r3.dll','explorer_key_down'))
 local codes={W=0x57,S=0x53,A=0x41,D=0x44,Q=0x51,E=0x45,Z=0x5a,X=0x58,LeftShift=0xa0}
 local cameraActions={W='FreeCameraForward',S='FreeCameraBack',A='FreeCameraLeft',D='FreeCameraRight',Q='FreeCameraRotateLeft',E='FreeCameraRotateRight',Z='FreeCameraUp',X='FreeCameraDown',LeftShift='FreeCameraFast'}
 local function down(name) return hotkeys.down(cameraActions[name]) end
@@ -120,7 +120,7 @@ local function aimPan(character,dt)
 end
 local function update()
     if not valid(state.world) or valid(state.world.NetDriver) or not valid(state.pc) or not state.pc:IsLocalController() then syncVehicleZoom(false);return end
-    if (_G.FoxholeVehicleBrowser or {}).active or (_G.FoxholeVehicleSeatMenu or {}).active then
+    if (_G.FoxholeVehicleBrowser or {}).active or (_G.FoxholeVehicleSeatMenu or {}).active or (_G.FoxholeAIRangeMenu or {}).active then
         syncVehicleZoom(false)
         if state.trueNative and state.nativeOrbitAllowed~=false then playerCamera.orbit(state.world,state.pc,false);state.nativeOrbitAllowed=false end
         return
@@ -144,6 +144,17 @@ local function update()
     -- The native rig already polls raw mouse input and aligns movement every frame.
     -- Lua only changes its permissions when a placement/menu state changes.
     if state.trueNative and state.mode=='native' then
+        if seated and valid(pawn.CameraRigComponent) then
+            local wheel=vehicleWheel()/120
+            -- Anti-aircraft gunner seats: the wheel sets the AA aim elevation
+            -- (1000 cm a notch) and the AA view replaces the rig's zoom in that mode.
+            local weapons=_G.FoxholeVehicleWeapons
+            if weapons and weapons.antiAirView and weapons.antiAirView(-wheel*1000) then wheel=0 end
+            if wheel~=0 then
+                local rig=pawn.CameraRigComponent
+                rig.TargetArmLength=math.max(300,math.min(100000,rig.TargetArmLength*math.exp(-wheel*0.15)))
+            end
+        end
         local ghost=state.pc.BuildGhost
         local layout=(_G.FoxholePlannerPreview or {}).active==true or (_G.FoxholeVehiclePreview or {}).active==true or (_G.FoxholeVehicleBrowser or {}).active==true
         local upgrade=_G.FoxholeStructureUpgrades or {}
@@ -182,12 +193,31 @@ local function update()
         end
         local aimingCharacter=seated and not aircraft and not layoutPreview and entry.character
         local panChanged=aimPan(aimingCharacter,dt)
-        local viewChanged=dx~=0 or wheel~=0
-        if not viewChanged and not panChanged then return end
         local follow=state.follow
         local radius=follow.height/math.sin(math.rad(-follow.pitch))
+        -- Anti-aircraft gunner seats pull the camera out like the game's AA view and
+        -- follow the aim elevation, which the wheel sets (1000 cm a notch); the previous zoom returns afterwards.
+        local weapons=_G.FoxholeVehicleWeapons
+        local aaRadius=seated and weapons and weapons.antiAirView and weapons.antiAirView(-wheel*1000)
+        local targetRadius
+        if aaRadius then
+            wheel=0
+            if not state.preAntiAirRadius then state.preAntiAirRadius=radius end
+            targetRadius=aaRadius
+        elseif state.preAntiAirRadius then
+            targetRadius=state.preAntiAirRadius
+            if math.abs(radius-targetRadius)<5 then state.preAntiAirRadius=nil end
+        end
+        local zoomChanged=targetRadius and math.abs(radius-targetRadius)>=1
+        local viewChanged=dx~=0 or wheel~=0 or zoomChanged
+        if not viewChanged and not panChanged then return end
         follow.yaw=follow.yaw+dx
         -- Follow-camera orbit changes yaw only; keep its existing pitch.
+        if zoomChanged then
+            radius=radius+(targetRadius-radius)*math.min(1,dt*4)
+            if math.abs(radius-targetRadius)<5 then radius=targetRadius end
+            follow.height=radius*math.sin(math.rad(-follow.pitch))
+        end
         if wheel~=0 then
             radius=math.max(300,math.min(100000,radius*math.exp(-wheel*0.15)))
             follow.height=radius*math.sin(math.rad(-follow.pitch))
@@ -297,7 +327,8 @@ function module.restore(world,pc,statics,log)
     local yaw=math.rad(follow.yaw)
     local position={X=origin.X-distance*math.cos(yaw),Y=origin.Y-distance*math.sin(yaw),Z=origin.Z+follow.height}
     local angles={Pitch=follow.pitch,Yaw=follow.yaw,Roll=0}
-    alignPlayerView(angles)
+    -- A vehicle's own rig and steering own its view and control rotation.
+    if not(seated and valid(pawn.CameraRigComponent))then alignPlayerView(angles)end
     if not valid(state.actor) then
         state.actor=world:SpawnActor(StaticFindObject('/Script/Engine.CameraActor'),position,angles)
         assert(valid(state.actor),'Attached follow camera spawn failed')
@@ -342,6 +373,10 @@ function module.restore(world,pc,statics,log)
         local ok,result=pcall(playerCamera.enable,world,pc,pawn)
         if ok and result then state.trueNative=true
         else playerCamera.disable(world,pc);log('Native player camera unavailable; attached fallback retained: '..tostring(result)) end
+    elseif pawn:IsA('/Script/War.SimVehicle') and valid(pawn.CameraRigComponent) then
+        local ok,result=pcall(playerCamera.enableVehicle,world,pc,pawn,(_G.FoxholeVehicleEntry or {}).character)
+        if ok and result then state.trueNative=true
+        else playerCamera.disable(world,pc);log('Native vehicle camera unavailable; attached fallback retained: '..tostring(result))end
     end
     state.followingVehicle=seated
     manager:StopCameraFade()

@@ -30,7 +30,7 @@ extern "C" __declspec(dllexport) int validate(void* L) {
     auto manual=(void*)integer(lua,1);
     alignas(16) unsigned char out[128]{};
     using Place=void(*)(void*,void*,void*,void*,void*,void*,float,float,void*);
-    ((Place)(base+0x9dd9f0))(out,pc,&name,snap,connector,location,rotation,pitch,manual && *(unsigned char*)manual!=255?manual:nullptr);
+    ((Place)(base+0x9e5190))(out,pc,&name,snap,connector,location,rotation,pitch,manual && *(unsigned char*)manual!=255?manual:nullptr);
     uintptr_t actor=0; memcpy(&actor,out+0x48,8);
     float transform[12]{}; memcpy(transform,out,48);
     const double x=transform[0],y=transform[1],z=transform[2],w=transform[3],deg=180.0/3.141592653589793;
@@ -62,13 +62,13 @@ extern "C" __declspec(dllexport) int spawn_deferred(void* L) {
     float rotation[3]={(float)number(lua,1),(float)number(lua,1),(float)number(lua,1)};
     auto owner=(void*)integer(lua,1);
     alignas(16) unsigned char params[96]{};
-    ((void(*)(void*))(base+0x29c9350))(params);
+    ((void(*)(void*))(base+0x29ed600))(params);
     memcpy(params+16,&owner,8);params[40]=1;params[41]|=4;
         const double rad=3.141592653589793/360.0;
     const double sp=sin(rotation[0]*rad),cp=cos(rotation[0]*rad),sy=sin(rotation[1]*rad),cy=cos(rotation[1]*rad),sr=sin(rotation[2]*rad),cr=cos(rotation[2]*rad);
     alignas(16) float transform[12]={(float)(cr*sp*sy-sr*cp*cy),(float)(-cr*sp*cy-sr*cp*sy),(float)(cr*cp*sy-sr*sp*cy),(float)(cr*cp*cy+sr*sp*sy),location[0],location[1],location[2],0,1,1,1,0};
     // This overload takes FTransform and FActorSpawnParameters in R8/R9.
-    auto actor=((void*(*)(void*,void*,void*,void*))(base+0x2626840))(world,cls,transform,params);
+    auto actor=((void*(*)(void*,void*,void*,void*))(base+0x264ae80))(world,cls,transform,params);
     push(lua,(int64_t)actor);dtor(lua);return 1;
 }
 
@@ -205,7 +205,7 @@ extern "C" __declspec(dllexport) int initialize_site(void* L) {
     auto base=(uintptr_t)GetModuleHandleW(nullptr);
     auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
     if(!explorerBuildSupported(base)){push(lua,0);dtor(lua);return 1;}
-    ((void(*)(void*))(base+0xcce130))(site);
+    ((void(*)(void*))(base+0xcdd290))(site);
     push(lua,1);dtor(lua);return 1;
 }
 extern "C" __declspec(dllexport) int initialize_site_from_structure(void* L) {
@@ -223,6 +223,6 @@ extern "C" __declspec(dllexport) int initialize_site_from_structure(void* L) {
     auto base=(uintptr_t)GetModuleHandleW(nullptr);
     auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
     if(!explorerBuildSupported(base)){push(lua,0);dtor(lua);return 1;}
-    ((void(*)(void*,void*))(base+0xcc7d90))(site,source);
+    ((void(*)(void*,void*))(base+0xcd6b80))(site,source);
     push(lua,1);dtor(lua);return 1;
 }

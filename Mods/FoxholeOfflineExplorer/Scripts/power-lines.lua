@@ -162,9 +162,9 @@ function api.installDisconnect(log)
  local pc=game(function() return StaticFindObject('/Script/Engine.Default__GameplayStatics'):GetPlayerController(world,0) end)
  if not valid(pc) or not pc:IsLocalController() or not pc:HasAuthority() or pc.Role~=3 then return end
  if api.disconnectWorld~=world:GetAddress() or api.disconnectController~=pc:GetAddress() then
-  local install=assert(package.loadlib(d..'foxhole-power-disconnect-v1.dll','install_disconnect'))
+  local install=assert(package.loadlib(d..'foxhole-power-disconnect-v1-r3.dll','install_disconnect'))
   assert(install(world:GetAddress(),pc:GetAddress())==1,'Native power disconnect capture unavailable')
-  api.disconnectEvents=assert(package.loadlib(d..'foxhole-power-disconnect-v1.dll','poll_disconnect'))
+  api.disconnectEvents=assert(package.loadlib(d..'foxhole-power-disconnect-v1-r3.dll','poll_disconnect'))
   api.disconnectWorld=world:GetAddress();api.disconnectController=pc:GetAddress()
  end
  api.disconnectLog=log
@@ -175,7 +175,7 @@ function api.install(log)
  api.installDisconnect(log)
  if api.installed then return end
  local game=dofile(d..'game-thread-context.lua')().call
- api.clock=assert(package.loadlib(d..'foxhole-world-v20.dll','clock_ms'))
+ api.clock=assert(package.loadlib(d..'foxhole-world-v20-r3.dll','clock_ms'))
  hotkeys.bind('Fire',0x01,function()
   local ok,err=pcall(game,api.finishDraft,log)
   if not ok then for i=1,8 do if type(err)=='function' then local _,v=pcall(err);err=v end end;log('Power-line completion failed: '..tostring(err)) end

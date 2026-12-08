@@ -5,6 +5,10 @@ param(
     [string]$OfflineRoot = '',
     [string]$Map = '',
     [switch]$PrepareOnly,
+    # Keep the existing offline copy even when Steam has a newer supported build.
+    [switch]$SkipClientUpdate,
+    # Report whether the offline copy would be updated from Steam, then stop.
+    [switch]$CheckClientUpdate,
     [switch]$NativeBuildTest = $true
 )
 $ErrorActionPreference = 'Stop'
@@ -37,9 +41,37 @@ $targetExe = Join-Path $targetRoot $relativeExe
 $marker = Join-Path $targetRoot '.foxhole-offline-explorer'
 $pending = Join-Path $targetRoot '.foxhole-copy-in-progress'
 $hasCopy = (-not (Test-Path -LiteralPath $pending)) -and (Test-Path -LiteralPath $marker -PathType Leaf) -and (Test-Path -LiteralPath $targetExe -PathType Leaf)
+function Test-NestedRoots([string]$a, [string]$b) {
+    return $a -eq $b -or $a.StartsWith($b + '\', [StringComparison]::OrdinalIgnoreCase) -or $b.StartsWith($a + '\', [StringComparison]::OrdinalIgnoreCase)
+}
+$updateFrom = $null
 if ($hasCopy) {
-    Assert-SupportedFoxhole $targetExe
-    Write-Host "Using the existing pinned Foxhole copy at $targetRoot. Steam files will not be copied."
+    # Replace the offline copy in place when Steam has a different build that the
+    # mod supports. An unsupported Steam build never touches the offline copy. The
+    # copy itself may be an older build the mod no longer supports: it is updated.
+    if (-not $SkipClientUpdate) {
+        $steamRoot = if ($GameRoot) { $GameRoot } elseif ($config.GameRoot) { $config.GameRoot } else { Find-Foxhole }
+        if (Test-FoxholeRoot $steamRoot) {
+            $steamRoot = [IO.Path]::GetFullPath($steamRoot).TrimEnd('\')
+            if (Test-NestedRoots $targetRoot $steamRoot) { throw 'GameRoot and OfflineRoot must be separate, non-nested directories.' }
+            $steamBuild = Get-FoxholeBuild (Join-Path $steamRoot $relativeExe)
+            $copyBuild = Get-FoxholeBuild $targetExe
+            $copyLabel = if ($copyBuild.Label) { $copyBuild.Label } else { "an unsupported build (SHA-256 $($copyBuild.Hash))" }
+            if ($steamBuild.Hash -eq $copyBuild.Hash) {
+                Write-Host "The offline copy matches Steam ($($copyBuild.Label))."
+            } elseif ($steamBuild.Label) {
+                $updateFrom = $steamRoot
+                Write-Host "Steam has $($steamBuild.Label); the offline copy has $copyLabel. The offline copy will be updated from $steamRoot."
+            } else {
+                Write-Host "Steam Foxhole (SHA-256 $($steamBuild.Hash)) is not supported by this mod yet. Keeping the offline copy ($copyLabel)."
+            }
+        } else {
+            Write-Host 'Steam Foxhole was not found; keeping the offline copy.'
+        }
+    }
+    if ($CheckClientUpdate) { if ($updateFrom) { Write-Host 'Client update: would update.' } else { Write-Host 'Client update: none.' }; return }
+    if (-not $updateFrom) { Assert-SupportedFoxhole $targetExe }
+    if (-not $updateFrom) { Write-Host "Using the existing Foxhole copy at $targetRoot. Steam files will not be copied." }
 } else {
     if (-not $GameRoot) { $GameRoot = $config.GameRoot }
     if (-not $GameRoot) { $GameRoot = Find-Foxhole }
@@ -50,8 +82,23 @@ if ($hasCopy) {
         throw 'GameRoot and OfflineRoot must be separate, non-nested directories.'
     }
     Assert-SupportedFoxhole (Join-Path $sourceRoot $relativeExe)
+    if ($CheckClientUpdate) { Write-Host 'Client update: no complete offline copy; a full copy would be made.'; return }
 }
 if (Get-Process -Name 'War-Win64-Shipping','War' -ErrorAction SilentlyContinue) { throw 'Close Foxhole before preparing or launching the offline copy.' }
+if ($updateFrom) {
+    # Mirror the Steam build over the offline copy. OfflineUser (settings, saves)
+    # and the marker files are kept; UE4SS, the mod and the sandbox paks are
+    # reinstalled below. An interrupted update leaves the pending marker, so the
+    # next run resumes it through the normal copy path.
+    Set-Content -LiteralPath $pending -Value $updateFrom
+    Write-Host 'Updating the offline Foxhole copy from Steam. Wait for the copy summary.'
+    & robocopy $updateFrom $targetRoot /MIR /COPY:DAT /DCOPY:DAT /R:1 /W:1 /ETA /NDL /XD Saved Mods ue4ss OfflineUser /XF dwmapi.dll UE4SS.dll UE4SS-settings.ini .foxhole-offline-explorer .foxhole-copy-in-progress
+    if ($LASTEXITCODE -ge 8) { throw "Client update failed (robocopy $LASTEXITCODE). Run the launcher again to resume." }
+    if ((Get-FoxholeBuild $targetExe).Hash -ne (Get-FoxholeBuild (Join-Path $updateFrom $relativeExe)).Hash) { throw 'Client update did not produce the Steam executable. Run the launcher again to resume.' }
+    Assert-SupportedFoxhole $targetExe
+    Set-Content -LiteralPath $marker -Value $updateFrom
+    Remove-Item -LiteralPath $pending
+}
 $runtime = Join-Path $PSScriptRoot 'runtime\UE4SS_v3.0.1'
 if (-not (Test-Path -LiteralPath (Join-Path $runtime 'UE4SS.dll'))) { throw 'Bundled UE4SS runtime is missing.' }
 if (-not $hasCopy) {
@@ -63,8 +110,10 @@ if (-not $hasCopy) {
         throw 'OfflineRoot must be empty on first use.'
     }
     Set-Content -LiteralPath $pending -Value $sourceRoot
-    Write-Host 'Copying the pinned Foxhole build. Wait for the copy summary.'
-    & robocopy $sourceRoot $targetRoot /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /ETA /NDL /XD Saved Mods ue4ss /XF dwmapi.dll UE4SS.dll UE4SS-settings.ini
+    Write-Host 'Copying the supported Foxhole build. Wait for the copy summary.'
+    # /MIR so a resumed client update also drops files the new build removed;
+    # the folder is otherwise empty or a partial copy of the same source.
+    & robocopy $sourceRoot $targetRoot /MIR /COPY:DAT /DCOPY:DAT /R:1 /W:1 /ETA /NDL /XD Saved Mods ue4ss OfflineUser /XF dwmapi.dll UE4SS.dll UE4SS-settings.ini .foxhole-offline-explorer .foxhole-copy-in-progress
     if ($LASTEXITCODE -ge 8) { throw "Game copy failed (robocopy $LASTEXITCODE)." }
     Assert-SupportedFoxhole $targetExe
     Set-Content -LiteralPath $marker -Value $sourceRoot
@@ -82,10 +131,7 @@ $settings = $settings -replace '(?m)^GuiConsoleEnabled\s*=.*$', "GuiConsoleEnabl
 Write-Host "UE4SS graphical debugger enabled: $guiEnabled"
 $settings = $settings -replace '(?m)^GraphicsAPI\s*=.*$', 'GraphicsAPI = dx11'
 Set-Content -LiteralPath (Join-Path $bin 'UE4SS-settings.ini') -Value $settings
-$vcRuntime = Join-Path $PSScriptRoot 'runtime\VC-Runtime'
-if (Test-Path -LiteralPath $vcRuntime -PathType Container) {
-    Get-ChildItem -LiteralPath $vcRuntime -Filter '*.dll' -File | Copy-Item -Destination $bin -Force
-}
+Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'runtime\VC-Runtime') -Filter '*.dll' -File | Copy-Item -Destination $bin -Force
 $mods = Join-Path $bin 'Mods'
 New-Item -ItemType Directory -Path $mods -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Mods\FoxholeOfflineExplorer') -Destination $mods -Recurse -Force
@@ -103,11 +149,11 @@ if ($PrepareOnly) { Write-Host "Offline copy prepared at $targetRoot"; return }
 # Firewall approval applies only to the helper, never the game process.
 if ($config.RequireNetworkIsolation -ne $false) {
     $networkHelper = Join-Path $PSScriptRoot 'Network-Isolation.ps1'
-    if (-not (& $networkHelper -Mode Check)) {
+    if (-not (& $networkHelper -Mode Check -OfflineRoot $targetRoot)) {
         Write-Host 'Blocking network access for the sandbox copy. Windows will request administrator approval once.'
-        & $networkHelper -Mode Enable
+        & $networkHelper -Mode Enable -OfflineRoot $targetRoot
     }
-    if (-not (& $networkHelper -Mode Check)) { throw 'Sandbox network isolation is not active; refusing to launch.' }
+    if (-not (& $networkHelper -Mode Check -OfflineRoot $targetRoot)) { throw 'Sandbox network isolation is not active; refusing to launch.' }
 }
 
 $env:FOXHOLE_STARTING_REGION = $Map

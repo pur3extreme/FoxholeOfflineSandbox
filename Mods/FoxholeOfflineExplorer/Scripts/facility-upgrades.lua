@@ -11,7 +11,7 @@ function api.open(world,pc,actor,log)
     if not valid(actor) or not actor:IsA('/Script/War.BuildableStructure') then return false end
     dofile(directory..'modification-upgrades.lua').prepare(world,pc,actor,log)
     local upgrades=_G.FoxholeStructureUpgrades
-    if upgrades and upgrades.installed and upgrades.inputRevision~=20 then
+    if upgrades and upgrades.installed and upgrades.inputRevision~=21 then
         local function context(controller)
             local engine=FindFirstOf('GameEngine')
             local current=valid(engine) and valid(engine.GameViewport) and engine.GameViewport.World
@@ -20,14 +20,14 @@ function api.open(world,pc,actor,log)
                 and controller:IsLocalController() and controller:HasAuthority() and controller.Role==3 then return current end
         end
         upgrades.poll=dofile(directory..'structure-upgrade-input.lua')(upgrades,context,log)
-        upgrades.inputRevision=20
+        upgrades.inputRevision=21
     end
     if not screens[actor.ScreenToUse] then return false end
     assert(valid(pc.Pawn),'Facility interaction requires a character')
     -- The client inventory path establishes active-actor context before opening.
     -- Return to HUD first: native interaction only starts from that screen.
     local src=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
-    local use=assert(package.loadlib(src..'foxhole-world-v20.dll','use_structure'))
+    local use=assert(package.loadlib(src..'foxhole-world-v20-r3.dll','use_structure'))
     log('Facility interaction target='..actor:GetAddress()..'; character='..pc.Pawn:GetAddress()..'; controller='..pc:GetAddress())
     pc:ClientGotoScreen(0)
     assert(use(actor:GetAddress(),pc.Pawn:GetAddress())==1,'Native facility interaction unavailable')

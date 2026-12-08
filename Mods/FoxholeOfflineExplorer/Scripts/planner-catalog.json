@@ -12995,7 +12995,7 @@
         "rotation": {}
       },
       "isFoundation": false,
-      "nativeYawOffset": 90
+      "nativeYawOffset": 0
     },
     "waterminespline": {
       "code": "WaterMineSpline",
@@ -14055,7 +14055,8 @@
         "right": [
           "door"
         ]
-      }
+      },
+      "nativeYawOffset": 90
     },
     "fortt1_artilleryait1": {
       "code": "ArtilleryAIT1",
@@ -14198,7 +14199,8 @@
         "right": [
           "door"
         ]
-      }
+      },
+      "nativeYawOffset": 90
     },
     "fortt1_fortrampt1": {
       "code": "FortRampT1",
@@ -15328,7 +15330,8 @@
         "rightfortstairs": [
           "stairs"
         ]
-      }
+      },
+      "nativeYawOffset": 90
     },
     "fortt2_artilleryait2": {
       "code": "ArtilleryAIT2",
@@ -15410,7 +15413,8 @@
         "rightfortstairs": [
           "stairs"
         ]
-      }
+      },
+      "nativeYawOffset": 90
     },
     "fortt2_fortrampt2": {
       "code": "FortRampT2",
@@ -16365,7 +16369,8 @@
         "rightfortinteriorfiringport": [
           "interiorfiringport"
         ]
-      }
+      },
+      "nativeYawOffset": 90
     },
     "fortt3_artilleryait3": {
       "code": "ArtilleryAIT3",
@@ -16444,7 +16449,8 @@
         "rightfortinteriorfiringport": [
           "interiorfiringport"
         ]
-      }
+      },
+      "nativeYawOffset": 90
     },
     "fortt3_fortrampt3": {
       "code": "FortRampT3",
@@ -19921,7 +19927,7 @@
         "rotation": {}
       },
       "isFoundation": false,
-      "nativeYawOffset": 90
+      "nativeYawOffset": 0
     }
   },
   "reverse": {

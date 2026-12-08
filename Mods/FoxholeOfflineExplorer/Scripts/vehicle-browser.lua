@@ -3,7 +3,7 @@ local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local hotkeys=dofile(directory..'hotkeys.lua')
 local api=_G.FoxholeVehicleBrowser or {};_G.FoxholeVehicleBrowser=api
 local game=dofile(directory..'game-thread-context.lua')().call
-local function export(name) return assert(package.loadlib(directory..'foxhole-vehicle-browser-v5.dll',name)) end
+local function export(name) return assert(package.loadlib(directory..'foxhole-vehicle-browser-v6-r3.dll',name)) end
 local open,result,reset=export('vehicle_browser_open'),export('vehicle_browser_result'),export('vehicle_browser_reset')
 function api.releaseInput()
  local runtime=_G.FoxholeGameThreadRuntime
@@ -37,14 +37,14 @@ function api.show()
   if not api.active then return true end
   local finished=false
   ExecuteInGameThread(function()
-   local status,index=result()
+   local status,index,vet=result()
    if status==1 then return end
    finished=true;api.active=false;reset()
    if status==2 then
     -- The browser owns input only while its modal window is open.
     -- The preview has its own guards and needs the scheduler bindings restored.
     api.releaseInput()
-    local ok,err=pcall(function() dofile(directory..'vehicle-preview.lua').begin(world,pc,index,api.log) end)
+    local ok,err=pcall(function() dofile(directory..'vehicle-preview.lua').begin(world,pc,index,api.log,vet) end)
     if not ok then local preview=_G.FoxholeVehiclePreview;if preview and preview.active then preview.clear()end;api.releaseInput();api.log('Vehicle preview: '..tostring(err)) end
    else api.releaseInput();if status==4 then api.log('Vehicle browser could not read its catalog or icons') end end
   end)
@@ -57,6 +57,6 @@ function api.install(log)
  hotkeys.bind('VehicleMenu',0x54,function() ExecuteInGameThread(function()
   local ok,err=pcall(api.show);if not ok then api.releaseInput();log('Vehicle browser: '..tostring(err)) end
  end) end)
- api.installed=true;log('Vehicle browser: T opens vehicle icons, faction filters and categories')
+ api.installed=true;log('Vehicle browser: T opens vehicle icons, faction filters, vet level and categories')
 end
 return api

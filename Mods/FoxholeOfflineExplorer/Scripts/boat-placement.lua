@@ -1,7 +1,7 @@
 -- Resolve navigable water from the map's physics-volume brushes.
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local game=dofile(directory..'game-thread-context.lua')().call
-local ground=assert(package.loadlib(directory..'foxhole-world-v20.dll','ground_height'))
+local ground=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
 local api={}
 local function valid(o) return o and o:IsValid() end
 local function insideWater(volume,x,y)

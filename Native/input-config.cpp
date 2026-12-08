@@ -19,7 +19,7 @@ int patch(){
  MODULEENTRY32W m{};m.dwSize=sizeof(m);
  for(bool ok=Module32FirstW(snapshot,&m);ok;ok=Module32NextW(snapshot,&m)){
   std::wstring name=m.szModule;
-  if(name.rfind(L"foxhole-",0)!=0||name.rfind(L"foxhole-input-config-",0)==0||name==L"foxhole-vehicle-v19.dll"||name==L"foxhole-vehicle-v22.dll")continue;
+  if(name.rfind(L"foxhole-",0)!=0||name.rfind(L"foxhole-input-config-",0)==0||name==L"foxhole-vehicle-v19-r3.dll"||name==L"foxhole-vehicle-v22-r3.dll")continue;
   auto base=(unsigned char*)m.modBaseAddr;auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
   auto imports=nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];if(!imports.VirtualAddress)continue;
   for(auto d=(IMAGE_IMPORT_DESCRIPTOR*)(base+imports.VirtualAddress);d->Name;++d){

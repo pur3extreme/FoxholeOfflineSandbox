@@ -15,6 +15,11 @@
     "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftDiveC/BPAircraftDiveC.BPAircraftDiveC_C"
   },
   {
+    "code": "AircraftFighter2C",
+    "name": "Daimon aK-5 \u201cHarpy\u201d",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftFighter2C/BPAircraftFighter2C.BPAircraftFighter2C_C"
+  },
+  {
     "code": "AircraftFighterC",
     "name": "Toxot-902 \u201cBlind Silver\u201d",
     "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftFighterC/BPAircraftFighterC.BPAircraftFighterC_C"
@@ -35,6 +40,21 @@
     "class": "/Game/Blueprints/Vehicles/AircraftParatrooperW/BPAircraftParatrooperW.BPAircraftParatrooperW_C"
   },
   {
+    "code": "AircraftRocketW",
+    "name": "Tulka S2 Wyvern",
+    "class": "/Game/Blueprints/Vehicles/AircraftRocketW/BPAircraftRocketW.BPAircraftRocketW_C"
+  },
+  {
+    "code": "AircraftScout2C",
+    "name": "A59 Venti \u201cPerdix\u201d",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftScout2C/BPAircraftScout2C.BPAircraftScout2C_C"
+  },
+  {
+    "code": "AircraftScout2W",
+    "name": "Luminary Mk. VI Emissary",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftScout2W/BPAircraftScout2W.BPAircraftScout2W_C"
+  },
+  {
     "code": "AircraftScoutC",
     "name": "A51 Venti \u201cDaedalus\u201d",
     "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftScoutC/BPAircraftScoutC.BPAircraftScoutC_C"
@@ -43,6 +63,11 @@
     "code": "AircraftScoutW",
     "name": "Luminary Mk. IV Herald",
     "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftScoutW/BPAircraftScoutW.BPAircraftScoutW_C"
+  },
+  {
+    "code": "AircraftTorpedoC",
+    "name": "Daimon eO-1 \u201cSiren\u201d",
+    "class": "/Game/Blueprints/Vehicles/Aircraft/AircraftTorpedoC/BPAircraftTorpedoC.BPAircraftTorpedoC_C"
   },
   {
     "code": "AircraftTorpedoW",
@@ -57,72 +82,86 @@
   {
     "code": "AmbulanceC",
     "name": "R-12 - \u201cSalus\u201d Ambulance",
-    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceC.BPAmbulanceC_C"
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceC.BPAmbulanceC_C",
+    "vet": true
   },
   {
     "code": "AmbulanceFlameC",
     "name": "R-12b - \u201cSalva\u201d Flame Truck",
-    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceFlameC.BPAmbulanceFlameC_C"
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceFlameC.BPAmbulanceFlameC_C",
+    "vet": true
   },
   {
     "code": "AmbulanceFlameW",
     "name": "Dunne Dousing Engine 3r",
-    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceFlameW.BPAmbulanceFlameW_C"
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceFlameW.BPAmbulanceFlameW_C",
+    "vet": true
   },
   {
     "code": "AmbulanceW",
     "name": "Dunne Responder 3e",
-    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceW.BPAmbulanceW_C"
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPAmbulanceW.BPAmbulanceW_C",
+    "vet": true
   },
   {
     "code": "ArmoredCar2LargeW",
     "name": "O\u2019Brien V.101 Freeman",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2LargeW.BPArmoredCar2LargeW_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2LargeW.BPArmoredCar2LargeW_C",
+    "vet": true
   },
   {
     "code": "ArmoredCar2MultiW",
     "name": "O\u2019Brien v.200 Squire",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2MultiW.BPArmoredCar2MultiW_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2MultiW.BPArmoredCar2MultiW_C",
+    "vet": true
   },
   {
     "code": "ArmoredCar2TwinW",
     "name": "O\u2019Brien V.190 Knave",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2TwinW.BPArmoredCar2TwinW_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCar2TwinW.BPArmoredCar2TwinW_C",
+    "vet": true
   },
   {
     "code": "ArmoredCarATW",
     "name": "O\u2019Brien V.113 Gravekeeper",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarATW.BPArmoredCarATW_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarATW.BPArmoredCarATW_C",
+    "vet": true
   },
   {
     "code": "ArmoredCarC",
     "name": "T3 \u201cXiphos\u201d",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarC.BPArmoredCarC_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarC.BPArmoredCarC_C",
+    "vet": true
   },
   {
     "code": "ArmoredCarFlameW",
     "name": "O\u2019Brien V.130 Wild Jack",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarFlameW.BPArmoredCarFlameW_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarFlameW.BPArmoredCarFlameW_C",
+    "vet": true
   },
   {
     "code": "ArmoredCarMobilityW",
     "name": "O\u2019Brien V.121 Highlander",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarMobilityW.BPArmoredCarMobilityW_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarMobilityW.BPArmoredCarMobilityW_C",
+    "vet": true
   },
   {
     "code": "ArmoredCarOffensiveC",
     "name": "T5 \u201cPercutio\u201d",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarOffensiveC.BPArmoredCarOffensiveC_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarOffensiveC.BPArmoredCarOffensiveC_C",
+    "vet": true
   },
   {
     "code": "ArmoredCarTwinC",
     "name": "T8 \u201cGemini\u201d",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarTwinC.BPArmoredCarTwinC_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarTwinC.BPArmoredCarTwinC_C",
+    "vet": true
   },
   {
     "code": "ArmoredCarW",
     "name": "O\u2019Brien V.110",
-    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarW.BPArmoredCarW_C"
+    "class": "/Game/Blueprints/Vehicles/ArmoredCar/BPArmoredCarW.BPArmoredCarW_C",
+    "vet": true
   },
   {
     "code": "Barge",
@@ -130,9 +169,24 @@
     "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPBarge.BPBarge_C"
   },
   {
+    "code": "BattleTankAAC",
+    "name": "Lance-50 \u201cLampades\u201d",
+    "class": "/Game/Blueprints/Vehicles/BattleTanks/BattleTankAAC/BPBattleTankAAC.BPBattleTankAAC_C"
+  },
+  {
+    "code": "BattleTankAAW",
+    "name": "Flood Veilcleave Mk. X",
+    "class": "/Game/Blueprints/Vehicles/BattleTanks/BattleTankAAW/BPBattleTankAAW.BPBattleTankAAW_C"
+  },
+  {
     "code": "BattleTankATC",
     "name": "Lance-25 \u201cHasta\u201d",
     "class": "/Game/Blueprints/Vehicles/BattleTanks/BPBattleTankATC.BPBattleTankATC_C"
+  },
+  {
+    "code": "BattleTankC",
+    "name": "Lance-36",
+    "class": "/Game/Blueprints/Vehicles/BattleTanks/BPBattleTankC.BPBattleTankC_C"
   },
   {
     "code": "BattleTankDefensiveW",
@@ -187,67 +241,90 @@
   {
     "code": "DestroyerTankFlameW",
     "name": "Noble Firebrand Mk. XVII",
-    "class": "/Game/Blueprints/Vehicles/DestroyerTank/BPDestroyerTankFlameW.BPDestroyerTankFlameW_C"
+    "class": "/Game/Blueprints/Vehicles/DestroyerTank/BPDestroyerTankFlameW.BPDestroyerTankFlameW_C",
+    "vet": true
+  },
+  {
+    "code": "DestroyerTankW",
+    "name": "Noble Widow MK. XIV",
+    "class": "/Game/Blueprints/Vehicles/DestroyerTank/BPDestroyerTankW.BPDestroyerTankW_C",
+    "vet": true
   },
   {
     "code": "FieldAT2C",
     "name": "GA6 \u201cCestus\u201d",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldAT2C.BPFieldAT2C_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldAT2C.BPFieldAT2C_C",
+    "vet": true
   },
   {
     "code": "FieldAT2W",
     "name": "Duncan\u2019s Coin 14.5mm",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldAT2W.BPFieldAT2W_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldAT2W.BPFieldAT2W_C",
+    "vet": true
   },
   {
     "code": "FieldATC",
     "name": "AA-2 \"Battering Ram\"",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATC.BPFieldATC_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATC.BPFieldATC_C",
+    "vet": true
   },
   {
     "code": "FieldATDamageW",
     "name": "Balfour Rampart 68mm",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATDamageW.BPFieldATDamageW_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATDamageW.BPFieldATDamageW_C",
+    "vet": true
   },
   {
     "code": "FieldATW",
     "name": "Collins Cannon 68mm",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATW.BPFieldATW_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldATW.BPFieldATW_C",
+    "vet": true
   },
   {
     "code": "FieldCannonDamageC",
     "name": "40-45 \u201cSmelter\u201d",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldCannonDamageC.BPFieldCannonDamageC_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldCannonDamageC.BPFieldCannonDamageC_C",
+    "vet": true
   },
   {
     "code": "FieldCannonW",
     "name": "Balfour Wolfhound 40mm",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldCannonW.BPFieldCannonW_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldCannonW.BPFieldCannonW_C",
+    "vet": true
   },
   {
     "code": "FieldMGC",
     "name": "G40 \u201cSagittarii\u201d",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMGC.BPFieldMGC_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMGC.BPFieldMGC_C",
+    "vet": true
   },
   {
     "code": "FieldMGW",
     "name": "Swallowtail 988/127-2",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMGW.BPFieldMGW_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMGW.BPFieldMGW_C",
+    "vet": true
   },
   {
     "code": "FieldMortarC",
     "name": "30-250 \u201cTisiphone\u201d Field Cannon",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMortarC.BPFieldMortarC_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMortarC.BPFieldMortarC_C",
+    "vet": true
   },
   {
     "code": "FieldMortarW",
     "name": "Balfour Falconer 250mm",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMortarW.BPFieldMortarW_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPFieldMortarW.BPFieldMortarW_C",
+    "vet": true
   },
   {
     "code": "FlatbedTruck",
     "name": "BMS - Packmule Flatbed",
     "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPFlatbedTruck.BPFlatbedTruck_C"
+  },
+  {
+    "code": "FlatbedTruckConcrete",
+    "name": "BMS - Stone Camel",
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPFlatbedTruckConcrete.BPFlatbedTruckConcrete_C"
   },
   {
     "code": "Freighter",
@@ -282,37 +359,44 @@
   {
     "code": "HalfTrackArtilleryC",
     "name": "HH-d \u201cPeltast\u201d",
-    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackArtilleryC.BPHalfTrackArtilleryC_C"
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackArtilleryC.BPHalfTrackArtilleryC_C",
+    "vet": true
   },
   {
     "code": "HalfTrackC",
     "name": "HH-a \u201cJavelin\u201d",
-    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackC.BPHalfTrackC_C"
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackC.BPHalfTrackC_C",
+    "vet": true
   },
   {
     "code": "HalfTrackDefensiveC",
     "name": "HH-b \u201cHoplite\u201d",
-    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackDefensiveC.BPHalfTrackDefensiveC_C"
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackDefensiveC.BPHalfTrackDefensiveC_C",
+    "vet": true
   },
   {
     "code": "HalfTrackOffensiveW",
     "name": "Niska Mk. II Blinder",
-    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackOffensiveW.BPHalfTrackOffensiveW_C"
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackOffensiveW.BPHalfTrackOffensiveW_C",
+    "vet": true
   },
   {
     "code": "HalfTrackTwinW",
     "name": "Niska Mk. III Scar Twin",
-    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalftrackTwinW.BPHalftrackTwinW_C"
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalftrackTwinW.BPHalftrackTwinW_C",
+    "vet": true
   },
   {
     "code": "HalfTrackW",
     "name": "Niska Mk. I Gun Motor Carriage",
-    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackW.BPHalfTrackW_C"
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalfTrackW.BPHalfTrackW_C",
+    "vet": true
   },
   {
     "code": "HalftrackMultiW",
     "name": "Niska-Rycker Mk. IX Skycaller",
-    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalftrackMultiW.BPHalftrackMultiW_C"
+    "class": "/Game/Blueprints/Vehicles/Halftrack/BPHalftrackMultiW.BPHalftrackMultiW_C",
+    "vet": true
   },
   {
     "code": "Harvester",
@@ -322,27 +406,32 @@
   {
     "code": "HeavyTruckC",
     "name": "AU-A150 Taurine Rigger",
-    "class": "/Game/Blueprints/Vehicles/HeavyTruck/BPHeavyTruckC.BPHeavyTruckC_C"
+    "class": "/Game/Blueprints/Vehicles/HeavyTruck/BPHeavyTruckC.BPHeavyTruckC_C",
+    "vet": true
   },
   {
     "code": "HeavyTruckW",
     "name": "Cnute Cliffwrest",
-    "class": "/Game/Blueprints/Vehicles/HeavyTruck/BPHeavyTruckW.BPHeavyTruckW_C"
+    "class": "/Game/Blueprints/Vehicles/HeavyTruck/BPHeavyTruckW.BPHeavyTruckW_C",
+    "vet": true
   },
   {
     "code": "LandingCraftC",
     "name": "AB-8 \u201cAcheron\u201d",
-    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftC.BPLandingCraftC_C"
+    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftC.BPLandingCraftC_C",
+    "vet": true
   },
   {
     "code": "LandingCraftOffensiveC",
     "name": "AB-11 \u201cDoru\u201d",
-    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftOffensiveC.BPLandingCraftOffensiveC_C"
+    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftOffensiveC.BPLandingCraftOffensiveC_C",
+    "vet": true
   },
   {
     "code": "LandingCraftW",
     "name": "Mulloy LPC",
-    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftW.BPLandingCraftW_C"
+    "class": "/Game/Blueprints/Vehicles/LandingCraft/BPLandingCraftW.BPLandingCraftW_C",
+    "vet": true
   },
   {
     "code": "LandingShipC",
@@ -362,27 +451,32 @@
   {
     "code": "LargeFieldATC",
     "name": "945g \u201cStygian Bolt\u201d",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldATC.BPLargeFieldATC_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldATC.BPLargeFieldATC_C",
+    "vet": true
   },
   {
     "code": "LargeFieldCannonW",
     "name": "Balfour Stockade 75mm",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldCannonW.BPLargeFieldCannonW_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldCannonW.BPLargeFieldCannonW_C",
+    "vet": true
   },
   {
     "code": "LargeFieldLightArtilleryC",
     "name": "120-68 \u201cKoronides\u201d Field Gun",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldLightArtilleryC.BPLargeFieldLightArtilleryC_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldLightArtilleryC.BPLargeFieldLightArtilleryC_C",
+    "vet": true
   },
   {
     "code": "LargeFieldMortarC",
     "name": "40-250 \u201cAlekto\u201d Heavy Cannon",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldMortarC.BPLargeFieldMortarC_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldMortarC.BPLargeFieldMortarC_C",
+    "vet": true
   },
   {
     "code": "LargeFieldMultiW",
     "name": "Rycker 4/3-F Wasp Nest",
-    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldMultiW.BPLargeFieldMultiW_C"
+    "class": "/Game/Blueprints/Vehicles/FieldWeapons/BPLargeFieldMultiW.BPLargeFieldMultiW_C",
+    "vet": true
   },
   {
     "code": "LargeShipAircraftC",
@@ -415,6 +509,11 @@
     "class": "/Game/Blueprints/Vehicles/LargeShips/LargeShipDestroyerW/BPLargeShipDestroyerW.BPLargeShipDestroyerW_C"
   },
   {
+    "code": "LargeShipLiquidShip",
+    "name": "T\u00fcmmler by VAC",
+    "class": "/Game/Blueprints/Vehicles/LargeShips/LargeShipLiquidShip/BPLargeShipLiquidShip.BPLargeShipLiquidShip_C"
+  },
+  {
     "code": "LargeShipResourceShip",
     "name": "BMS - Bowhead",
     "class": "/Game/Blueprints/Vehicles/LargeShips/ResourceShip/BPLargeShipResourceShip.BPLargeShipResourceShip_C"
@@ -445,44 +544,74 @@
     "class": "/Game/Blueprints/Vehicles/LightBoats/LightBoatInfantryW/BPLightBoatInfantryW.BPLightBoatInfantryW_C"
   },
   {
+    "code": "LightBoatSonarC",
+    "name": "Type F - \u201cAbyss Trawler\u201d",
+    "class": "/Game/Blueprints/Vehicles/LightBoats/LightBoatSonarC/BPLightBoatSonarC.BPLightBoatSonarC_C"
+  },
+  {
+    "code": "LightBoatSonarW",
+    "name": "Rinnspeir Reefward Patrol Boat",
+    "class": "/Game/Blueprints/Vehicles/LightBoats/LightBoatSonarW/BPLightBoatSonarW.BPLightBoatSonarW_C"
+  },
+  {
     "code": "LightTank2InfantryC",
     "name": "HC-2 \u201cScorpion\u201d",
-    "class": "/Game/Blueprints/Vehicles/MortarTank/BPLightTank2InfantryC.BPLightTank2InfantryC_C"
+    "class": "/Game/Blueprints/Vehicles/MortarTank/BPLightTank2InfantryC.BPLightTank2InfantryC_C",
+    "vet": true
+  },
+  {
+    "code": "LightTank3C",
+    "name": "HA-1 \u201cSagaris\u201d",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTank3C.BPLightTank3C_C",
+    "vet": true
+  },
+  {
+    "code": "LightTank3W",
+    "name": "Sharkey-Devitt Birdeater Mk. I",
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTank3W.BPLightTank3W_C",
+    "vet": true
   },
   {
     "code": "LightTankArtilleryW",
     "name": "Devitt-Caine Mk. IV MMR",
-    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankArtilleryW.BPLightTankArtilleryW_C"
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankArtilleryW.BPLightTankArtilleryW_C",
+    "vet": true
   },
   {
     "code": "LightTankC",
     "name": "H-5 \"Hatchet\"",
-    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankC.BPLightTankC_C"
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankC.BPLightTankC_C",
+    "vet": true
   },
   {
     "code": "LightTankDefensiveW",
     "name": "Devitt Ironhide Mk. IV",
-    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankDefensiveW.BPLightTankDefensiveW_C"
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankDefensiveW.BPLightTankDefensiveW_C",
+    "vet": true
   },
   {
     "code": "LightTankFlameC",
     "name": "H-19 \u201cVulcan\u201d",
-    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankFlameC.BPLightTankFlameC_C"
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankFlameC.BPLightTankFlameC_C",
+    "vet": true
   },
   {
     "code": "LightTankMobilityC",
     "name": "H-8 \u201cKranesca\u201d",
-    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankMobilityC.BPLightTankMobilityC_C"
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankMobilityC.BPLightTankMobilityC_C",
+    "vet": true
   },
   {
     "code": "LightTankOffensiveC",
     "name": "H-10 \u201cPelekys\u201d",
-    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankOffensiveC.BPLightTankOffensiveC_C"
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankOffensiveC.BPLightTankOffensiveC_C",
+    "vet": true
   },
   {
     "code": "LightTankW",
     "name": "Devitt Mk. III",
-    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankW.BPLightTankW_C"
+    "class": "/Game/Blueprints/Vehicles/LightTank/BPLightTankW.BPLightTankW_C",
+    "vet": true
   },
   {
     "code": "Mech",
@@ -507,62 +636,80 @@
   {
     "code": "MediumTank2C",
     "name": "86K-a \u201cBardiche\u201d",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2C.BPMediumTank2C_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2C.BPMediumTank2C_C",
+    "vet": true
   },
   {
     "code": "MediumTank2IndirectW",
     "name": "Gallagher Thornfall Mk. VI",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2IndirectW.BPMediumTank2IndirectW_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2IndirectW.BPMediumTank2IndirectW_C",
+    "vet": true
   },
   {
     "code": "MediumTank2MultiW",
     "name": "Gallagher Highwayman Mk. III",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2MultiW.BPMediumTank2MultiW_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2MultiW.BPMediumTank2MultiW_C",
+    "vet": true
   },
   {
     "code": "MediumTank2RangeW",
     "name": "Gallagher Outlaw Mk. II",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2RangeW.BPMediumTank2RangeW_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2RangeW.BPMediumTank2RangeW_C",
+    "vet": true
   },
   {
     "code": "MediumTank2TwinC",
     "name": "86K-c \u201cRanseur\u201d",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2TwinC.BPMediumTank2TwinC_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2TwinC.BPMediumTank2TwinC_C",
+    "vet": true
   },
   {
     "code": "MediumTank2W",
     "name": "Gallagher Brigand Mk. I",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2W.BPMediumTank2W_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank2W.BPMediumTank2W_C",
+    "vet": true
   },
   {
     "code": "MediumTank3C",
     "name": "90T-v \u201cNemesis\u201d",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank3C.BPMediumTank3C_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTank3C.BPMediumTank3C_C",
+    "vet": true
   },
   {
     "code": "MediumTankATW",
     "name": "Silverhand Lordscar - Mk. X",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankATW.BPMediumTankATW_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankATW.BPMediumTankATW_C",
+    "vet": true
   },
   {
     "code": "MediumTankC",
     "name": "85K-b \u201cFalchion\u201d",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankC.BPMediumTankC_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankC.BPMediumTankC_C",
+    "vet": true
   },
   {
     "code": "MediumTankLargeC",
     "name": "85V-g \"Talos\"",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankLargeC.BPMediumTankLargeC_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankLargeC.BPMediumTankLargeC_C",
+    "vet": true
   },
   {
     "code": "MediumTankOffensiveC",
     "name": "85K-a \u201cSpatha\u201d",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankOffensiveC.BPMediumTankOffensiveC_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankOffensiveC.BPMediumTankOffensiveC_C",
+    "vet": true
   },
   {
     "code": "MediumTankSiegeW",
     "name": "Silverhand Chieftain - Mk. VI",
-    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankSiegeW.BPMediumTankSiegeW_C"
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankSiegeW.BPMediumTankSiegeW_C",
+    "vet": true
+  },
+  {
+    "code": "MediumTankW",
+    "name": "Silverhand - Mk. IV",
+    "class": "/Game/Blueprints/Vehicles/MediumTank/BPMediumTankW.BPMediumTankW_C",
+    "vet": true
   },
   {
     "code": "MineBoat",
@@ -578,6 +725,16 @@
     "code": "Motorboat",
     "name": "BMS - Grouper",
     "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPMotorboat.BPMotorboat_C"
+  },
+  {
+    "code": "Motorcycle2IntelC",
+    "name": "Kb-12 \u201cOracle\u201d",
+    "class": "/Game/Blueprints/Vehicles/Motorcycle/Motorcycle2/Motorcycle2IntelC/BPMotorcycle2IntelC.BPMotorcycle2IntelC_C"
+  },
+  {
+    "code": "Motorcycle2IntelW",
+    "name": "Faden & Co. Augur Relay Bike",
+    "class": "/Game/Blueprints/Vehicles/Motorcycle/Motorcycle2/Motorcycle2IntelW/BPMotorcycle2IntelW.BPMotorcycle2IntelW_C"
   },
   {
     "code": "MotorcycleC",
@@ -647,32 +804,38 @@
   {
     "code": "ScoutVehicleMobilityC",
     "name": "UV-05a \u201cArgonaut\u201d",
-    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleMobilityC.BPScoutVehicleMobilityC_C"
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleMobilityC.BPScoutVehicleMobilityC_C",
+    "vet": true
   },
   {
     "code": "ScoutVehicleOffensiveC",
     "name": "UV-24 \u201cIcarus\u201d",
-    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleOffensiveC.BPScoutVehicleOffensiveC_C"
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleOffensiveC.BPScoutVehicleOffensiveC_C",
+    "vet": true
   },
   {
     "code": "ScoutVehicleOffensiveW",
     "name": "Drummond Spitfire 100d",
-    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleOffensiveW.BPScoutVehicleOffensiveW_C"
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleOffensiveW.BPScoutVehicleOffensiveW_C",
+    "vet": true
   },
   {
     "code": "ScoutVehicleUtilityC",
     "name": "UV-5c \u201cOdyssey\u201d",
-    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleUtilityC.BPScoutVehicleUtilityC_C"
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleUtilityC.BPScoutVehicleUtilityC_C",
+    "vet": true
   },
   {
     "code": "ScoutVehicleUtilityW",
     "name": "Drummond Loscann 55c",
-    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleUtilityW.BPScoutVehicleUtilityW_C"
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleUtilityW.BPScoutVehicleUtilityW_C",
+    "vet": true
   },
   {
     "code": "ScoutVehicleW",
     "name": "Drummond 100a",
-    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleW.BPScoutVehicleW_C"
+    "class": "/Game/Blueprints/Vehicles/ScoutVehicle/BPScoutVehicleW.BPScoutVehicleW_C",
+    "vet": true
   },
   {
     "code": "SmallTrainEngine",
@@ -698,6 +861,16 @@
     "code": "SmallTrainShipping",
     "name": "BMS Stowheel",
     "class": "/Game/Blueprints/Vehicles/Rail/BPSmallTrainShipping.BPSmallTrainShipping_C"
+  },
+  {
+    "code": "SubmarineLightC",
+    "name": "AF-e \u201cPalaemon\u201d",
+    "class": "/Game/Blueprints/Vehicles/SubmarineLight/SubmarineLightC/BPSubmarineLightC.BPSubmarineLightC_C"
+  },
+  {
+    "code": "SubmarineLightW",
+    "name": "Hodari",
+    "class": "/Game/Blueprints/Vehicles/SubmarineLight/SubmarineLightW/BPSubmarineLightW.BPSubmarineLightW_C"
   },
   {
     "code": "SuperTankC",
@@ -802,12 +975,14 @@
   {
     "code": "TruckLiquidC",
     "name": "RR-3 \u201cStolon\u201d Tanker",
-    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPTruckLiquidC.BPTruckLiquidC_C"
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPTruckLiquidC.BPTruckLiquidC_C",
+    "vet": true
   },
   {
     "code": "TruckLiquidW",
     "name": "Dunne Fuelrunner 2d",
-    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPTruckLiquidW.BPTruckLiquidW_C"
+    "class": "/Game/Blueprints/Vehicles/LogisticsVehicles/BPTruckLiquidW.BPTruckLiquidW_C",
+    "vet": true
   },
   {
     "code": "TruckMobilityC",

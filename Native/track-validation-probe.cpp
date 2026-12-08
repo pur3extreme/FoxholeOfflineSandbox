@@ -12,7 +12,7 @@ unsigned char check(void* object,void* samples){
 extern "C" __declspec(dllexport) int track_validation_probe(void* L){
  ILua b(L);if(!b.ctor)return 0;int mode=(int)b.integer(b.data,1);auto base=(uintptr_t)GetModuleHandleW(nullptr);
  if(mode==1&&!original){
-  site=(unsigned char*)(base+0xc65c30);if(!explorerBuildSupported(base)||memcmp(site,expected,15)){b.push(b.data,-1);return 1;}
+  site=(unsigned char*)(base+0xc72970);if(!explorerBuildSupported(base)||memcmp(site,expected,15)){b.push(b.data,-1);return 1;}
   auto code=(unsigned char*)VirtualAlloc(nullptr,32,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);memcpy(code,expected,15);code[15]=0xff;code[16]=0x25;memset(code+17,0,4);auto resume=site+15;memcpy(code+21,&resume,8);DWORD old;VirtualProtect(code,32,PAGE_EXECUTE_READ,&old);FlushInstructionCache(GetCurrentProcess(),code,32);original=(Check)code;
   VirtualProtect(site,15,PAGE_EXECUTE_READWRITE,&old);site[0]=0xff;site[1]=0x25;memset(site+2,0,4);auto target=&check;memcpy(site+6,&target,8);site[14]=0x90;DWORD ignored;VirtualProtect(site,15,old,&ignored);FlushInstructionCache(GetCurrentProcess(),site,15);
  }

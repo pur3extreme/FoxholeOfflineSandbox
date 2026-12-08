@@ -3,10 +3,10 @@ local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local hotkeys=dofile(directory..'hotkeys.lua')
 local api=_G.FoxholeVehiclePreview or {};_G.FoxholeVehiclePreview=api
 local game=dofile(directory..'game-thread-context.lua')().call
-local down=assert(package.loadlib(directory..'foxhole-vehicle-v19.dll','explorer_key_down'))
-local ray=assert(package.loadlib(directory..'foxhole-placement-v10.dll','cursor_ray'))
-local ground=assert(package.loadlib(directory..'foxhole-world-v20.dll','ground_height'))
-local clock=assert(package.loadlib(directory..'foxhole-world-v20.dll','clock_ms'))
+local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r3.dll','explorer_key_down'))
+local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
+local ground=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
+local clock=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','clock_ms'))
 local boatPlacement=dofile(directory..'boat-placement.lua')
 local function valid(o)return o and o:IsValid()end
 local function key(k)return down(k)==1 end
@@ -21,11 +21,11 @@ function api.clear()
  local browser=_G.FoxholeVehicleBrowser;if browser then browser.releaseInput()end
 end
 local function load(path)local o=game(LoadAsset,path);return valid(o)and o or nil end
-function api.begin(world,pc,index,log)
+function api.begin(world,pc,index,log,vet)
  assert(not api.active,'Vehicle preview already active')
  if not api.data or api.meshCatalogRevision~=2 then local f=assert(io.open(directory..'vehicle-browser-data.json','rb'));api.data=dofile(directory..'save-json.lua').decode(f:read('*a'));f:close();api.meshCatalogRevision=2 end
  local placement=_G.FoxholeVehiclePlacement
- api.world=world;api.pc=pc;api.previousCursor=pc.bShowMouseCursor;pc.bShowMouseCursor=true;api.index=index;api.log=log;api.yaw=placement.yaw;api.actors={};api.parts={};api.active=true
+ api.world=world;api.pc=pc;api.previousCursor=pc.bShowMouseCursor;pc.bShowMouseCursor=true;api.index=index;api.log=log;api.vet=math.floor(tonumber(vet) or 0);api.yaw=placement.yaw;api.actors={};api.parts={};api.active=true
  api.row=assert(placement.catalog[index]);api.spec=assert(api.data[api.row.code]);api.baseHeight=game(function()return pc.Pawn:K2_GetActorLocation().Z end)
  api.system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')
  api.material=assert(load('/Game/Materials/Structures/BuildGhost.BuildGhost'),'Ghost material unavailable')
@@ -62,7 +62,8 @@ function api.begin(world,pc,index,log)
  game(function()api.red:SetVectorParameterValue(FName('Color'),{R=1,G=0,B=0,A=1})end)
  game(function()api.root.StaticMeshComponent:SetMaterial(0,api.red)end)
  api.leftHeld=true;api.rightHeld=true;api.last=clock();api.blockMessage=false
- log('Vehicle ghost: '..api.row.name..'; left-click places; Q/E rotate; hold right mouse and move the cursor to rotate; Escape cancels')
+ local vetNote=api.vet>0 and (api.row.vet and ' (Vet '..api.vet..')' or ' (cannot be vetted; spawning normal)') or ''
+ log('Vehicle ghost: '..api.row.name..vetNote..'; left-click places; Q/E rotate; hold right mouse and move the cursor to rotate; Escape cancels')
  LoopAsync(16,function()
   if not api.active then return true end
   ExecuteInGameThread(function()
@@ -128,8 +129,8 @@ function api.update()
    if not api.blockMessage then api.log('Move the train ghost onto compatible track with room for both bogies');api.blockMessage=true end
   else
    local placement=_G.FoxholeVehiclePlacement;placement.index=api.index;placement.yaw=api.yaw
-   local world,pc,index,point,rot,snap=api.world,api.pc,api.index,pose,angles,api.snap
-   api.clear();game(function()placement.spawnAt(world,pc,index,point,rot,snap)end)
+   local world,pc,index,point,rot,snap,vet=api.world,api.pc,api.index,pose,angles,api.snap,api.vet
+   api.clear();game(function()placement.spawnAt(world,pc,index,point,rot,snap,{vet=vet})end)
   end
  end
  api.leftHeld=left

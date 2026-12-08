@@ -79,17 +79,59 @@ function api.prepare(world,pc,actor,log)
   and world.AuthorityGameMode:IsA('/Script/War.SimGameMode') and valid(pc) and pc:IsLocalController()
   and pc:HasAuthority() and valid(actor) and actor:HasAuthority() and actor:IsA('/Script/War.SimVehicle'),
   'Vehicle preparation requires standalone authority')
+ -- Caches are keyed by address. A deleted vehicle's memory is reused by the next
+ -- spawn, which then looked "already prepared" and never got its steering hook
+ -- (wheels stayed straight). The object's full name tells the two apart.
+ local address,name=actor:GetAddress(),actor:GetFullName()
+ local old=api.prepared[address]
+ -- Entries from before names were recorded can't be told apart: re-hook their
+ -- steering (harmless if already hooked) but keep their inventory as it is.
+ local legacy=old and old.name==nil
+ if old and old.name~=name then
+  api.prepared[address]=nil;old=nil
+  local motion=_G.FoxholeVehicleMotion
+  if motion and motion.prepared then motion.prepared[address]=nil end
+ end
  dofile(directory..'vehicle-motion.lua').prepare(world,pc,actor,log)
- local old=api.prepared[actor:GetAddress()]
+ -- Many ground vehicles spawn with their mesh tick off, so the anim blueprint
+ -- never updates: front wheels never steer or roll (TurnAngle/Speed stay 0).
+ -- keepSurfaceCurrent re-enables it while aboard, since entering switches it off.
+ local mesh=actor.Mesh
+ local ground=actor:GetMovementComponent()
+ if valid(mesh) and valid(ground) and ground:IsA('/Script/War.RWDVehicleMovementComponent')
+  and not mesh:IsComponentTickEnabled() then mesh:SetComponentTickEnabled(true) end
  if old and valid(old.actor) and valid(old.world) and old.world:GetAddress()==world:GetAddress() then return end
  local movement=actor:GetMovementComponent()
  if valid(movement) and movement:IsA('/Script/War.RWDVehicleMovementComponent') then
-  if not api.movement then api.movement=assert(package.loadlib(directory..'foxhole-vehicle-v10.dll','vehicle_movement')) end
+  if not api.movement then api.movement=assert(package.loadlib(directory..'foxhole-vehicle-v10-r3.dll','vehicle_movement')) end
   local status,before,after=api.movement(actor:GetAddress(),movement:GetAddress(),1)
   assert(status==1,'Native vehicle movement initialization rejected: '..tostring(status))
   log('Native vehicle movement initialized: engine multiplier '..before..' -> '..after)
  end
- api.fillAmmo(actor,log)
- api.prepared[actor:GetAddress()]={actor=actor,world=world}
+ if not legacy then api.fillAmmo(actor,log) end
+ api.prepared[address]={actor=actor,world=world,name=name}
+end
+-- The movement component caches the vehicle's surface speed rates (actor+930..938
+-- -> movement+700..708). A client refreshes that cache when the server replicates
+-- new rates; offline nothing does, so a truck could keep the off-road limit it had
+-- when first prepared even on a road. Refresh it while someone is aboard.
+function api.keepSurfaceCurrent(world,actor,pawn)
+ local movement=valid(actor) and actor:GetMovementComponent()
+ if not valid(movement) or not movement:IsA('/Script/War.RWDVehicleMovementComponent') then return end
+ if not api.movement then api.movement=assert(package.loadlib(directory..'foxhole-vehicle-v10-r3.dll','vehicle_movement')) end
+ local token={};api.surfaceToken=token
+ local function refresh()
+  if api.surfaceToken~=token or not valid(world) or valid(world.NetDriver) or not valid(actor) or not valid(pawn)
+   or not valid(pawn.CurrentVehicle) or pawn.CurrentVehicle:GetAddress()~=actor:GetAddress() then
+   if api.surfaceToken==token then api.surfaceToken=nil end
+   return true
+  end
+  -- Seat changes switch the mesh tick back off; keep the wheel animation running.
+  local mesh=actor.Mesh
+  if valid(mesh) and not mesh:IsComponentTickEnabled() then mesh:SetComponentTickEnabled(true) end
+  return api.movement(actor:GetAddress(),movement:GetAddress(),1)~=1
+ end
+ if refresh() then return end
+ LoopAsync(250,refresh)
 end
 return api

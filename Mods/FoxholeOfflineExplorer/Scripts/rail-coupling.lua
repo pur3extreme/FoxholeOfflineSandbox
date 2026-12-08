@@ -2,10 +2,10 @@
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local hotkeys=dofile(directory..'hotkeys.lua')
 local api=_G.FoxholeRailCoupling or {};_G.FoxholeRailCoupling=api
-local native=assert(package.loadlib(directory..'foxhole-rail-coupling-v2.dll','rail_couple'))
+local native=assert(package.loadlib(directory..'foxhole-rail-coupling-v2-r3.dll','rail_couple'))
 local controls=dofile(directory..'native-controls.lua')()
 local game=dofile(directory..'game-thread-context.lua')().call
-local ray=assert(package.loadlib(directory..'foxhole-placement-v10.dll','cursor_ray'))
+local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
 local function valid(o)return o and o:IsValid()end
 local function distance(a,b)return(a.X-b.X)^2+(a.Y-b.Y)^2+(a.Z-b.Z)^2 end
 local function ends(a)return{a.FrontCoupler,a.RearCoupler}end

@@ -2,14 +2,15 @@
 local function valid(o) return o and o:IsValid() end
 return function(actor,pc)
     if actor:IsA('/Script/War.TeamStructure') then
-        actor.TeamId=pc.Pawn.TeamId
+        actor.TeamId=(_G.FoxholeBunkerAI or {}).active and _G.FoxholeBunkerAI.buildTeam(pc) or pc.Pawn.TeamId
         actor:OnRep_TeamIdNotify()
     end
     if actor:IsA('/Script/War.TunnelNode') then actor.bCanBeHidden=false end
     if type(actor.Health)=='number' and type(actor.MaxHealth)=='number' and actor.Health<=0 then
         actor.Health=actor.MaxHealth
     end
-    actor:OnRep_Health()
+    -- OnRep_Health takes the previous health value.
+    actor:OnRep_Health(actor.Health)
     local visibility=actor.MeshVisibilityComponent
     if valid(visibility) then
         visibility:SetComponentTickEnabled(false)

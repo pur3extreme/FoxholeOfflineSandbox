@@ -17,10 +17,64 @@ local function defaultFor(code)
         if valid(o) and o.CodeName:ToString()==code then return o end
     end
 end
+-- The native ServerUpgradeTargetStructure still runs after our pre-hook. It
+-- replaces the target with an upgrade StructureBuildSite/BaseBuildSite that
+-- remembers BaseStructureClassToRespawn, so leaving that site behind brings the
+-- old tier back (immediately, or when the site expires). Remove it together with
+-- any respawned old-tier actor once the finished local replacement exists.
+local function addresses(kind)
+    local found={}
+    for _,o in ipairs(FindAllOf(kind) or {}) do if valid(o) then found[o:GetAddress()]=true end end
+    return found
+end
+local function near(o,p,radius)
+    local ok,l=pcall(function() return o:K2_GetActorLocation() end)
+    if not ok or not l then return false end
+    local dx,dy,dz=l.X-p.X,l.Y-p.Y,l.Z-p.Z
+    return dx*dx+dy*dy+dz*dz<=radius*radius
+end
+local function neutralizeSite(site)
+    for _,field in ipairs({'bIsUpgrade','bIsBaseUpgrade'}) do pcall(function() if site[field]==true then site[field]=false end end) end
+    pcall(function() site.BaseStructureClassToRespawn=nil end)
+end
+local function removeLeftovers(frame,replacement,log)
+    local saves=_G.FoxholeBuildingSaves
+    local keep=valid(replacement) and replacement:GetAddress()
+    local removed=0
+    for _,site in ipairs(FindAllOf('BuildSite') or {}) do
+        if valid(site) and site:GetAddress()~=keep then
+            local fresh=frame.sites and not frame.sites[site:GetAddress()]
+            local upgrade=false
+            pcall(function() upgrade=site.bIsUpgrade==true or site.bIsBaseUpgrade==true end)
+            if (fresh and near(site,frame.position,500)) or (upgrade and near(site,frame.position,50)) then
+                neutralizeSite(site)
+                if saves and saves.forget then pcall(saves.forget,site) end
+                site:K2_DestroyActor(); removed=removed+1
+            end
+        end
+    end
+    if frame.oldClass and frame.oldClass~=frame.newClass then
+        for _,o in ipairs(FindAllOf('BuildableStructure') or {}) do
+            if valid(o) and o:GetAddress()~=keep and o:GetClass():GetAddress()==frame.oldClass
+                and near(o,frame.position,50) then
+                if saves and saves.forget then pcall(saves.forget,o) end
+                o:K2_DestroyActor(); removed=removed+1
+            end
+        end
+    end
+    if removed>0 then log('Removed '..removed..' leftover native upgrade actor(s) at '..frame.code..' upgrade') end
+    return removed
+end
+state.removeLeftovers=removeLeftovers
+local function describe(err)
+    local helper=_G.FoxholeDescribeError
+    if helper then return helper(err) end
+    return tostring(err)
+end
 return function(log)
     if state.installed then return state end
-    local selectTarget=assert(package.loadlib(directory..'foxhole-world-v20.dll','select_upgrade_target'))
-    local clock=assert(package.loadlib(directory..'foxhole-world-v20.dll','clock_ms'))
+    local selectTarget=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','select_upgrade_target'))
+    local clock=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','clock_ms'))
     local native=dofile(directory..'native-controls.lua')()
     local saves=dofile(directory..'building-saves.lua'); saves.install(log)
     local screen
@@ -51,31 +105,49 @@ return function(log)
             local scale=actor:GetActorScale3D()
             frame.scale={X=scale.X,Y=scale.Y,Z=scale.Z}; frame.team=actor.TeamId
             frame.shape=dofile(directory..'connector-shape.lua').capture(actor.ConnectorConfiguration)
+            frame.oldClass=actor:GetClass():GetAddress(); frame.newClass=cdo:GetClass():GetAddress()
+            frame.sites=addresses('BuildSite')
         end,function(ctx)
             local pc=ctx:get();local key=pc:GetAddress();local frames=state.frames[key]
             if not frames or #frames==0 then return end
             local frame=table.remove(frames); if #frames==0 then state.frames[key]=nil end
             if not frame.world or not context(pc) then return end
-            local ok,err=pcall(function()
+            local stage='create replacement'
+            local ok,err=xpcall(function()
                 local replacement=dofile(directory..'structure-create.lua')(frame.world,pc,frame.cdo,FName(frame.code),frame.position,frame.rotation,false,log,frame.shape)
-                replacement.TeamId=frame.team
-                replacement:SetActorScale3D(frame.scale)
+                -- Retire the old tier first, so a later failure cannot leave both standing.
+                stage='update save entry'
                 saves.replace(frame.world,frame.actor,replacement,frame.cdo)
+                stage='remove old tier'
                 if valid(frame.actor) then frame.actor:K2_DestroyActor() end
+                removeLeftovers(frame,replacement,log)
+                stage='copy team and scale'
+                local copied,copyErr=pcall(function()
+                    replacement.TeamId=frame.team
+                    replacement:SetActorScale3D(frame.scale)
+                end)
+                if not copied then log('Upgrade team/scale copy failed: '..describe(copyErr)) end
+                stage='schedule leftover checks'
+                -- A destroyed upgrade site can respawn its base structure a tick later.
+                local checks=0
+                LoopAsync(250,function()
+                    checks=checks+1
+                    ExecuteInGameThread(function()
+                        if context(pc) then pcall(removeLeftovers,frame,replacement,log) end
+                    end)
+                    return checks>=4
+                end)
                 pc:ClientGotoScreen(0)
                 log('Upgraded local structure to '..frame.code..'; creation order retained')
-            end)
-            if not ok then
-                if type(err)=='function' then local _,detail=pcall(err);err=detail end
-                log('Local upgrade failed: '..tostring(err))
-            end
+            end,function(e) return stage..': '..describe(e)..'\n'..debug.traceback() end)
+            if not ok then log('Local upgrade failed at '..tostring(err)) end
         end)
     end
     hook('ServerUpgradeTargetStructure',true)
     hook('ServerUpgradeStaticTargetStructure',false)
     state.refreshInput=function()
         state.poll=dofile(directory..'structure-upgrade-input.lua')(state,context,log)
-        state.inputRevision=20
+        state.inputRevision=21
     end
     state.refreshInput()
     state.installed=true

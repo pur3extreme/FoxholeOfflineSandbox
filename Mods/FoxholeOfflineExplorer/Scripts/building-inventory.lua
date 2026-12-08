@@ -5,7 +5,7 @@ local function valid(o) return o and o:IsValid() end
 local loaded={}
 local function native(name)
  if not loaded[name] then
-  local file=name:find('request_') and 'foxhole-inventory-request-v1.dll' or name=='render_refresh' and 'foxhole-inventory-render-v2.dll' or (name:find('hover_') or name=='known_item') and 'foxhole-stockpile-tooltip-v2.dll' or name:find('quantity_') and 'foxhole-quantity-dialog-v2.dll' or name:find('slot_') and 'foxhole-stockpile-click-v3.dll' or 'foxhole-inventory-v1.dll'
+  local file=name:find('request_') and 'foxhole-inventory-request-v1-r3.dll' or name=='render_refresh' and 'foxhole-inventory-render-v2-r3.dll' or (name:find('hover_') or name=='known_item') and 'foxhole-stockpile-tooltip-v3-r3.dll' or name:find('quantity_') and 'foxhole-quantity-dialog-v2-r3.dll' or name:find('slot_') and 'foxhole-stockpile-click-v3-r3.dll' or 'foxhole-inventory-v1-r3.dll'
   loaded[name]=assert(package.loadlib(d..file,name))
  end
  return loaded[name]
@@ -108,13 +108,18 @@ function api.open(world,pc,actor,log)
  if screen==0 or screen==33 or screen==44 then log('This building has no native inventory screen');return false end
  local hammer
  for _,candidate in ipairs(FindAllOf('HammerComponent') or {}) do if valid(candidate) and candidate:GetOwner():GetAddress()==pc.Pawn:GetAddress() then hammer=candidate;break end end
+ -- Facility modifications can be requested from this screen; clear their costs first.
+ local prepared,prepareError=pcall(function() dofile(d..'modification-upgrades.lua').prepare(world,pc,actor,log) end)
+ if not prepared then log('Modification costs not cleared: '..tostring(prepareError)) end
  game(function() pc:ClientGotoScreen(0) end)
  assert(native('inventory_open')(world:GetAddress(),pc:GetAddress(),actor:GetAddress(),valid(hammer) and hammer:GetAddress() or 0)==1,'Could not open native building inventory')
  local c=component(actor)
  assert(native('request_activate')(world:GetAddress(),pc:GetAddress(),c and c:GetAddress() or 0)==1,'Sandbox retrieval interception unavailable')
  assert(native('inventory_activate')(world:GetAddress(),pc:GetAddress(),c and c:GetAddress() or 0)==1,'Native inventory click capture unavailable')
  assert(native('slot_activate')(world:GetAddress(),pc:GetAddress(),c and c:GetAddress() or 0)==1,'Native stockpile slot capture unavailable')
- assert(native('hover_activate')(world:GetAddress(),pc:GetAddress(),c and c:GetAddress() or 0)==1,'Stockpile tooltip capture unavailable')
+ local hover=native('hover_activate')(world:GetAddress(),pc:GetAddress(),c and c:GetAddress() or 0)
+ -- -10: tooltip capture is not ported to this game build; the rest of the editor still works.
+ if hover==-10 then log('Stockpile tooltip capture is unavailable on this Foxhole build') else assert(hover==1,'Stockpile tooltip capture unavailable') end
  api.active={world=world,pc=pc,pawn=pc.Pawn,actor=actor,component=c,screen=screen};api.log=log
  log('Opened building inventory: '..actor:GetFullName()..'; upgrade mode disabled')
  return true
@@ -235,6 +240,7 @@ function api.install(log)
    if (_G.FoxholeBuildingSaves or {}).busy or (_G.FoxholePlannerPreview or {}).active then return end
    if native('inventory_screen')(pc:GetAddress())~=0 and native('inventory_screen')(pc:GetAddress())~=33 then return end
    local actor=dofile(d..'native-controls.lua')().actor(pc)
+   if valid(actor) and _G.FoxholeHoverHighlight and _G.FoxholeHoverHighlight.clear then pcall(_G.FoxholeHoverHighlight.clear) end
    if valid(actor) then api.open(world,pc,actor,log) end
   end)
   if not ok then for i=1,12 do if type(err)=='function' then local _,v=pcall(err);err=v end end;log('Building inventory: '..tostring(err)) end

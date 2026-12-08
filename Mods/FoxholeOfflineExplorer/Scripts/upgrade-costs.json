@@ -1989,6 +1989,311 @@
       }
     }
   },
+  "structureSlots": {
+    "BFFortInteriorFiringPortModSlot_C": {
+      "Default__BFFortInteriorFiringPortModSlot_C": "BPFortInteriorFiringPortModSlot_C"
+    },
+    "BPAmmoRoomT2_C": {
+      "ItemGroupRender_GEN_VARIABLE": "BPAmmoRoomLayout_C"
+    },
+    "BPAmmoRoomT3_C": {
+      "ItemGroupRender_GEN_VARIABLE": "BPAmmoRoomLayout_C"
+    },
+    "BPBorderBase_C": {
+      "TechTreeComponent": "BPMinimalForwardBaseTechTree_C"
+    },
+    "BPConcreteMixer_C": {
+      "UpgradeSlotComponent": "BPConcreteMixer_UpgradeSlotComponent_C"
+    },
+    "BPConstructionEquipment_C": {
+      "BPResourceGroupRenderComponent_GEN_VARIABLE": "BPConstructionEquipmentResourceGroupRenderData_C"
+    },
+    "BPDestroyedFortForwardBaseT1_C": {
+      "TechTreeComponent": "BPFortBaseTechTree_C"
+    },
+    "BPDestroyedFortForwardBaseT2_C": {
+      "TechTreeComponent": "BPFortBaseTechTree_C"
+    },
+    "BPDestroyedFortForwardBaseT3_C": {
+      "TechTreeComponent": "BPFortBaseTechTree_C"
+    },
+    "BPEngineRoomT2_C": {
+      "UpgradeSlotComponent": "BPEngineRoomT2_UpgradeSlotComponent_C"
+    },
+    "BPEngineRoomT3_C": {
+      "UpgradeSlotComponent": "BPEngineRoomT3_UpgradeSlotComponent_C"
+    },
+    "BPFacilityFactoryAircraft_C": {
+      "UpgradeSlotComponent": "BPFacilityFactoryAircraft_UpgradeSlotComponent_C"
+    },
+    "BPFacilityFactoryAmmo_C": {
+      "UpgradeSlotComponent": "BPFacilityFactoryAmmo_UpgradeSlotComponent_C"
+    },
+    "BPFacilityFactorySmallArms_C": {
+      "UpgradeSlotComponent": "BPFacilityFactorySmallArms_UpgradeSlotComponent_C"
+    },
+    "BPFacilityMineOil_C": {
+      "UpgradeSlotComponent": "BPFacilityMineOil_UpgradeSlotComponent_C"
+    },
+    "BPFacilityMineOilRig_C": {
+      "UpgradeSlotComponent": "BPFacilityMineOilRig_UpgradeSlotComponent_C"
+    },
+    "BPFacilityMineResource_C": {
+      "UpgradeSlotComponent": "BPFacilityMineResource_UpgradeSlotComponent_C"
+    },
+    "BPFacilityMineResource1_C": {
+      "UpgradeSlotComponent": "BPFacilityMineResource1_UpgradeSlotComponent_C"
+    },
+    "BPFacilityMineResource2_C": {
+      "UpgradeSlotComponent": "BPFacilityMineResource2_UpgradeSlotComponent_C"
+    },
+    "BPFacilityMineResource3_C": {
+      "UpgradeSlotComponent": "BPFacilityMineResource3_UpgradeSlotComponent_C"
+    },
+    "BPFacilityMineResource4_C": {
+      "UpgradeSlotComponent": "BPFacilityMineResource4_UpgradeSlotComponent_C"
+    },
+    "BPFacilityMineWater_C": {
+      "UpgradeSlotComponent": "BPFacilityMineWater_UpgradeSlotComponent_C"
+    },
+    "BPFacilityModificationCenter_C": {
+      "UpgradeSlotComponent": "BPFacilityModificationCenter_UpgradeSlotComponent_C"
+    },
+    "BPFacilityPipe_C": {
+      "UpgradeSlotComponent": "BPFacilityPipe_UpgradeSlotComponent_C"
+    },
+    "BPFacilityPipeOverhead_C": {
+      "UpgradeSlotComponent": "BPFacilityPipeOverhead_UpgradeSlotComponent_C"
+    },
+    "BPFacilityPipeUnderground_C": {
+      "UpgradeSlotComponent": "BPFacilityPipeUnderground_UpgradeSlotComponent_C"
+    },
+    "BPFacilityPipeValve_C": {
+      "UpgradeSlotComponent": "BPFacilityPipeValve_UpgradeSlotComponent_C"
+    },
+    "BPFacilityPowerDiesel_C": {
+      "UpgradeSlotComponent": "BPFacilityPowerDiesel_UpgradeSlotComponent_C"
+    },
+    "BPFacilityPowerOil_C": {
+      "UpgradeSlotComponent": "BPFacilityPowerOil_UpgradeSlotComponent_C"
+    },
+    "BPFacilityRefinery1_C": {
+      "UpgradeSlotComponent": "BPFacilityRefinery1_UpgradeSlotComponent_C"
+    },
+    "BPFacilityRefinery2_C": {
+      "UpgradeSlotComponent": "BPFacilityRefinery2_UpgradeSlotComponent_C"
+    },
+    "BPFacilityRefineryCoal_C": {
+      "UpgradeSlotComponent": "BPFacilityRefineryCoal_UpgradeSlotComponent_C"
+    },
+    "BPFacilityRefineryOil_C": {
+      "UpgradeSlotComponent": "BPFacilityRefineryOil_UpgradeSlotComponent_C"
+    },
+    "BPFacilitySiloOil_C": {
+      "UpgradeSlotComponent": "BPFacilitySiloOil_UpgradeSlotComponent_C"
+    },
+    "BPFacilityTransferMaterial_C": {
+      "ItemGroupRender_GEN_VARIABLE": "BPFacilityTransferMaterialLayout_C"
+    },
+    "BPFacilityTransferResource_C": {
+      "BPResourceGroupRenderComponent_GEN_VARIABLE": "BPResourceGroupRenderData_C"
+    },
+    "BPFacilityVehicleFactory1_C": {
+      "UpgradeSlotComponent": "BPFacilityVehicleFactory1_UpgradeSlotComponent_C"
+    },
+    "BPFacilityVehicleFactory2_C": {
+      "UpgradeSlotComponent": "BPFacilityVehicleFactory2_UpgradeSlotComponent_C"
+    },
+    "BPFacilityVehicleFactory3_C": {
+      "UpgradeSlotComponent": "BPFacilityVehicleFactory3_UpgradeSlotComponent_C"
+    },
+    "BPFortBaseT1_C": {
+      "TechTreeComponent": "BPFortBaseTechTree_C"
+    },
+    "BPFortBaseT2_C": {
+      "TechTreeComponent": "BPFortBaseTechTree_C"
+    },
+    "BPFortBaseT3_C": {
+      "TechTreeComponent": "BPFortBaseTechTree_C"
+    },
+    "BPFortCommonDefenseMods_C": {
+      "BackDefenseModSlot_GEN_VARIABLE": "BPFortCommonDefenseMods_BackDefenseModSlot_C",
+      "FrontDefenseModSlot_GEN_VARIABLE": "BPFortCommonDefenseMods_FrontDefenseModSlot_C",
+      "LeftDefenseModSlot_GEN_VARIABLE": "BPFortCommonDefenseMods_LeftDefenseModSlot_C",
+      "RightDefenseModSlot_GEN_VARIABLE": "BPFortCommonDefenseMods_RightDefenseModSlot_C"
+    },
+    "BPFortCommonMods_C": {
+      "BackInfraModSlot_GEN_VARIABLE": "BPFortCommonMods_BackInfraModSlot_C",
+      "FrontInfraModSlot_GEN_VARIABLE": "BPFortCommonMods_FrontInfraModSlot_C",
+      "LeftInfraModSlot_GEN_VARIABLE": "BPFortCommonMods_LeftInfraModSlot_C",
+      "RightInfraModSlot_GEN_VARIABLE": "BPFortCommonMods_RightInfraModSlot_C",
+      "BackModSlot_GEN_VARIABLE": "BPFortCommonMods_BackModSlot_C",
+      "FrontModSlot_GEN_VARIABLE": "BPFortCommonMods_FrontModSlot_C",
+      "LeftModSlot_GEN_VARIABLE": "BPFortCommonMods_LeftModSlot_C",
+      "RightModSlot_GEN_VARIABLE": "BPFortCommonMods_RightModSlot_C"
+    },
+    "BPFortCommonModsMinimal_C": {
+      "BackModSlot_GEN_VARIABLE": "BPFortCommonModsMinimal_BackModSlot_C",
+      "FrontModSlot_GEN_VARIABLE": "BPFortCommonModsMinimal_FrontModSlot_C",
+      "LeftModSlot_GEN_VARIABLE": "BPFortCommonModsMinimal_LeftModSlot_C",
+      "RightModSlot_GEN_VARIABLE": "BPFortCommonModsMinimal_RightModSlot_C"
+    },
+    "BPFortCommonT2T3Mods_C": {
+      "FortRoofModSlot_GEN_VARIABLE": "BPFortCommonT2T3Mods_FortRoofModSlot_C",
+      "BackFortStairsModSlot_GEN_VARIABLE": "BPFortCommonT2T3Mods_BackFortStairsModSlot_C",
+      "FrontFortStairsModSlot_GEN_VARIABLE": "BPFortCommonT2T3Mods_FrontFortStairsModSlot_C",
+      "LeftFortStairsModSlot_GEN_VARIABLE": "BPFortCommonT2T3Mods_LeftFortStairsModSlot_C",
+      "RightFortStairsModSlot_GEN_VARIABLE": "BPFortCommonT2T3Mods_RightFortStairsModSlot_C"
+    },
+    "BPFortCommonT2T3ModsMinimal_C": {
+      "BackFortStairsModSlot_GEN_VARIABLE": "BPFortCommonT2T3ModsMinimal_BackFortStairsModSlot_C",
+      "FrontFortStairsModSlot_GEN_VARIABLE": "BPFortCommonT2T3ModsMinimal_FrontFortStairsModSlot_C",
+      "LeftFortStairsModSlot_GEN_VARIABLE": "BPFortCommonT2T3ModsMinimal_LeftFortStairsModSlot_C",
+      "RightFortStairsModSlot_GEN_VARIABLE": "BPFortCommonT2T3ModsMinimal_RightFortStairsModSlot_C"
+    },
+    "BPFortCommonT3Mods_C": {
+      "BackFortInteriorFiringPortModSlot_GEN_VARIABLE": "BPFortCommonT3Mods_BackFortInteriorFiringPortModSlot_C",
+      "FrontFortInteriorFiringPortModSlot_GEN_VARIABLE": "BPFortCommonT3Mods_FrontFortInteriorFiringPortModSlot_C",
+      "LeftFortInteriorFiringPortModSlot_GEN_VARIABLE": "BPFortCommonT3Mods_LeftFortInteriorFiringPortModSlot_C",
+      "RightFortInteriorFiringPortModSlot_GEN_VARIABLE": "BPFortCommonT3Mods_RightFortInteriorFiringPortModSlot_C"
+    },
+    "BPFortCommonThreeWallsMods_C": {
+      "BackModSlot_GEN_VARIABLE": "BPFortCommonThreeWallsMods_BackModSlot_C",
+      "FrontModSlot_GEN_VARIABLE": "BPFortCommonThreeWallsMods_FrontModSlot_C",
+      "RightModSlot_GEN_VARIABLE": "BPFortCommonThreeWallsMods_RightModSlot_C"
+    },
+    "BPFortCornerCommonDefenseMods_C": {
+      "AngleDefenseModSlot_GEN_VARIABLE": "BPFortCornerCommonDefenseMods_AngleDefenseModSlot_C",
+      "BackDefenseModSlot_GEN_VARIABLE": "BPFortCornerCommonDefenseMods_BackDefenseModSlot_C",
+      "FrontDefenseModSlot_GEN_VARIABLE": "BPFortCornerCommonDefenseMods_FrontDefenseModSlot_C",
+      "LeftDefenseModSlot_GEN_VARIABLE": "BPFortCornerCommonDefenseMods_LeftDefenseModSlot_C",
+      "RightDefenseModSlot_GEN_VARIABLE": "BPFortCornerCommonDefenseMods_RightDefenseModSlot_C"
+    },
+    "BPFortCornerCommonMods_C": {
+      "AngleInfraModSlot_GEN_VARIABLE": "BPFortCornerCommonMods_AngleInfraModSlot_C",
+      "BackInfraModSlot_GEN_VARIABLE": "BPFortCornerCommonMods_BackInfraModSlot_C",
+      "LeftInfraModSlot_GEN_VARIABLE": "BPFortCornerCommonMods_LeftInfraModSlot_C",
+      "AngleModSlot_GEN_VARIABLE": "BPFortCornerCommonMods_AngleModSlot_C",
+      "BackModSlot_GEN_VARIABLE": "BPFortCornerCommonMods_BackModSlot_C",
+      "LeftModSlot_GEN_VARIABLE": "BPFortCornerCommonMods_LeftModSlot_C"
+    },
+    "BPFortCornerCommonT2T3Mods_C": {
+      "AngleFortStairsModSlot_GEN_VARIABLE": "BPFortCornerCommonT2T3Mods_AngleFortStairsModSlot_C",
+      "BackFortStairsModSlot_GEN_VARIABLE": "BPFortCornerCommonT2T3Mods_BackFortStairsModSlot_C",
+      "LeftFortStairsModSlot_GEN_VARIABLE": "BPFortCornerCommonT2T3Mods_LeftFortStairsModSlot_C"
+    },
+    "BPFortEngineRoomMods_C": {
+      "BackModSlot_GEN_VARIABLE": "BPFortEngineRoomMods_BackModSlot_C",
+      "FrontModSlot_GEN_VARIABLE": "BPFortEngineRoomMods_FrontModSlot_C",
+      "LeftModSlot_GEN_VARIABLE": "BPFortEngineRoomMods_LeftModSlot_C",
+      "RightModSlot_GEN_VARIABLE": "BPFortEngineRoomMods_RightModSlot_C"
+    },
+    "BPFortFlameCommonThreeWallsMods_C": {
+      "BackModSlot_GEN_VARIABLE": "BPFortFlameCommonThreeWallsMods_BackModSlot_C",
+      "FrontModSlot_GEN_VARIABLE": "BPFortFlameCommonThreeWallsMods_FrontModSlot_C",
+      "LeftModSlot_GEN_VARIABLE": "BPFortFlameCommonThreeWallsMods_LeftModSlot_C"
+    },
+    "BPFortRampCommonDefenseMods_C": {
+      "BackDefenseModSlot_GEN_VARIABLE": "BPFortRampCommonDefenseMods_BackDefenseModSlot_C",
+      "FrontDefenseModSlot_GEN_VARIABLE": "BPFortRampCommonDefenseMods_FrontDefenseModSlot_C",
+      "LeftDefenseModSlot_GEN_VARIABLE": "BPFortRampCommonDefenseMods_LeftDefenseModSlot_C",
+      "RightDefenseModSlot_GEN_VARIABLE": "BPFortRampCommonDefenseMods_RightDefenseModSlot_C"
+    },
+    "BPFortRampCommonMods_C": {
+      "BackModSlot_GEN_VARIABLE": "BPFortRampCommonMods_BackModSlot_C",
+      "LeftModSlot_GEN_VARIABLE": "BPFortRampCommonMods_LeftModSlot_C",
+      "RightModSlot_GEN_VARIABLE": "BPFortRampCommonMods_RightModSlot_C"
+    },
+    "BPFortRampCommonT2T3Mods_C": {
+      "BackFortStairsModSlot_GEN_VARIABLE": "BPFortRampCommonT2T3Mods_BackFortStairsModSlot_C",
+      "LeftFortStairsModSlot_GEN_VARIABLE": "BPFortRampCommonT2T3Mods_LeftFortStairsModSlot_C",
+      "RightFortStairsModSlot_GEN_VARIABLE": "BPFortRampCommonT2T3Mods_RightFortStairsModSlot_C"
+    },
+    "BPForwardBase1_C": {
+      "TechTreeComponent": "BPForwardBaseTechTree_C"
+    },
+    "BPKeep_C": {
+      "TechTreeComponent": "BPForwardBaseTechTree_C"
+    },
+    "BPMaterialPlatform_C": {
+      "ItemGroupRender_GEN_VARIABLE": "BPMaterialPlatformLayout_C"
+    },
+    "BPPowerPole_C": {
+      "UpgradeModificationSlot_GEN_VARIABLE": "BPPowerPole_UpgradeModificationSlot_C"
+    },
+    "BPRelicBase1_C": {
+      "TechTreeComponent": "BPRelicBaseTechTree_C"
+    },
+    "BPRelicBase2_C": {
+      "TechTreeComponent": "BPRelicBaseTechTree_C"
+    },
+    "BPRelicBase3_C": {
+      "TechTreeComponent": "BPRelicBaseTechTree_C"
+    },
+    "BPResourceContainer_C": {
+      "BPResourceGroupRenderComponent_GEN_VARIABLE": "BPResourceGroupRenderData_C"
+    },
+    "BPTownBase1_C": {
+      "TechTreeComponent": "BPStaticBaseTechTree_C"
+    },
+    "BPTownBase2_C": {
+      "TechTreeComponent": "BPStaticBaseTechTree_C"
+    },
+    "BPTownBase3_C": {
+      "TechTreeComponent": "BPStaticBaseTechTree_C"
+    },
+    "BPTrenchCommonMods_C": {
+      "BridgeModSlot_GEN_VARIABLE": "BPTrenchCommonMods_BridgeModSlot_C",
+      "BackDefenseModSlot_GEN_VARIABLE": "BPTrenchCommonMods_BackDefenseModSlot_C",
+      "FrontDefenseModSlot_GEN_VARIABLE": "BPTrenchCommonMods_FrontDefenseModSlot_C",
+      "LeftBackDefenseModSlot_GEN_VARIABLE": "BPTrenchCommonMods_LeftBackDefenseModSlot_C",
+      "LeftFrontDefenseModSlot_GEN_VARIABLE": "BPTrenchCommonMods_LeftFrontDefenseModSlot_C",
+      "LeftMiddleDefenseModSlot_GEN_VARIABLE": "BPTrenchCommonMods_LeftMiddleDefenseModSlot_C",
+      "RightBackDefenseModSlot_GEN_VARIABLE": "BPTrenchCommonMods_RightBackDefenseModSlot_C",
+      "RightFrontDefenseModSlot_GEN_VARIABLE": "BPTrenchCommonMods_RightFrontDefenseModSlot_C",
+      "RightMiddleDefenseModSlot_GEN_VARIABLE": "BPTrenchCommonMods_RightMiddleDefenseModSlot_C",
+      "BackEndModSlot_GEN_VARIABLE": "BPTrenchCommonMods_BackEndModSlot_C",
+      "FrontEndModSlot_GEN_VARIABLE": "BPTrenchCommonMods_FrontEndModSlot_C"
+    },
+    "BPTrenchConnectorCommonMods_C": {
+      "LeftDefenseModSlot_GEN_VARIABLE": "BPTrenchConnectorCommonMods_LeftDefenseModSlot_C",
+      "RightDefenseModSlot_GEN_VARIABLE": "BPTrenchConnectorCommonMods_RightDefenseModSlot_C"
+    },
+    "BPTrenchConnectorT3_C": {
+      "BPTrenchConnectorRoofModSlot_GEN_VARIABLE": "BPTrenchConnectorT3_TrenchConnectorRoofModSlot_C"
+    },
+    "BPTrenchEmpCommonMods_C": {
+      "BackDefenseModSlot_GEN_VARIABLE": "BPTrenchEmpCommonMods_BackDefenseModSlot_C",
+      "BackLeftDefenseModSlot_GEN_VARIABLE": "BPTrenchEmpCommonMods_BackLeftDefenseModSlot_C",
+      "BackRightDefenseModSlot_GEN_VARIABLE": "BPTrenchEmpCommonMods_BackRightDefenseModSlot_C",
+      "FrontDefenseModSlot_GEN_VARIABLE": "BPTrenchEmpCommonMods_FrontDefenseModSlot_C",
+      "FrontLeftDefenseModSlot_GEN_VARIABLE": "BPTrenchEmpCommonMods_FrontLeftDefenseModSlot_C",
+      "FrontRightDefenseModSlot_GEN_VARIABLE": "BPTrenchEmpCommonMods_FrontRightDefenseModSlot_C",
+      "LeftDefenseModSlot_GEN_VARIABLE": "BPTrenchEmpCommonMods_LeftDefenseModSlot_C",
+      "RightDefenseModSlot_GEN_VARIABLE": "BPTrenchEmpCommonMods_RightDefenseModSlot_C"
+    },
+    "BPTrenchIntCommonMods_C": {
+      "BackDefenseModSlot_GEN_VARIABLE": "BPTrenchIntCommonMods_BackDefenseModSlot_C",
+      "FrontDefenseModSlot_GEN_VARIABLE": "BPTrenchIntCommonMods_FrontDefenseModSlot_C",
+      "LeftMiddleDefenseModSlot_GEN_VARIABLE": "BPTrenchIntCommonMods_LeftMiddleDefenseModSlot_C",
+      "RightMiddleDefenseModSlot_GEN_VARIABLE": "BPTrenchIntCommonMods_RightMiddleDefenseModSlot_C"
+    },
+    "BPTrenchIntT3_C": {
+      "BPTrenchRoofModSlot_GEN_VARIABLE": "BPTrenchIntT3_TrenchRoofModSlot_C"
+    },
+    "BPTrenchT3_C": {
+      "BPTrenchRoofModSlot_GEN_VARIABLE": "BPTrenchT3_TrenchRoofModSlot_C"
+    },
+    "TownCLargeGarrisonGS1_C": {
+      "TechTreeComponent": "BPGarrisonStationTechTree_C"
+    },
+    "TownWLargeGS1_C": {
+      "TechTreeComponent": "BPGarrisonStationTechTree_C"
+    },
+    "UniqueWWarehouseG2_C": {
+      "TechTreeComponent": "BPGarrisonStationTechTree_C"
+    }
+  },
   "parents": {
     "AircraftRunwayT2": [
       "AircraftRunwayT1"
@@ -1996,11 +2301,17 @@
     "AmmoRoomT3": [
       "AmmoRoomT2"
     ],
-    "ArtilleryAIT1": [
-      "ArtilleryAIT1Breached"
+    "ArtilleryAIT2": [
+      "ArtilleryAIT1"
     ],
-    "ATGunAIT1": [
-      "ATGunAIT1Breached"
+    "ArtilleryAIT3": [
+      "ArtilleryAIT2"
+    ],
+    "ATGunAIT2": [
+      "ATGunAIT1"
+    ],
+    "ATGunAIT3": [
+      "ATGunAIT2"
     ],
     "EngineRoomT3": [
       "EngineRoomT2"
@@ -2022,6 +2333,9 @@
     ],
     "FortCornerT2": [
       "FortCornerT1"
+    ],
+    "FortCornerT3": [
+      "FortCornerT2"
     ],
     "FortFirePitT2": [
       "FortFirePitT1"
@@ -2068,14 +2382,23 @@
     "MedicalRoomT3": [
       "MedicalRoomT2"
     ],
-    "MGAIT1": [
-      "MGAIT1Breached"
+    "MGAIT2": [
+      "MGAIT1"
     ],
-    "ObservationBunkerT1": [
-      "ObservationBunkerT1Breached"
+    "MGAIT3": [
+      "MGAIT2"
     ],
-    "RifleAIT1": [
-      "RifleAIT1Breached"
+    "ObservationBunkerT2": [
+      "ObservationBunkerT1"
+    ],
+    "ObservationBunkerT3": [
+      "ObservationBunkerT2"
+    ],
+    "RifleAIT2": [
+      "RifleAIT1"
+    ],
+    "RifleAIT3": [
+      "RifleAIT2"
     ],
     "SandbagFullSpline": [
       "SandbagHalfSpline"
@@ -2109,6 +2432,9 @@
     ],
     "WallSplineT3": [
       "WallSplineT2"
+    ],
+    "EngineRoomT2": [
+      "FortT2"
     ]
   }
 }

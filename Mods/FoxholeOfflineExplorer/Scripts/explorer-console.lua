@@ -12,7 +12,7 @@ return function(world,pc,log)
   assert(valid(console),'Engine console creation failed')
   viewport.ViewportConsole=console
  end
- local consoleActive=assert(package.loadlib(directory..'foxhole-input-config-v2.dll','input_console_active'))
+ local consoleActive=assert(package.loadlib(directory..'foxhole-input-config-v2-r3.dll','input_console_active'))
  local runtime=_G.FoxholeGameThreadRuntime
  if runtime then
   runtime.consoleActive=function()

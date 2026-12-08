@@ -24,7 +24,7 @@ end
 function api.get(name)return assert(api.compiled[name],'Unknown sandbox hotkey '..name)end
 function api.down(name)
  if (_G.FoxholeGameThreadRuntime or {}).inputBlocked then return false end
- if (_G.FoxholeVehicleBrowser or {}).active or (_G.FoxholeVehicleSeatMenu or {}).active then return false end
+ if (_G.FoxholeVehicleBrowser or {}).active or (_G.FoxholeVehicleSeatMenu or {}).active or (_G.FoxholeAIRangeMenu or {}).active then return false end
  local b=api.get(name);if b.key==0 or not api.state then return false end
  if (api.state(b.key)&2)==0 then return false end
  for _,key in ipairs(b.modifiers)do if(api.state(key)&2)==0 then return false end end
@@ -46,6 +46,8 @@ function api.applyEngine()
  if not StaticFindObject then return end
  local settings=StaticFindObject('/Script/Engine.Default__InputSettings')
  if not settings or not settings:IsValid()then return end
+ -- F11 belongs to the configurable AI range toggle, rather than fullscreen.
+ settings.bF11TogglesFullscreen=false
  local actions={Fire='Fire',Aim='CameraLook',Reload='ReloadWeapon',['Rotate Structure']='PreviewRotateStep',['Place Structure']='Fire',['Rotate Camera']='CameraOrbit',Build='BuildMenu',Map='Map',['Toggle Mode']='CraneDeploy',['Toggle Secondary Mode']='CraneDeploy'}
  local changed=false
  local placement=_G.FoxholePlacement
@@ -56,9 +58,10 @@ function api.applyEngine()
   local m=param:get();local name=m.ActionName:ToString();local action=actions[name]
   -- The sandbox owns keyboard entry/exit. Native Mount/Embark on Q otherwise
   -- consumes the same entry press a second time after the seat is committed.
-  -- Cruise also uses a sandbox keyboard binding to dispatch the native toggle once.
+  -- Cruise and H damage mode also use sandbox bindings. The unused native
+  -- callout menu must not consume H or change input focus while toggling damage.
   local keyName=m.Key.KeyName:ToString()
-  if (name=='Mount' or name=='Embark Context Menu' or name=='Toggle Cruise Mode') and not keyName:find('Gamepad_',1,true) then
+  if (name=='Mount' or name=='Embark Context Menu' or name=='Toggle Cruise Mode' or name=='Open Callouts Menu') and not keyName:find('Gamepad_',1,true) then
    if keyName~='Invalid' then m.Key.KeyName=FName('Invalid');changed=true end
   elseif action then local b=api.get(action);local key=api.engine(action)
    if m.Key.KeyName:ToString()~=key or m.bShift~=((b.mask&2)~=0)or m.bCtrl~=((b.mask&1)~=0)or m.bAlt~=((b.mask&4)~=0)then
@@ -110,9 +113,9 @@ function api.adoptBindings()
 end
 function api.initialize(log)
  if api.inputRevision==2 then return end
- api.state=assert(package.loadlib(directory..'foxhole-input-config-v2.dll','input_physical_state'))
- api.set=assert(package.loadlib(directory..'foxhole-input-config-v2.dll','input_config_set'))
- api.patch=assert(package.loadlib(directory..'foxhole-input-config-v2.dll','input_config_patch'))
+ api.state=assert(package.loadlib(directory..'foxhole-input-config-v2-r3.dll','input_physical_state'))
+ api.set=assert(package.loadlib(directory..'foxhole-input-config-v2-r3.dll','input_config_set'))
+ api.patch=assert(package.loadlib(directory..'foxhole-input-config-v2-r3.dll','input_config_patch'))
  api.reload()
  api.inputRevision=2
  if api.initialized then return end

@@ -3,7 +3,7 @@ local api={}
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local function capture(config)
     if config and config.GetStructAddress then
-        local read=assert(package.loadlib(directory..'foxhole-world-v20.dll','read_connector'))
+        local read=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','read_connector'))
         local socket,x,y,z,pitch,yaw,roll,custom,flags=read(config:GetStructAddress())
         assert(type(socket)=='number','Native connector data unavailable')
         if socket<0 or socket==255 then return end
@@ -25,7 +25,7 @@ end
 function api.apply(actor,config)
     local target=actor.ConnectorConfiguration
     if target.GetStructAddress then
-        local write=assert(package.loadlib(directory..'foxhole-world-v20.dll','write_connector'))
+        local write=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','write_connector'))
         local p,r=config.TargetLocation,config.TargetRotation
         assert(write(target:GetStructAddress(),config.SocketIndex,p.X,p.Y,p.Z,r.Pitch,r.Yaw,r.Roll,config.CustomData,config.Flags)==1,
             'Native connector configuration write failed')
@@ -90,6 +90,48 @@ function api.restoreUndergroundCap(actor,config)
         end
     end
 end
+-- Trench connectors dig the terrain visually with landscape/foliage-cull quad
+-- covers. The native cover update (exe 0x9e3370 -> 0xc7b8f0) skips any cover
+-- whose collision profile is NoCollision unless the world is a network client,
+-- so standalone spawns got collision (floor cover) but no visual dig-out. Present
+-- these visual-only templates under another profile name while the connector
+-- is constructed; only the name changes, so collision stays disabled.
+local visualCoverTemplates={
+    '/Game/Blueprints/Structures/Trenches/BPTrenchConnectorCommon.BPTrenchConnectorCommon_C:BPLandscapeCullQuadCoverComponent_GEN_VARIABLE',
+    '/Game/Blueprints/Structures/Trenches/BPTrenchConnectorCommon.BPTrenchConnectorCommon_C:BPFoliageCullQuadCoverComponent_GEN_VARIABLE',
+}
+local coverProxyProfile='Custom'
+function api.withVisualCovers(fn)
+    local swapped={}
+    for _,path in ipairs(visualCoverTemplates) do
+        local template=StaticFindObject(path)
+        if template and template:IsValid() and template.BodyInstance.CollisionProfileName:ToString()=='NoCollision' then
+            template.BodyInstance.CollisionProfileName=FName(coverProxyProfile)
+            swapped[#swapped+1]=template
+        end
+    end
+    local ok,result=pcall(fn)
+    for _,template in ipairs(swapped) do
+        if template:IsValid() then template.BodyInstance.CollisionProfileName=FName('NoCollision') end
+    end
+    if not ok then error(result,0) end
+    return result
+end
+function api.restoreVisualCovers(actor)
+    local class=StaticFindObject('/Script/War.QuadrilateralCoverComponent')
+    if not (class and class:IsValid()) then return 0 end
+    local covers=0
+    for _,ref in ipairs(actor:K2_GetComponentsByClass(class)) do
+        local component=ref:get()
+        if component and component:IsValid()
+            and component.BodyInstance.CollisionProfileName:ToString()==coverProxyProfile
+            and component:GetCollisionEnabled()==0 then
+            component.BodyInstance.CollisionProfileName=FName('NoCollision')
+            covers=covers+component:GetInstanceCount()
+        end
+    end
+    return covers
+end
 function api.restoreSpline(world,actor,code)
     -- Native placement builds the special pipe end meshes and bridge span.
     if api.usesPipeEndMeshes(code) then return end
@@ -102,7 +144,7 @@ function api.restoreSpline(world,actor,code)
     local component=components[1]:get()
     local parent=component.AttachParent
     assert(parent and parent:IsValid(),'Saved spline has no attachment parent for '..code)
-    local initialize=assert(package.loadlib(directory..'foxhole-world-v28.dll','initialize_saved_connector'))
+    local initialize=assert(package.loadlib(directory..'foxhole-world-v28-r3.dll','initialize_saved_connector'))
     local reverseEndTangent=actor:IsA('/Script/War.RailwayTrack')
         or api.pipeUsesSocketFacing(code,actor.ConnectorConfiguration.SocketIndex)
     assert(initialize(world:GetAddress(),actor:GetAddress(),component:GetAddress(),parent:GetAddress(),reverseEndTangent and 1 or 0)==1,

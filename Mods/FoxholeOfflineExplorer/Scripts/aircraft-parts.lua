@@ -3,8 +3,8 @@ local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local api={}
 function api.prepare(actor,trace,initializeRoofDirectly)
  local game=dofile(directory..'game-thread-context.lua')().call
- local health=assert(package.loadlib(directory..'foxhole-aircraft-parts-v2.dll','aircraft_part_health'))
- local visuals=assert(package.loadlib(directory..'foxhole-aircraft-parts-v2.dll','aircraft_part_visuals'))
+ local health=assert(package.loadlib(directory..'foxhole-aircraft-parts-v2-r3.dll','aircraft_part_health'))
+ local visuals=assert(package.loadlib(directory..'foxhole-aircraft-parts-v2-r3.dll','aircraft_part_visuals'))
  local slots={}
  actor.PartSlotComponents:ForEach(function(_,v)local c=v:get();if c and c:IsValid()then slots[#slots+1]=c end end)
  local count=0

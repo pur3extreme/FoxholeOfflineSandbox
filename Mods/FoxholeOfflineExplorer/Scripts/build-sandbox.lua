@@ -30,9 +30,9 @@ end
 return function(world,pc,log)
     assert(standalone(world) and pc:IsLocalController() and pc:HasAuthority(), 'Build sandbox requires native standalone authority')
     local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
-    local surfacePass=assert(package.loadlib(directory..'foxhole-track-validation-v1.dll','track_validation_enable'))
+    local surfacePass=assert(package.loadlib(directory..'foxhole-track-validation-v1-r3.dll','track_validation_enable'))
     assert(surfacePass(world:GetAddress(),pc:GetAddress())==1,'Native track surface validation unavailable')
-    local pipePass=assert(package.loadlib(directory..'foxhole-pipe-validation-v2.dll','pipe_validation_enable'))
+    local pipePass=assert(package.loadlib(directory..'foxhole-pipe-validation-v2-r3.dll','pipe_validation_enable'))
     assert(pipePass(world:GetAddress(),pc:GetAddress())==1,'Native pipe surface validation unavailable')
     local toolHammer,techNone = enumValue('EBuildTool','Hammer'),enumValue('ETechID','None')
     local count = 0

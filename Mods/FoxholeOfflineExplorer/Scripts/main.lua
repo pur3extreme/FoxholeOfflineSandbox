@@ -9,6 +9,9 @@ local directory = source:match('^(.*[/\\])')
 local runtime=dofile(directory .. 'game-thread-runtime.lua')(log)
 local hotkeys=dofile(directory..'hotkeys.lua');hotkeys.initialize(log)
 dofile(directory..'aircraft-landing-gear.lua').install()
+dofile(directory..'bunker-ai.lua').install(log)
+dofile(directory..'day-night.lua').install(log)
+dofile(directory..'ai-ranges.lua').install(log)
 dofile(directory .. 'runtime-profiler.lua')(log)
 local maps = dofile(directory .. 'maps.lua')
 local safeSpawns = dofile(directory .. 'safe-spawns.lua')
@@ -415,9 +418,13 @@ end
 if nativeTest then
     dofile(directory..'vehicle-placement.lua').install(log)
     dofile(directory..'vehicle-seat-menu.lua').install(log)
+    dofile(directory..'vehicle-analog-control.lua').install(log)
 end
 
 if nativeTest then dofile(directory..'zombie-waves.lua').install(log) end
+if nativeTest then dofile(directory..'hover-highlight.lua').install(log) end
+if nativeTest then dofile(directory..'ground-snap.lua').install(log) end
+if nativeTest then dofile(directory..'rare-node.lua').install(log) end
 
 -- Arm the scheduler only after the main Lua script finishes installing callbacks.
 runtime.activate()

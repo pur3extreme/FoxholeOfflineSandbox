@@ -7,7 +7,7 @@ local function valid(o) return o and o:IsValid() end
 local weapons={
  'BPWorkHammerPickup','BPSMGWPickup','BPRpgWPickup',
  'BPATRifleAutomaticWPickup','BPSniperRifleWPickup','BPExplosiveLightCPickup',
- 'BPGrenadeWPickup','BPStickyBombPickup'
+ 'BPGrenadeWPickup','BPStickyBombPickup','BPBinocularsPickup'
 }
 local function context(forBuild)
  if (_G.FoxholeVehiclePreview or {}).active or (_G.FoxholeVehicleBrowser or {}).active or (_G.FoxholePlannerPreview or {}).active then return end
@@ -65,17 +65,17 @@ function api.equip(number,forBuild)
  item.CodeName=cdo.CodeName;item.StackSize=1;item.PickupCDO=cdo;item.ItemComponent=component
  item.HolderId=math.max(1,holder.NextHolderId);holder.NextHolderId=item.HolderId+1
  pawn:OnRep_EquipmentItemHolderItems()
- local prepare=assert(package.loadlib(directory..'foxhole-vehicle-v40.dll','explorer_prepare_hand_weapon'))
+ local prepare=assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_prepare_hand_weapon'))
  assert(prepare(world:GetAddress(),pc:GetAddress(),component:GetAddress(),created and 1 or 0)>=0,'Weapon activity initialization unavailable')
  if number==1 then component.bCanBuild=true end
  if number==5 then component.bRequiresCoverOrLowStanceToInvoke=false end
  component.bIsEquipped=false
  pawn:ClientSyncActivityStateSequence(0,0)
- local equipNative=assert(package.loadlib(directory..'foxhole-vehicle-v40.dll','explorer_equip_hand_weapon'))
+ local equipNative=assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_equip_hand_weapon'))
  assert(equipNative(world:GetAddress(),pc:GetAddress(),slot-1)>=0,'Native equipment selection unavailable')
  component:OnRep_IsEquipped();component:Activate(true)
  if number>=2 and number<=5 then
-  local fill=assert(package.loadlib(directory..'foxhole-vehicle-v40.dll','explorer_load_hand_weapon'))
+  local fill=assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_load_hand_weapon'))
   local ammo=component.CompatibleAmmoCodeName
   if component:IsA('/Script/War.MultiAmmoItemComponent') then
    assert(component.MultiAmmo.CompatibleAmmoNames:GetArrayNum()>0,'Weapon has no compatible ammunition')
@@ -88,6 +88,10 @@ function api.equip(number,forBuild)
  else api.log('Equipped '..cdo.DisplayName:ToString()) end
  api.current=component;api.number=number;api.throwing=nil;api.consumed=nil;api.deployment=nil
  if number>=2 and number<=5 then dofile(directory..'player-weapon-audio.lua').watch(world,pc,pawn,component) end
+ local scope=dofile(directory..'binoculars-scope.lua')
+ if number==9 then scope.watch(pawn,component) else scope.stop() end
+ local cutlerAim=dofile(directory..'cutler-aim.lua')
+ if number==3 then cutlerAim.watch(pc,pawn,component) else cutlerAim.stop() end
  if not component.bIsEquipped then
   -- An active shooting/equipping montage can reject an immediate selection.
   -- Retry that selection briefly, cancelling when the player chooses another item.
@@ -137,7 +141,7 @@ function api.fire()
  if api.deployment then return end
  local world,pc,pawn=context();if not world then return end
  local component=api.current
- if not valid(component) or component==api.consumed or not component.bIsEquipped or api.number==1 then return end
+ if not valid(component) or component==api.consumed or not component.bIsEquipped or api.number==1 or api.number==9 then return end
  local ghost=pc.BuildGhost;if valid(ghost) and not ghost.bHidden then return end
  if api.number==7 or api.number==8 then
   if not api.deployed then
@@ -150,7 +154,7 @@ function api.fire()
   if api.deployed then return end
   api.deployed=true
  end
- local invoke=assert(package.loadlib(directory..'foxhole-vehicle-v40.dll','explorer_fire_hand_weapon'))
+ local invoke=assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_fire_hand_weapon'))
  local status,before,after=invoke(world:GetAddress(),pc:GetAddress(),component:GetAddress())
  if api.number==6 and status==0 then
   local current=component;local token={pc=pc,pawn=pawn};api.deployment=token
@@ -185,12 +189,20 @@ function api.fire()
  return status,before,after
 end
 function api.follow(world,pc,enabled,log)
- if not enabled then api.cancelDeployment() end
+ if not enabled then
+  api.cancelDeployment();dofile(directory..'binoculars-scope.lua').stop();dofile(directory..'cutler-aim.lua').stop()
+ end
  api.world,api.pc,api.enabled,api.log=world,pc,enabled,log
  if enabled and valid(api.current) and api.number>=2 and api.number<=5 then
   dofile(directory..'player-weapon-audio.lua').watch(world,pc,pc.Pawn,api.current)
  end
- if api.bindingRevision~=2 then
+ if enabled and valid(api.current) and api.number==9 and valid(pc.Pawn) then
+  dofile(directory..'binoculars-scope.lua').watch(pc.Pawn,api.current)
+ end
+ if enabled and valid(api.current) and api.number==3 and valid(pc.Pawn) then
+  dofile(directory..'cutler-aim.lua').watch(pc,pc.Pawn,api.current)
+ end
+ if api.bindingRevision~=3 then
   local runtime=_G.FoxholeGameThreadRuntime
   if runtime then
    for i=#runtime.bindings,1,-1 do
@@ -198,12 +210,12 @@ function api.follow(world,pc,enabled,log)
     if info and info.source:find('player%-loadout.lua') then table.remove(runtime.bindings,i) end
    end
   end
-  api.fireInstalled=false;api.installed=false;api.bindingRevision=2
+  api.fireInstalled=false;api.installed=false;api.bindingRevision=3
  end
  if not api.fireInstalled then
   api.fireInstalled=true
   hotkeys.bind('Fire',0x01,function()
-   if not context() or api.firing then return end
+   if not context() or api.firing or api.number==9 then return end
    api.firing=true;api.deployed=false
    local ok,err=pcall(api.fire)
    if not ok then api.firing=false;api.log('Hand weapon fire failed: '..tostring(err));return end
@@ -218,7 +230,7 @@ function api.follow(world,pc,enabled,log)
  end
  if not api.installed then
   api.installed=true
-  for number=1,8 do
+  for number=1,#weapons do
    hotkeys.bind('Weapon'..number,0x30+number,function()
     local ok,err=pcall(api.equip,number)
     if not ok then api.log('Loadout failed: '..tostring(err)) end
@@ -233,7 +245,7 @@ function api.follow(world,pc,enabled,log)
   settings.ActionMappings:ForEach(function(index,param)
    local mapping=param:get();local key=mapping.Key.KeyName:ToString()
    if not mapping.bCtrl and not mapping.bShift and not mapping.bAlt
-    and (key=='One' or key=='Two' or key=='Three' or key=='Four' or key=='Five' or key=='Six' or key=='Seven' or key=='Eight')
+    and (key=='One' or key=='Two' or key=='Three' or key=='Four' or key=='Five' or key=='Six' or key=='Seven' or key=='Eight' or key=='Nine')
     and not api.saved[index] then
     local name=mapping.ActionName:ToString();api.saved[index]=name
     mapping.ActionName=FName('Explorer Loadout '..name);changed=true

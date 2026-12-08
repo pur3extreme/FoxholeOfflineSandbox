@@ -1,0 +1,13 @@
+UE4SS v3.0.1: https://github.com/UE4SS-RE/RE-UE4SS/tree/v3.0.1
+Copyright (c) 2022 Narknon. MIT License, included at runtime/UE4SS_v3.0.1/LICENSE.
+The upstream README and changelog are included alongside its runtime.
+
+Microsoft Visual C++ runtime redistributable DLLs and the signed x64 installer
+are included from the installed Visual Studio 2022 redistributables. These are
+Microsoft software and remain subject to their applicable license terms; the
+redistributable installer contains Microsoft's license and copyright notices.
+
+The Foxhole game itself is not included. Its files are copied from the user's
+own installed game at launch. The custom loading artwork is included as a mod.
+
+The bundled UE4SS v3.0.1 binary changes the debug GUI key from Ctrl+O to Ctrl+D.

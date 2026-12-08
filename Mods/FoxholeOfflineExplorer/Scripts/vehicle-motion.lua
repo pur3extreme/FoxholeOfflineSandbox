@@ -2,7 +2,8 @@
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local api=_G.FoxholeVehicleMotion or {prepared={}}
 _G.FoxholeVehicleMotion=api
-if api.revision~=13 then api.prepared={};api.native=nil;api.revision=13 end
+-- Revision 14 (v68) adds opt-in analog steering/throttle, toggled by the acontrol command.
+if api.revision~=14 then api.prepared={};api.native=nil;api.revision=14 end
 local function valid(o) return o and o:IsValid() end
 function api.prepare(world,pc,actor,log)
  assert(valid(world) and not valid(world.NetDriver) and valid(world.AuthorityGameMode)
@@ -19,7 +20,7 @@ function api.prepare(world,pc,actor,log)
   local bicycle=actor:IsA('/Script/War.Bicycle')
   if bicycle and not valid(actor.Mesh) then return false end
   if not api.simpleMovement then
-   api.simpleMovement=assert(package.loadlib(directory..'foxhole-vehicle-v62.dll','vehicle_simple_movement'))
+   api.simpleMovement=assert(package.loadlib(directory..'foxhole-vehicle-v62-r3.dll','vehicle_simple_movement'))
   end
   local status=api.simpleMovement(world:GetAddress(),actor:GetAddress(),movement:GetAddress())
   assert(status==1,'Native simple vehicle movement initialization rejected: '..tostring(status))
@@ -36,11 +37,11 @@ function api.prepare(world,pc,actor,log)
   if not valid(anim) then return false end -- Retry at entry after mesh initialization.
   assert(anim:IsA('/Script/War.MechAnimInstance'),'Unexpected mech animation instance')
  end
- if not api.native then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v61.dll','vehicle_visual_motion')) end
+ if not api.native then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v68-r3.dll','vehicle_visual_motion')) end
  local status,animated=api.native(world:GetAddress(),actor:GetAddress(),movement:GetAddress(),valid(anim) and anim:GetAddress() or 0)
  assert(status==1,'Native steering/animation initialization rejected: '..tostring(status))
  api.prepared[actor:GetAddress()]={actor=actor,world=world}
- log('Local native steering/animation revision 13 initialized; mech animation='..tostring(animated==1)..'; actor='..actor:GetAddress()..'; movement='..movement:GetAddress()..'; anim='..(valid(anim) and anim:GetAddress() or 0))
+ log('Local native steering/animation revision 14 initialized; mech animation='..tostring(animated==1)..'; actor='..actor:GetAddress()..'; movement='..movement:GetAddress()..'; anim='..(valid(anim) and anim:GetAddress() or 0))
  return true
 end
 return api

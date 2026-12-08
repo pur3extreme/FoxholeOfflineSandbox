@@ -16,7 +16,7 @@ function api.exitOutside(world,vehicle,pawn)
     local x,y=(center.X or position.X)+dx*(math.max(side,500)+150),(center.Y or position.Y)+dy*(math.max(side,500)+150)
     local z=pawn:K2_GetActorLocation().Z
     local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')
-    local ground=assert(package.loadlib(directory..'foxhole-world-v20.dll','ground_height'))
+    local ground=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
     local hit,height=ground(system:GetAddress(),world:GetAddress(),x,y)
     if hit==1 then z=math.max(z,height+pawn.CapsuleComponent:GetScaledCapsuleHalfHeight()+5) end
     assert(pawn:K2_SetActorLocation({X=x,Y=y,Z=z},false,{},true),'Paratrooper exit relocation failed')

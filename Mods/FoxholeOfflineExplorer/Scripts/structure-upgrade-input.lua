@@ -4,8 +4,8 @@ local function valid(o) return o and o:IsValid() end
 return function(state,context,log)
     local native=dofile(directory..'native-controls.lua')()
     local saves=dofile(directory..'building-saves.lua')
-    local selectTarget=assert(package.loadlib(directory..'foxhole-world-v20.dll','select_upgrade_target'))
-    local releaseAim=assert(package.loadlib(directory..'foxhole-vehicle-v27.dll','explorer_release_aim'))
+    local selectTarget=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','select_upgrade_target'))
+    local releaseAim=assert(package.loadlib(directory..'foxhole-vehicle-v27-r3.dll','explorer_release_aim'))
     local screen
     StaticFindObject('/Script/War.ESimScreen'):ForEachName(function(name,value)
         if name:ToString()=='ESimScreen::StructureUpgrade' then screen=value end
@@ -55,26 +55,35 @@ return function(state,context,log)
                 end
                 if active and (pressed or vehiclePressed) then
                     local actor=native.actor(pc,true,vehiclePressed)
+                    -- Restore real materials before entry/upgrade/facility code reads the target.
+                    if _G.FoxholeHoverHighlight and _G.FoxholeHoverHighlight.clear then pcall(_G.FoxholeHoverHighlight.clear) end
                     if vehiclePressed and valid(actor) and actor:IsA('/Script/War.SimVehicle') then
                         dofile(directory..'vehicle-entry.lua').enter(localWorld,pc,actor,log)
                     elseif pressed and valid(actor) and actor:IsA('/Script/War.BuildableStructure') then
+                        if loadout and loadout.equipHammerForBuild then loadout.equipHammerForBuild() end
                         if not dofile(directory..'facility-upgrades.lua').open(localWorld,pc,actor,log) then
-                            dofile(directory..'hammer-upgrade-mode.lua')(localWorld,pc,log)
+                            local upgradeMode=dofile(directory..'hammer-upgrade-mode.lua')
+                            upgradeMode(localWorld,pc,log)
                             pc:ClientGotoScreen(0)
-                            local request={}
+                            local request={attempts=0}
                             state.pendingUpgrade=request
                             LoopAsync(40,function()
                                 if state.pendingUpgrade~=request then return true end
-                                state.pendingUpgrade=nil
                                 local current=context(pc)
                                 local ghost=valid(pc) and pc.BuildGhost
                                 if valid(current) and current:GetAddress()==localWorld:GetAddress()
                                     and valid(actor) and not saves.busy
                                     and not (valid(ghost) and not ghost.bHidden) then
+                                    request.attempts=request.attempts+1
+                                    if upgradeMode(current,pc,log)==false then
+                                        if request.attempts<25 then return false end
+                                        state.pendingUpgrade=nil;log('Hammer equip did not finish; press E to retry');return true
+                                    end
                                     assert(selectTarget(pc:GetAddress(),actor:GetAddress())==1,'Upgrade target initialization unavailable')
                                     pc:ClientGotoScreen(screen)
                                     log('Requested native upgrade menu ('..screen..'): '..actor:GetFullName())
                                 end
+                                state.pendingUpgrade=nil
                                 return true
                             end)
                         end

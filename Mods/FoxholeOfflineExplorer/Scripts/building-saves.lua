@@ -1,15 +1,15 @@
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local hotkeys=dofile(directory..'hotkeys.lua')
-if _G.FoxholeBuildingSaves and _G.FoxholeBuildingSaves.revision==17 then return _G.FoxholeBuildingSaves end
+if _G.FoxholeBuildingSaves and _G.FoxholeBuildingSaves.revision==19 then return _G.FoxholeBuildingSaves end
 local api=_G.FoxholeBuildingSaves or {entries={},nextOrder=0,busy=false}
 local previousRevision=api.revision
-api.revision=17
+api.revision=19
 api.undoStack=api.undoStack or {}
 api.redoStack=api.redoStack or {}
 local keysInstalled=api.installed
 -- Capture Shift at the input event, before queueing file-dialog work.
 local runtime=_G.FoxholeGameThreadRuntime
-if runtime and (not api.plannerKeyRevision or previousRevision~=17) then
+if runtime and (not api.plannerKeyRevision or previousRevision~=19) then
     for i=#runtime.bindings,1,-1 do local binding=runtime.bindings[i]
         local info=debug.getinfo(binding.callback,'S')
         if info and info.source:find('building%-saves.lua') then if hotkeys.bindings then hotkeys.bindings[binding]=nil end;table.remove(runtime.bindings,i) end
@@ -106,7 +106,8 @@ function api.snapshot(world,selected)
                 blueprint=entry.blueprint,position=vector(actor:K2_GetActorLocation()),
                 rotation=vector(actor:K2_GetActorRotation(),true),scale=vector(actor:GetActorScale3D())}
             if row.code~='LargeCrane' then row.connector=shapes.capture(actor.ConnectorConfiguration) end
-            if row.code~='LargeCrane' and actor.ModificationSlots and actor.ModificationSlots:GetArrayNum()>0 then row.modifications=dofile(directory..'planner-layout.lua').captureMods(actor) end
+            if entry.blueprint then row.modifications=entry.plannedModifications end
+            if not entry.blueprint and row.code~='LargeCrane' and actor.ModificationSlots and actor.ModificationSlots:GetArrayNum()>0 then row.modifications=dofile(directory..'planner-layout.lua').captureMods(actor) end
             if type(actor.TeamId)=='number' then row.team=actor.TeamId end
             if not entry.blueprint and type(actor.Health)=='number' then row.health=actor.Health end
             if not entry.blueprint and row.code~='LargeCrane' then row.stockpile=dofile(directory..'building-inventory.lua').capture(actor) end
@@ -229,8 +230,13 @@ local function restoreRow(world,pc,row,cdo,log)
     else actor=create(world,pc,cdo,FName(row.code),row.position,row.rotation,row.blueprint,log,row.connector) end
     assert(valid(actor),'Restoring structure failed: '..row.code)
     -- Track before property restoration so a subsequent failure can roll this actor back.
-    if row.kind~='vehicle' then api.record(world,actor,cdo,row.blueprint,row.order) end
-    if row.modifications then dofile(directory..'planner-layout.lua').applyMods(actor,row.modifications) end
+    if row.kind~='vehicle' then
+        api.record(world,actor,cdo,row.blueprint,row.order)
+        -- Build sites cannot accept completed-building modifications. Preserve the
+        -- requested layout data for saving/exporting instead of rolling back the import.
+        if row.blueprint then api.entries[#api.entries].plannedModifications=row.modifications end
+    end
+    if row.modifications and not row.blueprint then dofile(directory..'planner-layout.lua').applyMods(actor,row.modifications) end
     actor:SetActorScale3D(row.scale)
     if row.connector and not row.blueprint then
         if row.code=='FacilityPipeUnderground' then
@@ -241,7 +247,8 @@ local function restoreRow(world,pc,row,cdo,log)
             shapes.restoreSpline(world,actor,row.code)
         end
     end
-    if row.team~=nil then actor.TeamId=row.team end
+    if (_G.FoxholeBunkerAI or {}).active and row.kind~='vehicle' then actor.TeamId=_G.FoxholeBunkerAI.buildTeam(pc)
+    elseif row.team~=nil then actor.TeamId=row.team end
     if row.health~=nil and not row.blueprint then actor.Health=row.health end
     if row.stockpile and not row.blueprint then dofile(directory..'building-inventory.lua').apply(actor,row.stockpile,world,pc) end
     return actor
@@ -447,7 +454,7 @@ local function step()
     local row=op.rows[op.index]
     if not row then
         if op.actors then dofile(directory..'planner-pipe-joints.lua').align(world,op.rows,op.actors,log) end
-        vehicles.finish(world,pc,op.rows,api.entries)
+        vehicles.finish(world,pc,op.rows,api.entries,log)
         dofile(directory..'power-lines.lua').refresh(world,api.entries,log)
         if op.historyOrders then table.sort(api.entries,function(a,b)return a.order<b.order end) end
         if op.mode=='undo-delete' then
@@ -488,7 +495,7 @@ function api.request(mode,staged)
     if mode=='load' and not onFoot(pc) then log('Exit your vehicle before loading a save or layout');return end
     resetWorld(world)
     if not bridge then
-        local function load(name) return assert(package.loadlib(directory..'foxhole-save-dialogs-v2.dll',name)) end
+        local function load(name) return assert(package.loadlib(directory..'foxhole-save-dialogs-v2-r3.dll',name)) end
         bridge={save=load('save_dialog'),load=load('load_dialog'),plannerSave=load('planner_save_dialog'),plannerLoad=load('planner_load_dialog'),status=load('dialog_state'),reset=load('reset_dialog'),commit=load('commit_save')}
     end
     api.busy=true; operation={mode=mode,planner=planner,phase=staged and 'read' or 'dialog',world=world,pc=pc}
@@ -522,7 +529,7 @@ function api.install(logger)
         api.plannerKeyRevision=1
     end
     LoopAsync(50,function()
-        if api.revision~=17 then return true end
+        if api.revision~=19 then return true end
         if operation then
             local ok,err=pcall(step)
             if not ok then failure(err) end

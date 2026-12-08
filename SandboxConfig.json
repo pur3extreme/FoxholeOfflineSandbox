@@ -65,6 +65,7 @@
     "ShipRightEngine": "Right",
     "CraneDeploy": "F",
     "ThornfallHatch": "F",
+    "TankAntiAir": "F",
     "AircraftLandingGear": "F",
     "AircraftCruiseMode": "Ctrl+F",
     "VehicleSeat1": "Ctrl+1",
@@ -84,6 +85,10 @@
     "Weapon6": "6",
     "Weapon7": "7",
     "Weapon8": "8",
-    "Console": "F12"
+    "Console": "F12",
+    "ToggleBunkerAI": "L",
+    "ToggleAIDamage": "H",
+    "ToggleAIRanges": "F11",
+    "Weapon9": "9"
   }
 }

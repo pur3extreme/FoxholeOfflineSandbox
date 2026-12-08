@@ -1,0 +1,257 @@
+﻿StructureCodeName,DisplayName,Category,BuildCategory,BlueprintAsset,Source
+AircraftCrate,Aircraft Crate,Structures,,BPAircraftCrate,War/Content/Blueprints/Data/BPStructureDynamicData
+AircraftDepot,Aircraft Depot,Structures,,BPAircraftDepot,War/Content/Blueprints/Data/BPStructureDynamicData
+AircraftFactory,Aircraft Hangar,Structures,,BPAircraftFactory,War/Content/Blueprints/Data/BPStructureDynamicData
+AircraftRunwayT1,Aircraft Runway (Tier 1),Structures,,BPAircraftRunwayT1,War/Content/Blueprints/Data/BPStructureDynamicData
+AircraftRunwayT2,Aircraft Runway (Tier 2),Structures,,BPAircraftRunwayT2,War/Content/Blueprints/Data/BPStructureDynamicData
+AmmoRoomT2,Storage Room (Tier 2),Bunkers,Bunker,BPAmmoRoomT2,War/Content/Blueprints/Data/BPStructureDynamicData
+AmmoRoomT3,Storage Room (Tier 3),Bunkers,Bunker,BPAmmoRoomT3,War/Content/Blueprints/Data/BPStructureDynamicData
+ArtilleryAIT1,Artillery Garrison (Tier 1),Bunkers,Bunker,BPArtilleryAIT1,War/Content/Blueprints/Data/BPStructureDynamicData
+ArtilleryAIT2,Artillery Garrison (Tier 2),Bunkers,Bunker,BPArtilleryAIT2,War/Content/Blueprints/Data/BPStructureDynamicData
+ArtilleryAIT3,Artillery Garrison (Tier 3),Bunkers,Bunker,BPArtilleryAIT3,War/Content/Blueprints/Data/BPStructureDynamicData
+ATGunAIT1,AT Gun Garrison (Tier 1),Bunkers,Bunker,BPATGunAIT1,War/Content/Blueprints/Data/BPStructureDynamicData
+ATGunAIT2,AT Gun Garrison (Tier 2),Bunkers,Bunker,BPATGunAIT2,War/Content/Blueprints/Data/BPStructureDynamicData
+ATGunAIT3,AT Gun Garrison (Tier 3),Bunkers,Bunker,BPATGunAIT3,War/Content/Blueprints/Data/BPStructureDynamicData
+ATPillbox,Anti-Tank Rifle Pillbox,Structures,Defense,BPATPillbox,War/Content/Blueprints/Data/BPStructureDynamicData
+BorderBase,Border Base,Structures,,BPBorderBase,War/Content/Blueprints/Data/BPStructureDynamicData
+CoastalGun,Coastal Gun,Structures,,BPCoastalGun,War/Content/Blueprints/Data/BPStructureDynamicData
+ConcreteBridge,Concrete Bridge,Structures,,BPConcreteBridge,War/Content/Blueprints/Data/BPStructureDynamicData
+ConcreteBridgeNoBlocker,Concrete Bridge,Structures,,BPConcreteBridgeNoBlocker,War/Content/Blueprints/Data/BPStructureDynamicData
+ConcreteMixer,Concrete Mixer,Facilities,Shippables,BPConcreteMixer,War/Content/Blueprints/Data/BPStructureDynamicData
+ConstructionEquipment,Construction Equipment,Facilities,Shippables,BPConstructionEquipment,War/Content/Blueprints/Data/BPStructureDynamicData
+ConstructionYard,Construction Yard,Structures,,BPConstructionYard,War/Content/Blueprints/Data/BPStructureDynamicData
+CraterLarge,Crater,Structures,,BPCraterLarge,War/Content/Blueprints/Data/BPStructureDynamicData
+CraterLargeFill,Fill In,Structures,,BPCraterLargeFill,War/Content/Blueprints/Data/BPStructureDynamicData
+CraterMedium,Crater,Structures,,BPCraterMedium,War/Content/Blueprints/Data/BPStructureDynamicData
+CraterMediumFill,Fill In,Structures,,BPCraterMediumFill,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedATRifleTC,Deployed Anti-Tank Rifle,Structures,Defense,BPDeployedATRifleTC,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedATRPGTW,Deployed R.P.G.,Structures,Defense,BPDeployedATRPGTW,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedBannerTC,Legion Vexillum,Structures,Defense,BPDeployedBannerTC,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedBannerTW,War Ensign,Structures,Defense,BPDeployedBannerTW,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedExplosiveTripod,Havoc Charge,Structures,Defense,BPDeployedExplosiveTripod,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedGrenadeLauncherTC,Fissura gd.I,Structures,Defense,BPDeployedGrenadeLauncherTC,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedISG,Deployed Infantry Support Gun,Structures,Defense,BPDeployedISG,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedListeningKit,Listening Kit,Structures,Defense,BPDeployedListeningKit,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedMGTC,Deployed Machinegun,Structures,Defense,BPDeployedMGTC,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedMGTW,Deployed Machinegun,Structures,Defense,BPDeployedMGTW,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedRPGTW,Deployed RPG,Structures,Defense,BPDeployedRPGTW,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedSatchelChargeT,Deployed Havoc Charge,Structures,Defense,BPDeployedSatchelChargeT,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedTripod,Deployed Tripod,Structures,Defense,BPDeployedTripod,War/Content/Blueprints/Data/BPStructureDynamicData
+DeployedWindsockT,Wind Sock,Structures,Defense,BPDeployedWindsockT,War/Content/Blueprints/Data/BPStructureDynamicData
+DrawbridgeA,Drawbridge,Structures,,BPDrawbridgeA,War/Content/Blueprints/Data/BPStructureDynamicData
+DrawbridgeB,Drawbridge,Structures,,BPDrawbridgeB,War/Content/Blueprints/Data/BPStructureDynamicData
+DrawbridgeC,Drawbridge,Structures,,BPDrawbridgeC,War/Content/Blueprints/Data/BPStructureDynamicData
+DroppedItemStash,Dropped Items,Structures,,BPDroppedItemStash,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedAircraftC,DAE 5b “Zeal”,Structures,Shippables,BPEmplacedAircraftC,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedAircraftW,Leary AA-70 Bolas,Structures,Shippables,BPEmplacedAircraftW,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedATLargeW,Huber Starbreaker 94.5mm,Structures,Shippables,BPEmplacedATLargeW,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedATW,Leary Shellbore 68mm,Structures,Shippables,BPEmplacedATW,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedCannonLargeC,DAE 2a-1 “Ruptura”,Structures,Shippables,BPEmplacedCannonLargeC,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedHeavyArtilleryC,50-500 “Thunderbolt” Cannon,Structures,Shippables,BPEmplacedHeavyArtilleryC,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedHeavyArtilleryW,Huber Exalt 150mm,Structures,Shippables,BPEmplacedHeavyArtilleryW,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedIndirectC,DAE 1o-3 “Polybolos”,Structures,Shippables,BPEmplacedIndirectC,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedInfantryC,DAE 1b-2 “Serra”,Structures,Shippables,BPEmplacedInfantryC,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedInfantryW,Leary Snare Trap 20,Structures,Shippables,BPEmplacedInfantryW,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedLightArtilleryW,Huber Lariat 120mm,Structures,Shippables,BPEmplacedLightArtilleryW,War/Content/Blueprints/Data/BPStructureDynamicData
+EmplacedMultiC,DAE 3b-2 “Hades’ Net”,Structures,Shippables,BPEmplacedMultiC,War/Content/Blueprints/Data/BPStructureDynamicData
+EngineeringCenter,Engineering Center,Structures,,BPEngineeringCenter,War/Content/Blueprints/Data/BPStructureDynamicData
+EngineRoomT2,Engine Room (Tier 2),Bunkers,Bunker,BPEngineRoomT2,War/Content/Blueprints/Data/BPStructureDynamicData
+EngineRoomT3,Engine Room (Tier 3),Bunkers,Bunker,BPEngineRoomT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityCatwalkPlatform,Catwalk Platform,Facilities,Facility,BPFacilityCatwalkPlatform,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityCatwalkStairs,Catwalk Stairs,Facilities,Facility,BPFacilityCatwalkStairs,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityCrane,BMS Foreman Stacker,Facilities,Facility,BPFacilityCrane,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityFactoryAircraft,Aircraft Maintenance Factory,Facilities,Facility,BPFacilityFactoryAircraft,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityFactoryAmmo,Ammunition Factory,Facilities,Facility,BPFacilityFactoryAmmo,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityFactorySmallArms,Infantry Kit Factory,Facilities,Facility,BPFacilityFactorySmallArms,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityMineOil,Oil Well,Facilities,Mining,BPFacilityMineOil,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityMineOilRig,Offshore Platform,Facilities,Mining,BPFacilityMineOilRig,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityMineResource1,Stationary Harvester (Salvage),Facilities,Mining,BPFacilityMineResource1,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityMineResource2,Stationary Harvester (Components),Facilities,Mining,BPFacilityMineResource2,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityMineResource3,Stationary Harvester (Sulfur),Facilities,Mining,BPFacilityMineResource3,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityMineResource4,Stationary Harvester (Coal),Facilities,Mining,BPFacilityMineResource4,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityMineWater,Water Pump,Facilities,Liquids,BPFacilityMineWater,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityModificationCenter,Field Modification Center,Facilities,Facility,BPFacilityModificationCenter,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityPipeValve,Pipeline Valve,Connections,Liquids,BPFacilityPipeValve,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityPowerDiesel,Diesel Power Plant,Facilities,Power,BPFacilityPowerDiesel,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityPowerOil,Power Station,Facilities,Power,BPFacilityPowerOil,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityRefinery1,Materials Factory,Facilities,Facility,BPFacilityRefinery1,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityRefinery2,Metalworks Factory,Facilities,Facility,BPFacilityRefinery2,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityRefineryCoal,Coal Refinery,Facilities,Facility,BPFacilityRefineryCoal,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityRefineryOil,Oil Refinery,Facilities,Facility,BPFacilityRefineryOil,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilitySiloOil,Liquid Silo,Facilities,Liquids,BPFacilitySiloOil,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityTransferCrate,Crate Transfer Station,Facilities,Facility,BPFacilityTransferCrate,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityTransferLiquid,Liquid Transfer Station,Facilities,Liquids,BPFacilityTransferLiquid,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityTransferMaterial,Material Transfer Station,Facilities,Facility,BPFacilityTransferMaterial,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityTransferResource,Resource Transfer Station,Facilities,Facility,BPFacilityTransferResource,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityVehicleFactory1,Small Assembly Station,Facilities,Facility,BPFacilityVehicleFactory1,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityVehicleFactory2,Large Assembly Station,Facilities,Facility,BPFacilityVehicleFactory2,War/Content/Blueprints/Data/BPStructureDynamicData
+FacilityVehicleFactory3,Dry Dock,Facilities,Facility,BPFacilityVehicleFactory3,War/Content/Blueprints/Data/BPStructureDynamicData
+Factory,Factory,Structures,,BPFactory,War/Content/Blueprints/Data/BPStructureDynamicData
+FieldHospital,Field Hospital,Structures,,BPFieldHospital,War/Content/Blueprints/Data/BPStructureDynamicData
+FirePitT1,Fire Pit,Structures,,BPFirePitT1,War/Content/Blueprints/Data/BPStructureDynamicData
+FirePitT2,Field Range,Structures,,BPFirePitT2,War/Content/Blueprints/Data/BPStructureDynamicData
+FortArtilleryShelterT1,Artillery Shelter Room (Tier 1),Bunkers,Bunker,BPFortArtilleryShelterT1,War/Content/Blueprints/Data/BPStructureDynamicData
+FortArtilleryShelterT2,Artillery Shelter Room (Tier 2),Bunkers,Bunker,BPFortArtilleryShelterT2,War/Content/Blueprints/Data/BPStructureDynamicData
+FortArtilleryShelterT3,Artillery Shelter Room (Tier 3),Bunkers,Bunker,BPFortArtilleryShelterT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FortBaseT1,Bunker Base,Bunkers,Bunker,BPFortBaseT1,War/Content/Blueprints/Data/BPStructureDynamicData
+FortBaseT2,Bunker Base,Bunkers,Bunker,BPFortBaseT2,War/Content/Blueprints/Data/BPStructureDynamicData
+FortBaseT3,Bunker Base,Bunkers,Bunker,BPFortBaseT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FortConstructionPart,Construction Parts,Bunkers,Shippables,BPFortConstructionPart,War/Content/Blueprints/Data/BPStructureDynamicData
+FortCornerFill,Fill In,Bunkers,Bunker,BPFortCornerFill,War/Content/Blueprints/Data/BPStructureDynamicData
+FortCornerT1,Bunker Corner (Tier 1),Bunkers,Bunker,BPFortCornerT1,War/Content/Blueprints/Data/BPStructureDynamicData
+FortCornerT2,Bunker Corner (Tier 2),Bunkers,Bunker,BPFortCornerT2,War/Content/Blueprints/Data/BPStructureDynamicData
+FortCornerT2Fill,Fill In,Bunkers,Bunker,BPFortCornerT2Fill,War/Content/Blueprints/Data/BPStructureDynamicData
+FortCornerT3,Bunker Corner (Tier 3),Bunkers,Bunker,BPFortCornerT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FortEmpT3,Large Structure Foundation,Bunkers,Bunker,BPFortEmpT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FortFill,Fill In,Bunkers,Bunker,BPFortFill,War/Content/Blueprints/Data/BPStructureDynamicData
+FortFirePitT1,Bunker Hearth (Tier 1),Bunkers,Bunker,BPFortFirePitT1,War/Content/Blueprints/Data/BPStructureDynamicData
+FortFirePitT2,Bunker Hearth (Tier 2),Bunkers,Bunker,BPFortFirePitT2,War/Content/Blueprints/Data/BPStructureDynamicData
+FortFirePitT3,Bunker Hearth (Tier 3),Bunkers,Bunker,BPFortFirePitT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FortFlameT2,Fire Suppression Room (Tier 2),Bunkers,Bunker,BPFortFlameT2,War/Content/Blueprints/Data/BPStructureDynamicData
+FortFlameT3,Fire Suppression Room (Tier 3),Bunkers,Bunker,BPFortFlameT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FortGarrisonStation,Underground Fortress,Bunkers,Bunker,BPFortGarrisonStation,War/Content/Blueprints/Data/BPStructureDynamicData
+FortGarrisonStationPart,Underground Fortress Parts,Bunkers,Shippables,BPFortGarrisonStationPart,War/Content/Blueprints/Data/BPStructureDynamicData
+FortIntelCenterPart,Intelligence Center Parts,Bunkers,Shippables,BPFortIntelCenterPart,War/Content/Blueprints/Data/BPStructureDynamicData
+FortLargeRadar,SC-3 Aerial Interceptor Array,Bunkers,Bunker,BPFortLargeRadar,War/Content/Blueprints/Data/BPStructureDynamicData
+FortLargeRadarPart,Aircraft Radar Parts,Bunkers,Shippables,BPFortLargeRadarPart,War/Content/Blueprints/Data/BPStructureDynamicData
+FortLRArtilleryPart,Storm Cannon Parts,Bunkers,Shippables,BPFortLRArtilleryPart,War/Content/Blueprints/Data/BPStructureDynamicData
+FortRampT1,Bunker Ramp (Tier 1),Bunkers,Bunker,BPFortRampT1,War/Content/Blueprints/Data/BPStructureDynamicData
+FortRampT2,Bunker Ramp (Tier 2),Bunkers,Bunker,BPFortRampT2,War/Content/Blueprints/Data/BPStructureDynamicData
+FortRampT3,Bunker Ramp (Tier 3),Bunkers,Bunker,BPFortRampT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FortStructurePart,Structure Parts,Bunkers,Shippables,BPFortStructurePart,War/Content/Blueprints/Data/BPStructureDynamicData
+FortT1,Bunker (Tier 1),Bunkers,Bunker,BPFortT1,War/Content/Blueprints/Data/BPStructureDynamicData
+FortT2,Bunker (Tier 2),Bunkers,Bunker,BPFortT2,War/Content/Blueprints/Data/BPStructureDynamicData
+FortT2Fill,Fill In,Bunkers,Bunker,BPFortT2Fill,War/Content/Blueprints/Data/BPStructureDynamicData
+FortT3,Bunker (Tier 3),Bunkers,Bunker,BPFortT3,War/Content/Blueprints/Data/BPStructureDynamicData
+FortWeatherStationPart,Weather Station Parts,Bunkers,Shippables,BPFortWeatherStationPart,War/Content/Blueprints/Data/BPStructureDynamicData
+ForwardBase1,Encampment,Structures,,BPForwardBase1,War/Content/Blueprints/Data/BPStructureDynamicData
+Foundation011x2T1,Foundation (1x2),Foundations,Foundation,BPFoundation011x2T1,War/Content/Blueprints/Data/BPStructureDynamicData
+Foundation011x2T3,Concrete Foundation (1x2),Foundations,Foundation,BPFoundation011x2T3,War/Content/Blueprints/Data/BPStructureDynamicData
+Foundation012x2T1,Foundation (2x2),Foundations,Foundation,BPFoundation012x2T1,War/Content/Blueprints/Data/BPStructureDynamicData
+Foundation012x2T3,Concrete Foundation (2x2),Foundations,Foundation,BPFoundation012x2T3,War/Content/Blueprints/Data/BPStructureDynamicData
+Foundation01T1,Foundation (1x1),Foundations,Foundation,BPFoundation01T1,War/Content/Blueprints/Data/BPStructureDynamicData
+Foundation01T3,Concrete Foundation (1x1),Foundations,Foundation,BPFoundation01T3,War/Content/Blueprints/Data/BPStructureDynamicData
+Foundation02T1,Foundation Corner (1x1),Foundations,Foundation,BPFoundation02T1,War/Content/Blueprints/Data/BPStructureDynamicData
+Foundation02T3,Concrete Foundation Corner (1x1),Foundations,Foundation,BPFoundation02T3,War/Content/Blueprints/Data/BPStructureDynamicData
+Foxhole,Foxhole,Structures,Bunker,BPFoxhole,War/Content/Blueprints/Data/BPStructureDynamicData
+FoxholeFill,Fill In,Structures,Bunker,BPFoxholeFill,War/Content/Blueprints/Data/BPStructureDynamicData
+GarrisonBarn1,Garrisoned House,Structures,,BPGarrisonBarn,War/Content/Blueprints/Data/BPStructureDynamicData
+GarrisonBarn2,Garrisoned House,Structures,,BPGarrisonBarn2,War/Content/Blueprints/Data/BPStructureDynamicData
+GarrisonFishHut1,Garrisoned House,Structures,,BPGarrisonFishHut01,War/Content/Blueprints/Data/BPStructureDynamicData
+GarrisonFishHut2,Garrisoned House,Structures,,BPGarrisonHouseFishHut2,War/Content/Blueprints/Data/BPStructureDynamicData
+GarrisonStation,Safe House,Structures,,TownWLargeGS1,War/Content/Blueprints/Data/BPStructureDynamicData
+GarrisonStation2,Safe House,Structures,,UniqueWWarehouseG2,War/Content/Blueprints/Data/BPStructureDynamicData
+GateT1,Gate (Tier 1),Structures,Defense,BPGateT1,War/Content/Blueprints/Data/BPStructureDynamicData
+GateT2,Gate (Tier 2),Structures,Defense,BPGateT2,War/Content/Blueprints/Data/BPStructureDynamicData
+GateT3,Gate (Tier 3),Structures,Defense,BPGateT3,War/Content/Blueprints/Data/BPStructureDynamicData
+Hospital,Hospital,Structures,,BPHospital,War/Content/Blueprints/Data/BPStructureDynamicData
+InfantryMineProxy,TBD,Structures,Defense,BPInfantryMineProxy,War/Content/Blueprints/Data/BPStructureDynamicData
+IntelCenter,Intelligence Center,Structures,Bunker,BPIntelCenter,War/Content/Blueprints/Data/BPStructureDynamicData
+ISGPillbox,Infantry Support Gun Pillbox,Structures,Defense,BPISGPillbox,War/Content/Blueprints/Data/BPStructureDynamicData
+ItemStash,Soldier's Backpack,Structures,,BPItemStash,War/Content/Blueprints/Data/BPStructureDynamicData
+Keep,Keep,Structures,,BPKeep,War/Content/Blueprints/Data/BPStructureDynamicData
+LandingDock,Dock,Structures,,BPLandingDock,War/Content/Blueprints/Data/BPStructureDynamicData
+LiquidContainer,Liquid Container,Facilities,Shippables,BPLiquidContainer,War/Content/Blueprints/Data/BPStructureDynamicData
+LRArtillery,Storm Cannon,Structures,Bunker,BPLRArtillery,War/Content/Blueprints/Data/BPStructureDynamicData
+MagicBox,Magic Box,Structures,,BPMagicBox,War/Content/Blueprints/Data/BPStructureDynamicData
+MaintenanceTunnel,Maintenance Tunnel,Structures,,BPMaintenanceTunnel,War/Content/Blueprints/Data/BPStructureDynamicData
+MassProduction,Mass Production Factory,Structures,,BPMassProduction,War/Content/Blueprints/Data/BPStructureDynamicData
+MaterialPlatform,Material Pallet,Structures,Shippables,BPMaterialPlatform,War/Content/Blueprints/Data/BPStructureDynamicData
+MedicalRoomT1,Medical Room (Tier 1),Bunkers,Bunker,BPMedicalRoomT1,War/Content/Blueprints/Data/BPStructureDynamicData
+MedicalRoomT2,Medical Room (Tier 2),Bunkers,Bunker,BPMedicalRoomT2,War/Content/Blueprints/Data/BPStructureDynamicData
+MedicalRoomT3,Medical Room (Tier 3),Bunkers,Bunker,BPMedicalRoomT3,War/Content/Blueprints/Data/BPStructureDynamicData
+MGAIT1,Machine Gun Garrison (Tier 1),Bunkers,Bunker,BPMGAIT1,War/Content/Blueprints/Data/BPStructureDynamicData
+MGAIT2,Machine Gun Garrison (Tier 2),Bunkers,Bunker,BPMGAIT2,War/Content/Blueprints/Data/BPStructureDynamicData
+MGAIT3,Machine Gun Garrison (Tier 3),Bunkers,Bunker,BPMGAIT3,War/Content/Blueprints/Data/BPStructureDynamicData
+MGPillbox,Machine Gun Pillbox,Structures,Defense,BPMGPillbox,War/Content/Blueprints/Data/BPStructureDynamicData
+ObservationBunkerT1,Observation Bunker (Tier 1),Bunkers,Bunker,BPObservationBunkerT1,War/Content/Blueprints/Data/BPStructureDynamicData
+ObservationBunkerT2,Observation Bunker (Tier 2),Bunkers,Bunker,BPObservationBunkerT2,War/Content/Blueprints/Data/BPStructureDynamicData
+ObservationBunkerT3,Observation Bunker (Tier 3),Bunkers,Bunker,BPObservationBunkerT3,War/Content/Blueprints/Data/BPStructureDynamicData
+ObservationTower,Observation Tower,Structures,,BPObservationTower,War/Content/Blueprints/Data/BPStructureDynamicData
+PowerBox,Power Switch,Connections,Power,BPPowerBox,War/Content/Blueprints/Data/BPStructureDynamicData
+PowerPole,Power Pole,Connections,Power,BPPowerPole,War/Content/Blueprints/Data/BPStructureDynamicData
+Refinery,Refinery,Structures,,BPRefinery,War/Content/Blueprints/Data/BPStructureDynamicData
+ResourceBox,Resource Box,Structures,,BPResourceBox,War/Content/Blueprints/Data/BPStructureDynamicData
+ResourceContainer,Resource Container,Structures,Shippables,BPResourceContainer,War/Content/Blueprints/Data/BPStructureDynamicData
+RifleAIT1,Rifle Garrison (Tier 1),Bunkers,Bunker,BPRifleAIT1,War/Content/Blueprints/Data/BPStructureDynamicData
+RifleAIT2,Rifle Garrison (Tier 2),Bunkers,Bunker,BPRifleAIT2,War/Content/Blueprints/Data/BPStructureDynamicData
+RifleAIT3,Rifle Garrison (Tier 3),Bunkers,Bunker,BPRifleAIT3,War/Content/Blueprints/Data/BPStructureDynamicData
+RiflePillbox,Rifle Pillbox,Structures,Defense,BPRiflePillbox,War/Content/Blueprints/Data/BPStructureDynamicData
+RocketPartBottom,A0E-9 Rocket Booster,Structures,Shippables,BPRocketPartBottom,War/Content/Blueprints/Data/BPStructureDynamicData
+RocketPartCenter,A0E-9 Rocket Body,Structures,Shippables,BPRocketPartCenter,War/Content/Blueprints/Data/BPStructureDynamicData
+RocketPartTop,A0E-9 Rocket Warhead,Structures,Shippables,BPRocketPartTop,War/Content/Blueprints/Data/BPStructureDynamicData
+RocketSite,A0E-9 Rocket Platform,Structures,Facility,BPRocketSite,War/Content/Blueprints/Data/BPStructureDynamicData
+RockLarge,Large Rock,Structures,,BPRockLarge,War/Content/Blueprints/Data/BPStructureDynamicData
+RVT1Room,Abandoned Armoury,Structures,,BPRVT1Room,War/Content/Blueprints/Data/BPStructureDynamicData
+RVT2Room,Abandoned Armoury,Structures,,BPRVT2Room,War/Content/Blueprints/Data/BPStructureDynamicData
+RVWallT1,Wall (Tier 1),Structures,,BPRVWallT1,War/Content/Blueprints/Data/BPStructureDynamicData
+RVWallT2,Wall (Tier 2),Structures,,BPRVWallT2,War/Content/Blueprints/Data/BPStructureDynamicData
+RVWallT3,Wall (Tier 3),Structures,,BPRVWallT3,War/Content/Blueprints/Data/BPStructureDynamicData
+ScrapMine,Salvage Mine,Structures,,BPScrapMine,War/Content/Blueprints/Data/BPStructureDynamicData
+Seaport,Seaport,Structures,,BPSeaport,War/Content/Blueprints/Data/BPStructureDynamicData
+ShipPart1,Naval Hull Segments,Structures,Shippables,BPShipPart1,War/Content/Blueprints/Data/BPStructureDynamicData
+ShipPart2,Naval Shell Plating,Structures,Shippables,BPShipPart2,War/Content/Blueprints/Data/BPStructureDynamicData
+ShipPart3,Naval Turbine Components,Structures,Shippables,BPShipPart3,War/Content/Blueprints/Data/BPStructureDynamicData
+ShippingContainer,Shipping Container,Structures,Shippables,BPShippingContainer,War/Content/Blueprints/Data/BPStructureDynamicData
+Shipyard,Shipyard,Structures,,BPShipyard,War/Content/Blueprints/Data/BPStructureDynamicData
+SignPost,Signpost,Structures,,BPSignPost,War/Content/Blueprints/Data/BPStructureDynamicData
+StaticCrane,Stationary Crane,Structures,,BPStaticCrane,War/Content/Blueprints/Data/BPStructureDynamicData
+StorageBox,Storage Box,Structures,,BPStorageBox,War/Content/Blueprints/Data/BPStructureDynamicData
+StorageFacility,Storage Depot,Structures,,BPStorageFacility,War/Content/Blueprints/Data/BPStructureDynamicData
+StructureCrate,Structure Crate,Structures,,BPStructureCrate,War/Content/Blueprints/Data/BPStructureDynamicData
+StructureItemStash,Structure Storage,Structures,,BPStructureItemStash,War/Content/Blueprints/Data/BPStructureDynamicData
+SulfurMine,Sulfur Mine,Structures,,BPSulfurMine,War/Content/Blueprints/Data/BPStructureDynamicData
+TankMineProxy,Abisme AT-99,Structures,Defense,BPTankMineProxy,War/Content/Blueprints/Data/BPStructureDynamicData
+TankStop,Tank Trap,Structures,Defense,BPTankStop,War/Content/Blueprints/Data/BPStructureDynamicData
+TownBase1,Town Base,Structures,,BPTownBase1,War/Content/Blueprints/Data/BPStructureDynamicData
+TownBase2,Town Base,Structures,,BPTownBase2,War/Content/Blueprints/Data/BPStructureDynamicData
+TownBase3,Town Base,Structures,,BPTownBase3,War/Content/Blueprints/Data/BPStructureDynamicData
+TownCLargeGarrisonGS1,Safe House,Structures,,TownCLargeGarrisonGS1,War/Content/Blueprints/Data/BPStructureDynamicData
+TownCMedGarrisonG1,Garrisoned House,Structures,,TownCMedGarrisonG1,War/Content/Blueprints/Data/BPStructureDynamicData
+TownCMedGarrisonG2,Garrisoned House,Structures,,TownCMedGarrisonG2,War/Content/Blueprints/Data/BPStructureDynamicData
+TownCSmallG1,Garrisoned House,Structures,,TownCSmallG1,War/Content/Blueprints/Data/BPStructureDynamicData
+TownCSmallG2,Garrisoned House,Structures,,TownCSmallG2,War/Content/Blueprints/Data/BPStructureDynamicData
+TownWExtraSmallG1,Garrisoned House,Structures,,TownWExtraSmallG1,War/Content/Blueprints/Data/BPStructureDynamicData
+TownWLargeG2,Garrisoned House,Structures,,TownWLargeG2,War/Content/Blueprints/Data/BPStructureDynamicData
+TownWMedAttachedG1,Garrisoned House,Structures,,TownWMedAttachedG1,War/Content/Blueprints/Data/BPStructureDynamicData
+TownWMedAttachedG2,Garrisoned House,Structures,,TownWMedAttachedG2,War/Content/Blueprints/Data/BPStructureDynamicData
+TownWMedG1,Garrisoned House,Structures,,TownWMedG1,War/Content/Blueprints/Data/BPStructureDynamicData
+TownWSmall1,Emplacement House,Structures,,TownWSmall1,War/Content/Blueprints/Data/BPStructureDynamicData
+TrainBridgeA,Drawbridge,Structures,,BPTrainBridgeA,War/Content/Blueprints/Data/BPStructureDynamicData
+TrainBridgeC,Drawbridge,Structures,,BPTrainBridgeC,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchEmpFill,Fill In,Bunkers,Bunker,BPTrenchEmpFill,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchEmpT1,Trench Emplacement (Tier 1),Bunkers,Bunker,BPTrenchEmpT1,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchEmpT2,Trench Emplacement (Tier 2),Bunkers,Bunker,BPTrenchEmpT2,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchEmpT2Fill,Fill In,Bunkers,Bunker,BPTrenchEmpT2Fill,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchEmpT3,Trench Emplacement (Tier 3),Bunkers,Bunker,BPTrenchEmpT3,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchFill,Fill In,Bunkers,Bunker,BPTrenchFill,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchIntFill,Fill In,Bunkers,Bunker,BPTrenchIntFill,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchIntT1,Trench Intersection (Tier 1),Bunkers,Bunker,BPTrenchIntT1,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchIntT2,Trench Intersection (Tier 2),Bunkers,Bunker,BPTrenchIntT2,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchIntT2Fill,Fill In,Bunkers,Bunker,BPTrenchIntT2Fill,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchIntT3,Trench Intersection (Tier 3),Bunkers,Bunker,BPTrenchIntT3,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchT1,Trench (Tier 1),Bunkers,Bunker,BPTrenchT1,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchT2,Trench (Tier 2),Bunkers,Bunker,BPTrenchT2,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchT2Fill,Fill In,Bunkers,Bunker,BPTrenchT2Fill,War/Content/Blueprints/Data/BPStructureDynamicData
+TrenchT3,Trench (Tier 3),Bunkers,Bunker,BPTrenchT3,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueCChurchG1,Garrisoned House,Structures,,UniqueCChurchG1,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWBellTowerG1,Garrisoned House,Structures,,UniqueWBellTowerG1,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWChurchG1,Garrisoned House,Structures,,UniqueWChurchG1,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWCoalPlantG1,Garrisoned House,Structures,,UniqueWCoalPlantG1,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWPubG1,Garrisoned House,Structures,,UniqueWPubG1,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWTrainStationG1,Garrisoned House,Structures,,UniqueWTrainStationG1,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWWarehouseG1,Garrisoned House,Structures,,UniqueWWarehouseG1,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWWarehouseG4,Garrisoned House,Structures,,UniqueWWarehouseG4,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWWaterMillG1,Garrisoned House,Structures,,UniqueWWaterMillG1,War/Content/Blueprints/Data/BPStructureDynamicData
+UniqueWWindMillG1,House,Structures,,UniqueWWindMillG1,War/Content/Blueprints/Data/BPStructureDynamicData
+VehicleCrate,Vehicle Crate,Structures,,BPVehicleCrate,War/Content/Blueprints/Data/BPStructureDynamicData
+VehicleFactory,Garage,Structures,,BPVehicleFactory,War/Content/Blueprints/Data/BPStructureDynamicData
+VehicleItemStash,Vehicle Storage,Structures,,BPVehicleItemStash,War/Content/Blueprints/Data/BPStructureDynamicData
+VillageWLargeG1,Garrisoned House,Structures,,VillageWLargeG1,War/Content/Blueprints/Data/BPStructureDynamicData
+VillageWLargeG2,Garrisoned House,Structures,,VillageWLargeG2,War/Content/Blueprints/Data/BPStructureDynamicData
+VillageWMedAttachedG1,Garrisoned House,Structures,,VillageWMedAttachedG1,War/Content/Blueprints/Data/BPStructureDynamicData
+VillageWMedAttachedG2,Garrisoned House,Structures,,VillageWMedAttachedG2,War/Content/Blueprints/Data/BPStructureDynamicData
+VillageWSmallG1,Garrisoned House,Structures,,VillageWSmallG1,War/Content/Blueprints/Data/BPStructureDynamicData
+WatchTower,Watch Tower,Structures,Defense,BPWatchTower,War/Content/Blueprints/Data/BPStructureDynamicData
+WeaponRack,Weapon Rack,Structures,,BPWeaponRack,War/Content/Blueprints/Data/BPStructureDynamicData
+WeatherStation,Weather Station,Structures,Bunker,BPWeatherStation,War/Content/Blueprints/Data/BPStructureDynamicData

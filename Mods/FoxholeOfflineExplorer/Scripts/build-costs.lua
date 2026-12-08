@@ -22,8 +22,8 @@ local function refreshWorld(world)
     return true
 end
 local game=dofile(directory..'game-thread-context.lua')().call
-local nativeColor=assert(package.loadlib(directory..'foxhole-vehicle-v52.dll','explorer_ui_text_color'))
-local nativeFont=assert(package.loadlib(directory..'foxhole-vehicle-v52.dll','explorer_ui_text_font'))
+local nativeColor=assert(package.loadlib(directory..'foxhole-vehicle-v52-r3.dll','explorer_ui_text_color'))
+local nativeFont=assert(package.loadlib(directory..'foxhole-vehicle-v52-r3.dll','explorer_ui_text_font'))
 -- Item codenames are historical and often unrelated to their displayed names.
 -- Names checked against https://foxhole.wiki.gg/wiki/Codenames.
 local upgrades=dofile(directory..'upgrade-costs.lua')
@@ -73,8 +73,10 @@ function api.calculate(entries)
                     if catalog[stage] then add(catalog[stage]) else result.unknown=result.unknown+1 end
                 end
             end
-            if not entry.blueprint and code~='LargeCrane' then
-                local recipes,unknown=upgrades.modifications(entry.actor)
+            if code~='LargeCrane' and (not entry.blueprint or entry.plannedModifications) then
+                local recipes,unknown
+                if entry.blueprint then recipes,unknown=upgrades.modifications(cdo,entry.plannedModifications)
+                else recipes,unknown=upgrades.modifications(entry.actor) end
                 result.unknown=result.unknown+unknown
                 result.modifications=result.modifications+#recipes
                 for _,recipe in ipairs(recipes) do add(recipe) end
@@ -100,6 +102,8 @@ function api.formatTotals(totals)
 end
 
 function api.refresh(entries)
+    local ranges=_G.FoxholeAIRanges
+    if ranges then ranges.sceneRevision=(ranges.sceneRevision or 0)+1 end
     return api.formatTotals(api.calculate(entries))
 end
 

@@ -14,7 +14,7 @@ function api.fillFuel(actor)
  local previous={RemainingFuel=fuel.RemainingFuel,FuelCapacity=fuel.FuelCapacity,
   FuelItemCodeName=fuel.FuelItemCodeName,bCanSiphon=fuel.bCanSiphon,
   bCanRefuelFromTanker=fuel.bCanRefuelFromTanker}
- if not api.fuelNative then api.fuelNative=assert(package.loadlib(directory..'foxhole-vehicle-v3.dll','vehicle_fuel')) end
+ if not api.fuelNative then api.fuelNative=assert(package.loadlib(directory..'foxhole-vehicle-v3-r3.dll','vehicle_fuel')) end
  local status=api.fuelNative(actor:GetAddress(),fuel:GetStructAddress(),1)
  assert(status==1,'Native fuel initialization rejected: '..tostring(status))
  actor:OnRep_FuelTank(previous)
@@ -41,8 +41,8 @@ function api.refreshPlace()
  api.place=api.singleInsertPress(function()
   local world,pc=api.context()
   assert(not (_G.FoxholeBuildingSaves or {}).busy,'Wait for save/load to finish')
-  local ray=assert(package.loadlib(directory..'foxhole-placement-v10.dll','cursor_ray'))
-  local trace=assert(package.loadlib(directory..'foxhole-world-v20.dll','ground_height'))
+  local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
+  local trace=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
   local hit,x,y,z,dx,dy,dz=ray(pc:GetAddress())
   assert(hit==1 and math.abs(dz)>0.0001,'Cursor does not point at terrain')
   local height=pc.Pawn:K2_GetActorLocation().Z
@@ -66,10 +66,43 @@ function api.refreshPlace()
   return api.spawnAt(world,pc,api.index,point,{Pitch=0,Yaw=api.yaw,Roll=0})
  end,function() return hotkeys.down('SpawnSelectedVehicle') end)
 end
-function api.install(log)
- if api.installed then return end
+function api.loadCatalog()
  local file=assert(io.open(directory..'vehicle-catalog.json','rb'))
  api.catalog=dofile(directory..'save-json.lua').decode(file:read('*a'));file:close()
+end
+-- Module level so a live re-run of this file replaces it; the Insert key and preview look it up on each use.
+function api.spawnAt(world,pc,index,point,rotation,rail,options)
+ local log=api.log or print
+ assert(valid(world) and not valid(world.NetDriver) and valid(world.AuthorityGameMode) and valid(pc) and pc:IsLocalController() and pc:HasAuthority(),'Vehicle spawning requires local standalone authority')
+ local row=assert(api.catalog[index],'Unknown vehicle')
+ local cls=StaticFindObject(row.class)
+ if not valid(cls) then cls=LoadAsset(row.class) end
+ assert(valid(cls) and cls:IsA('/Script/CoreUObject.Class'),'Vehicle asset unavailable: '..row.class)
+ local cdo=cls:GetCDO()
+ assert(valid(cdo) and cdo:IsA('/Script/War.SimVehicle'),'Catalog asset is not a vehicle')
+ -- Vet 1/2 are the game's Tier 2/3 upgrades; vehicles without tier upgrades spawn at their normal tier.
+ local vet=row.vet and math.max(0,math.min(2,math.floor(tonumber(options and options.vet) or 0))) or 0
+ local actor=dofile(directory..'vehicle-spawn.lua').spawn(world,pc,cls,point,rotation,log,vet)
+ assert(valid(actor),'Vehicle spawn failed: '..row.code)
+ local initialized,initializationError=pcall(function()
+ if type(actor.TeamId)=='number' then actor.TeamId=pc.Pawn.TeamId end
+ actor:SetActorHiddenInGame(false)
+ if rail then dofile(directory..'vehicle-rail.lua').bind(world,pc,actor,rail) end
+ api.fillFuel(actor)
+ actor.bIsVehicleLocked=false
+ api.spawned[actor:GetAddress()]={actor=actor,world=world}
+ dofile(directory..'vehicle-setup.lua').prepare(world,pc,actor,log)
+ local saves=_G.FoxholeBuildingSaves
+ if saves and saves.recordVehicle then saves.recordVehicle(world,actor,row,options and options.order) end
+ end)
+ if not initialized then api.spawned[actor:GetAddress()]=nil;actor:K2_DestroyActor();error(initializationError) end
+ log('Placed local vehicle '..row.code..(vet>0 and ' (Vet '..vet..')' or '')..' at '..point.X..','..point.Y..','..point.Z)
+ return actor
+end
+function api.install(log)
+ api.log=log
+ if api.installed then return end
+ api.loadCatalog()
  if not api.defaultSelected then
   for i,row in ipairs(api.catalog) do if row.code=='Mech' then api.index=i;break end end
   api.defaultSelected=true
@@ -87,31 +120,6 @@ function api.install(log)
  local function selected()
   local row=api.catalog[api.index]
   log('Vehicle selected: '..row.code..' - '..row.name..'; heading='..api.yaw..'; Insert places at cursor')
- end
- function api.spawnAt(world,pc,index,point,rotation,rail,options)
-  assert(valid(world) and not valid(world.NetDriver) and valid(world.AuthorityGameMode) and valid(pc) and pc:IsLocalController() and pc:HasAuthority(),'Vehicle spawning requires local standalone authority')
-  local row=assert(api.catalog[index],'Unknown vehicle')
-  local cls=StaticFindObject(row.class)
-  if not valid(cls) then cls=LoadAsset(row.class) end
-  assert(valid(cls) and cls:IsA('/Script/CoreUObject.Class'),'Vehicle asset unavailable: '..row.class)
-  local cdo=cls:GetCDO()
-  assert(valid(cdo) and cdo:IsA('/Script/War.SimVehicle'),'Catalog asset is not a vehicle')
-  local actor=dofile(directory..'vehicle-spawn.lua').spawn(world,pc,cls,point,rotation,log)
-  assert(valid(actor),'Vehicle spawn failed: '..row.code)
-  local initialized,initializationError=pcall(function()
-  if type(actor.TeamId)=='number' then actor.TeamId=pc.Pawn.TeamId end
-  actor:SetActorHiddenInGame(false)
-  if rail then dofile(directory..'vehicle-rail.lua').bind(world,pc,actor,rail) end
-  api.fillFuel(actor)
-  actor.bIsVehicleLocked=false
-  api.spawned[actor:GetAddress()]={actor=actor,world=world}
-  dofile(directory..'vehicle-setup.lua').prepare(world,pc,actor,log)
-  local saves=_G.FoxholeBuildingSaves
-  if saves and saves.recordVehicle then saves.recordVehicle(world,actor,row,options and options.order) end
-  end)
-  if not initialized then api.spawned[actor:GetAddress()]=nil;actor:K2_DestroyActor();error(initializationError) end
-  log('Placed local vehicle '..row.code..' at '..point.X..','..point.Y..','..point.Z)
-  return actor
  end
  local function run(fn)
   ExecuteInGameThread(function()

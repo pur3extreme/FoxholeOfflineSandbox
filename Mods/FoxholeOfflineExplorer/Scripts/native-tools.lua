@@ -9,6 +9,7 @@ return function(world, pc, action, log)
         pawn.bDisablePlayerFogOfWar = true
         local faction=os.getenv('FOXHOLE_FACTION')
         local team=faction=='Warden' and 1 or 0
+        local ai=_G.FoxholeBunkerAI;if ai and ai.active then team=ai.playerTeam(pc)end
         if (faction and (pc.PlayerState.TeamId ~= team or pawn.TeamId ~= team)) or pc.PlayerState.TeamId < 0 or pawn.TeamId == 255 then
             pc.PlayerState.TeamId = team
             pawn.TeamId = team

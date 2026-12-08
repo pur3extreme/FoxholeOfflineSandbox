@@ -1,9 +1,10 @@
 #Requires -Version 5.1
 [CmdletBinding()]
-param([ValidateSet('Enable','Disable','Check')][string]$Mode='Enable')
+param([ValidateSet('Enable','Disable','Check')][string]$Mode='Enable',[string]$OfflineRoot='')
 $ErrorActionPreference='Stop'
 $config=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'SandboxConfig.json') -Raw | ConvertFrom-Json
-$copyRoot=$config.OfflineRoot
+# The launcher passes the client folder it is about to start; default to the config.
+$copyRoot=if($OfflineRoot){$OfflineRoot}else{$config.OfflineRoot}
 if(-not $copyRoot){$copyRoot='OfflineClient'}
 if(-not [IO.Path]::IsPathRooted($copyRoot)){$copyRoot=Join-Path $PSScriptRoot $copyRoot}
 $copyRoot=[IO.Path]::GetFullPath($copyRoot).TrimEnd('\')
@@ -45,7 +46,7 @@ $principal=New-Object Security.Principal.WindowsPrincipal($identity)
 if(-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){
  # Elevate this helper only; never run the game as administrator.
  $helper=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
- $arguments='-NoLogo -NoProfile -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Mode '+$Mode
+ $arguments='-NoLogo -NoProfile -ExecutionPolicy Bypass -File "'+$PSCommandPath+'" -Mode '+$Mode+' -OfflineRoot "'+$copyRoot+'"'
  try{
   $child=Start-Process -FilePath $helper -ArgumentList $arguments -Verb RunAs -WindowStyle Hidden -PassThru -Wait
   if($child.ExitCode -ne 0){throw "Firewall helper exited with code $($child.ExitCode). See Network-Isolation.log."}

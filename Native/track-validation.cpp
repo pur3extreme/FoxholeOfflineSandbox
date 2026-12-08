@@ -5,7 +5,7 @@ namespace {
 void* localWorld=nullptr;bool installed=false;
 bool install(uintptr_t base){
  if(installed)return true;
- auto site=(unsigned char*)(base+0xbf6671);
+ auto site=(unsigned char*)(base+0xbffb01);
  // Spline surface checks originally run only in NM_Client (3).
  const unsigned char expected[]={0x83,0xf8,0x03,0x0f,0x85,0xed,0,0,0,0x49,0x8b,0x86,0x40,0x0d,0,0};
  if(memcmp(site,expected,sizeof(expected)))return false;
@@ -21,10 +21,10 @@ bool install(uintptr_t base){
  // Limit the standalone extension to the actual RailwayTrack surface
  // validator; other spline types retain their existing native behavior.
  bytes({0x4d,0x8b,0x5e,0x18,0x4d,0x85,0xdb});auto missingCDO=branch(0x84);
- bytes({0x4d,0x8b,0x1b,0x4d,0x8b,0x9b,0xc0,0x09,0,0,0x48,0xb8});pointer(base+0xc65c30);
+ bytes({0x4d,0x8b,0x1b,0x4d,0x8b,0x9b,0xc0,0x09,0,0,0x48,0xb8});pointer(base+0xc72970);
  bytes({0x49,0x39,0xc3});auto otherType=branch(0x85);
- auto allow=code.size();code.insert(code.end(),expected+9,expected+16);absolute(base+0xbf6681);
- auto reject=code.size();absolute(base+0xbf6767);
+ auto allow=code.size();code.insert(code.end(),expected+9,expected+16);absolute(base+0xbffb11);
+ auto reject=code.size();absolute(base+0xbffbf7);
  auto fix=[&](size_t at,size_t target){int32_t d=(int32_t)(target-at-4);memcpy(code.data()+at,&d,4);};
  fix(client,allow);fix(nonStandalone,reject);fix(otherWorld,reject);fix(missingCDO,reject);fix(otherType,reject);
  auto stub=(unsigned char*)VirtualAlloc(nullptr,code.size(),MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);if(!stub)return false;
@@ -38,6 +38,6 @@ bool install(uintptr_t base){
 }
 extern "C" __declspec(dllexport) int track_validation_enable(void* L){
  ILua b(L);if(!b.ctor)return 0;auto world=(char*)b.integer(b.data,1);auto pc=(char*)b.integer(b.data,1);auto base=(uintptr_t)GetModuleHandleW(nullptr);
- if(!explorerBuildSupported(base)||!world||!pc||*(void**)(world+0x38)||pc[0xf0]!=3||((void*(*)(void*))(base+0x22dc0f0))(pc)!=world){b.push(b.data,-1);return 1;}
+ if(!explorerBuildSupported(base)||!world||!pc||*(void**)(world+0x38)||pc[0xf0]!=3||((void*(*)(void*))(base+0x23006a0))(pc)!=world){b.push(b.data,-1);return 1;}
  localWorld=world;b.push(b.data,install(base)?1:-2);return 1;
 }

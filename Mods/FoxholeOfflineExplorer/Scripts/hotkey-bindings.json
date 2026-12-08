@@ -145,6 +145,11 @@
     "default": "8"
   },
   {
+    "source": "player-loadout.lua",
+    "action": "Weapon9",
+    "default": "9"
+  },
+  {
     "source": "power-lines.lua",
     "action": "Fire",
     "default": "LeftMouseButton"

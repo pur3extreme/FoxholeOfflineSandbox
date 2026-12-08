@@ -785,7 +785,9 @@
     "PowerPole": {
       "Cloth": 20
     },
-    "PowerLine": {},
+    "PowerLine": {
+      "Cloth": 1
+    },
     "OilField": {},
     "Foundation011x2T3": {
       "Concrete": 10
@@ -1385,5 +1387,8 @@
     "FortLargeRadarDestroyed": {
       "Concrete": 15
     }
+  },
+  "overrides": {
+    "PowerLine": "1 BMAT per completed connection; Foxhole Planner power_line.cost (dynamic structure row is empty)"
   }
 }

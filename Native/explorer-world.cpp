@@ -93,12 +93,12 @@ extern "C" __declspec(dllexport) int initialize_saved_connector(void* L) {
  const unsigned char readTarget[]={0x0f,0x10,0x83,0x20,0x02,0,0};
  const unsigned char relativeEntry[]={0x48,0x89,0x5c,0x24,0x08,0x48,0x89,0x74,0x24,0x10,0x57};
  void* owner=nullptr;
- if(!explorerBuildSupported(base)||memcmp((void*)(base+0xe068e5),componentTransform,sizeof(componentTransform))
-  ||memcmp((void*)(base+0xe06896),readTarget,sizeof(readTarget))
-  ||memcmp((void*)(base+0x133a800),relativeEntry,sizeof(relativeEntry))
+ if(!explorerBuildSupported(base)||memcmp((void*)(base+0xe118c5),componentTransform,sizeof(componentTransform))
+  ||memcmp((void*)(base+0xe11876),readTarget,sizeof(readTarget))
+  ||memcmp((void*)(base+0x135e790),relativeEntry,sizeof(relativeEntry))
   ||!world||*(void**)(world+0x38)||!actor||actor[0xf0]!=3||!actor[0x726]
   ||actor[0x670]>=128||!component||!parent
-  ||((void*(*)(void*))(base+0x22dc0f0))(actor)!=world
+  ||((void*(*)(void*))(base+0x23006a0))(actor)!=world
   ||!b.call(component,L"GetOwner",&owner)||owner!=actor){b.push(b.storage,0);return 1;}
 
  alignas(16) float target[12]{},relative[12]{};
@@ -111,7 +111,7 @@ extern "C" __declspec(dllexport) int initialize_saved_connector(void* L) {
  }
  memcpy(target+4,actor+0x674,12);
  target[8]=target[9]=target[10]=1.0f;
- ((void*(*)(const void*,void*,const void*))(base+0x133a800))(target,relative,parent+0x1c0);
+ ((void*(*)(const void*,void*,const void*))(base+0x135e790))(target,relative,parent+0x1c0);
  for(float value:relative)if(!std::isfinite(value)){b.push(b.storage,0);return 1;}
  if(relative[4]==0&&relative[5]==0&&relative[6]==0){b.push(b.storage,0);return 1;}
 
@@ -120,7 +120,7 @@ extern "C" __declspec(dllexport) int initialize_saved_connector(void* L) {
   for(int i=0;i<3;i++)if(!(std::abs(end[i]-target[4+i])<=1.0f))return false;
   return true;
  };
- auto linked=((unsigned char*(*)(void*))(base+0xde0ad0))(component);
+ auto linked=((unsigned char*(*)(void*))(base+0xdf69c0))(component);
  const bool keepLink=linked&&matches(linked+0x1d0);
  // The default socket is otherwise preferred over the saved target on every rebuild.
  unsigned char previous[64];
@@ -128,7 +128,7 @@ extern "C" __declspec(dllexport) int initialize_saved_connector(void* L) {
  memcpy(previous+16,component+0x210,48);
  memset(component+0x1f0,0,16);
  memcpy(component+0x210,relative,48);
- const bool generated=((bool(*)(void*,bool,bool))(base+0xe067f0))(component,true,false)
+ const bool generated=((bool(*)(void*,bool,bool))(base+0xe117d0))(component,true,false)
   &&matches(component+0x498);
  if(keepLink||!generated)memcpy(component+0x1f0,previous,16);
  if(!generated)memcpy(component+0x210,previous+16,48);
@@ -143,8 +143,8 @@ extern "C" __declspec(dllexport) int rebuild_connector(void* L) {
  if(!actor||!explorerBuildSupported(base))return 0;
  auto component=(void*)b.integer(b.storage,1);
  if(!component)return 0;
- ((void(*)(void*))(base+0xbdb070))(actor);
- bool generated=((bool(*)(void*,bool,bool))(base+0xe067f0))(component,true,false);
+ ((void(*)(void*))(base+0xc100f0))(actor);
+ bool generated=((bool(*)(void*,bool,bool))(base+0xe117d0))(component,true,false);
  b.push(b.storage,generated?1:0);return 1;
 }
 
@@ -159,7 +159,7 @@ extern "C" __declspec(dllexport) int finish_connector(void* L) {
  double p=b.number(b.storage,1)*rad,a=b.number(b.storage,1)*rad,r=b.number(b.storage,1)*rad;
  double sp=sin(p),cp=cos(p),sy=sin(a),cy=cos(a),sr=sin(r),cr=cos(r);
  alignas(16) float t[12]={(float)(cr*sp*sy-sr*cp*cy),(float)(-cr*sp*cy-sr*cp*sy),(float)(cr*cp*sy-sr*sp*cy),(float)(cr*cp*cy+sr*sp*sy),x,y,z,0,1,1,1,0};
- ((void(*)(void*,void*,bool,void*))(base+0x22d38d0))(actor,t,false,nullptr);
+ ((void(*)(void*,void*,bool,void*))(base+0x22f7e80))(actor,t,false,nullptr);
  b.push(b.storage,1);return 1;
 }
 
@@ -169,7 +169,7 @@ extern "C" __declspec(dllexport) int select_upgrade_target(void* L) {
  auto base=(uintptr_t)GetModuleHandleW(nullptr);auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
  if(!pc||!actor||!explorerBuildSupported(base))return 0;
  // Reflected UpgradeTarget is FWeakObjectPtr at 0xd00 in this supported build.
- ((void(*)(void*,void*))(base+0x159f930))(pc+0xd00,actor);
+ ((void(*)(void*,void*))(base+0x15c4190))(pc+0xd00,actor);
  b.push(b.storage,1);return 1;
 }
 extern "C" __declspec(dllexport) int clock_ms(void* L) {
@@ -219,11 +219,11 @@ extern "C" __declspec(dllexport) int use_structure(void* L) {
  int screen=*(int*)(actor+0x3e8);
  if(!pc||*(unsigned char*)(pc+0xf0)!=3||*(int*)(pc+0xf90)!=0)return 0;
  if(screen!=50&&screen!=51&&screen!=52&&screen!=53&&screen!=55)return 0;
- // 0xcc723a -> 0xda2d90 -> 0xb5a980(pc,actor,3,ScreenToUse).
+ // Native path: 0xda43b0 -> 0xb6b9c0(pc,actor,3,ScreenToUse).
  // Sets weak active actor at dc8, typed structure at dd0, attaches user
  // components, then selects the inventory screen. The actor's server-use
  // virtual is a no-op and does not perform any of this local setup.
- ((void(*)(void*,void*,unsigned char,int))(base+0xb5a980))(pc,actor,3,screen);
+ ((void(*)(void*,void*,unsigned char,int))(base+0xb6b9c0))(pc,actor,3,screen);
  b.push(b.storage,*(int*)(pc+0xf90)==screen?1:0);return 1;
 }
 
@@ -248,11 +248,11 @@ extern "C" __declspec(dllexport) int prepare_modifications(void* L) {
  LuaBridge b(L);if(!b.ctor)return 0;auto actor=(unsigned char*)b.integer(b.storage,1);
  auto base=(uintptr_t)GetModuleHandleW(nullptr);auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
  if(!actor||!explorerBuildSupported(base)||actor[0xf0]!=3)return 0;
- auto slots=*(unsigned char***)(actor+0x650);int n=*(int*)(actor+0x658);
+ auto slots=*(unsigned char***)(actor+0x658);int n=*(int*)(actor+0x660);
  if(n<0||n>128||(n&&!slots))return 0;
  int changed=0;
  for(int i=0;i<n;i++)if(slots[i]) {
-  auto map=((unsigned char*(*)(void*))(base+0xc42fe0))(slots[i]);
+  auto map=((unsigned char*(*)(void*))(base+0xc725d0))(slots[i]);
   eachMap(map,0x140,[&](unsigned char* entry){
    auto definition=entry+8;
    eachMap(definition+0xe0,0x78,[&](unsigned char* tier){
@@ -267,12 +267,12 @@ extern "C" __declspec(dllexport) int apply_modification(void* L) {
  auto actor=(unsigned char*)b.integer(b.storage,1);auto slot=(unsigned char*)b.integer(b.storage,1);auto type=b.integer(b.storage,1);
  auto base=(uintptr_t)GetModuleHandleW(nullptr);auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
  if(!actor||!slot||type<0||type>255||actor[0xf0]!=3||!explorerBuildSupported(base))return 0;
- auto slots=*(unsigned char***)(actor+0x650);int n=*(int*)(actor+0x658);bool owned=false;
+ auto slots=*(unsigned char***)(actor+0x658);int n=*(int*)(actor+0x660);bool owned=false;
  if(n<0||n>128||(n&&!slots))return 0;
  for(int i=0;i<n;i++)if(slots[i]==slot)owned=true;
  if(!owned||*(unsigned char**)(slot+0xa0)!=actor)return 0;
  // Native completed-modification path updates slot, mask and visual components.
- ((void(*)(void*,void*,unsigned char))(base+0xbd3e20))(actor,slot,(unsigned char)type);
+ ((void(*)(void*,void*,unsigned char))(base+0xc0b740))(actor,slot,(unsigned char)type);
  b.push(b.storage,1);return 1;
 }
 
@@ -302,7 +302,7 @@ extern "C" __declspec(dllexport) int prepare_upgrade_eligibility(void* L) {
  if(!world||!pc||!character||pc[0xf0]!=3||*(void**)(character+0x258)!=pc
   ||*(void**)(world+0x38)||!explorerBuildSupported(base))return 0;
  if(!originalUpgradeCheck) {
-  auto site=(unsigned char*)(base+0xccbac0);
+  auto site=(unsigned char*)(base+0xcda820);
   const unsigned char expected[15]={0x48,0x89,0x5c,0x24,0x08,0x48,0x89,0x74,0x24,0x10,0x4c,0x89,0x44,0x24,0x18};
   // A prior explorer module may already own this verified jump. Chain it for
   // all non-explorer calls, while correcting the local requirement result.
@@ -342,10 +342,10 @@ extern "C" __declspec(dllexport) int initialize_blueprint(void* L) {
  auto site=(unsigned char*)b.integer(b.storage,1);auto cdo=(unsigned char*)b.integer(b.storage,1);
  auto base=(uintptr_t)GetModuleHandleW(nullptr);auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
  if(!site||!cdo||!explorerBuildSupported(base)||site[0xf0]!=3)return 0;
- // Native factory calls the site's InitializeFromCDO virtual988 before
- // FinishSpawning. virtual990/cc7d90 is the distinct instance-copy routine.
+ // Native factory calls the site's InitializeFromCDO virtual (slot 0x990) before
+ // FinishSpawning. Slot 0x998 (0xcd6b80) is the distinct instance-copy routine.
  auto vt=*(uintptr_t**)site;
- ((void(*)(void*,void*))vt[0x988/8])(site,cdo);
+ ((void(*)(void*,void*))vt[0x990/8])(site,cdo);
  b.push(b.storage,1);return 1;
 }
 
@@ -359,9 +359,9 @@ uint64_t blockedRailRefreshes=0;
 void explorerRailRefresh(unsigned char* actor) {
  if(railWorld && actor && actor[0xf0]==3 && !*(void**)(railWorld+0x38)) {
   auto base=(uintptr_t)GetModuleHandleW(nullptr);
-  auto world=((void*(*)(void*))(base+0x22dc0f0))(actor);
+  auto world=((void*(*)(void*))(base+0x23006a0))(actor);
   if(world==railWorld) {
-   auto links=*(unsigned char**)(actor+0x630);int count=*(int*)(actor+0x638);
+   auto links=*(unsigned char**)(actor+0x638);int count=*(int*)(actor+0x640);
    auto states=*(unsigned char**)(actor+0x930);int stateCount=*(int*)(actor+0x938);
    if(count>=0 && count<=4096 && stateCount>=0 && stateCount<=4096
       && (!count||links) && (!stateCount||states)) {
@@ -384,7 +384,7 @@ extern "C" __declspec(dllexport) int prepare_rail_guard(void* L) {
  auto base=(uintptr_t)GetModuleHandleW(nullptr);auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
  if(!world||*(void**)(world+0x38)||!explorerBuildSupported(base))return 0;
  if(!originalRailRefresh) {
-  auto site=(unsigned char*)(base+0xc6d500);
+  auto site=(unsigned char*)(base+0xc7a3d0);
   const unsigned char expected[18]={0x40,0x53,0x55,0x56,0x57,0x41,0x54,0x48,0x83,0xec,0x40,0x48,0x8d,0xb1,0x20,0x09,0,0};
   if(memcmp(site,expected,18))return 0;
   auto trampoline=(unsigned char*)VirtualAlloc(nullptr,32,MEM_COMMIT|MEM_RESERVE,PAGE_EXECUTE_READWRITE);
