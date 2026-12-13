@@ -29,7 +29,7 @@ extern "C" __declspec(dllexport) int install_disconnect(void* L){
  auto base=(uintptr_t)GetModuleHandleW(nullptr);
  if(!w||!pc||!explorerBuildSupported(base)||pc[0xf0]!=3||*(void**)(w+0x38)){b.push(b.lua,0);return 1;}
  if(!original){
-  auto site=(unsigned char*)(base+0xb908b0);
+  auto site=(unsigned char*)(base+0xb90900);
   const unsigned char expected[16]={0x48,0x89,0x5c,0x24,0x10,0x56,0x48,0x83,0xec,0x20,0x45,0x33,0xc0,0x48,0x8b,0xf2};
   if(memcmp(site,expected,16)){b.push(b.lua,-1);return 1;}
   auto trampoline=(unsigned char*)VirtualAlloc(nullptr,30,MEM_COMMIT|MEM_RESERVE,PAGE_EXECUTE_READWRITE);if(!trampoline){b.push(b.lua,-2);return 1;}

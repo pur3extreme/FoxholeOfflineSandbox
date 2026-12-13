@@ -7,7 +7,7 @@ local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local api=_G.FoxholeAnalogControl or {}
 _G.FoxholeAnalogControl=api
 local function native(mode,scale)
- if not api.native then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v68-r3.dll','vehicle_analog_control')) end
+ if not api.native then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v68-r4.dll','vehicle_analog_control')) end
  return api.native(mode,scale)
 end
 local function report(mode,scale,x,y,speed,hooked)

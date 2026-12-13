@@ -7,7 +7,7 @@ local function valid(o)return o and o:IsValid()end
 local function bridge()
  if api.native then return api.native end
  local n={}
- for _,name in ipairs({'set_enemy','can_engage','register_turret','unregister_turret','enemy_address','shot_counts','consume_hit','clear_hits'})do n[name]=assert(package.loadlib(d..'foxhole-bunker-ai-v5-r3.dll',name))end
+ for _,name in ipairs({'set_enemy','can_engage','register_turret','unregister_turret','enemy_address','shot_counts','consume_hit','clear_hits'})do n[name]=assert(package.loadlib(d..'foxhole-bunker-ai-v5-r4.dll',name))end
  n.can_engage=dofile(d..'bunker-ai-targeting.lua')(api)
  api.native=n;return n
 end
@@ -150,7 +150,7 @@ function api.install(log)
   local ok,err=pcall(api.toggleDamage,log)
   if not ok then log('AI damage toggle failed: '..tostring(err))end
  end)
- api.clock=assert(package.loadlib(d..'foxhole-world-v20-r3.dll','clock_ms'))
+ api.clock=assert(package.loadlib(d..'foxhole-world-v20-r4.dll','clock_ms'))
  -- Vehicle hits dropped while damage is off show "Damage is off - H to toggle".
  local hintOk,hintErr=pcall(function()dofile(d..'damage-off-hint.lua').start(log)end)
  if not hintOk then log('Damage-off hint failed: '..tostring(hintErr))end

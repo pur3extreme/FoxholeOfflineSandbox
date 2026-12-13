@@ -20,7 +20,7 @@ function api.prepare(world,pc,actor,log)
   local bicycle=actor:IsA('/Script/War.Bicycle')
   if bicycle and not valid(actor.Mesh) then return false end
   if not api.simpleMovement then
-   api.simpleMovement=assert(package.loadlib(directory..'foxhole-vehicle-v62-r3.dll','vehicle_simple_movement'))
+   api.simpleMovement=assert(package.loadlib(directory..'foxhole-vehicle-v62-r4.dll','vehicle_simple_movement'))
   end
   local status=api.simpleMovement(world:GetAddress(),actor:GetAddress(),movement:GetAddress())
   assert(status==1,'Native simple vehicle movement initialization rejected: '..tostring(status))
@@ -37,7 +37,7 @@ function api.prepare(world,pc,actor,log)
   if not valid(anim) then return false end -- Retry at entry after mesh initialization.
   assert(anim:IsA('/Script/War.MechAnimInstance'),'Unexpected mech animation instance')
  end
- if not api.native then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v68-r3.dll','vehicle_visual_motion')) end
+ if not api.native then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v68-r4.dll','vehicle_visual_motion')) end
  local status,animated=api.native(world:GetAddress(),actor:GetAddress(),movement:GetAddress(),valid(anim) and anim:GetAddress() or 0)
  assert(status==1,'Native steering/animation initialization rejected: '..tostring(status))
  api.prepared[actor:GetAddress()]={actor=actor,world=world}

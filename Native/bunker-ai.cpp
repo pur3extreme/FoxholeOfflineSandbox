@@ -82,10 +82,10 @@ void emitted(void* component,float* target,float* origin,float* end){
 void jump(unsigned char* at,void* fn){at[0]=0xff;at[1]=0x25;memset(at+2,0,4);memcpy(at+6,&fn,8);}
 bool factoryHook(){
  if(originalFactory)return true;
- auto base=(uintptr_t)GetModuleHandleW(nullptr);auto at=(unsigned char*)base+0x9d0e0c;
+ auto base=(uintptr_t)GetModuleHandleW(nullptr);auto at=(unsigned char*)base+0x9d0e5c;
  if(at[0]!=0xe8)return false;
  auto previousFactory=at+5+*(int*)(at+1);
- if(previousFactory!=(unsigned char*)base+0xa07440&&(previousFactory[0]!=0xff||previousFactory[1]!=0x25))return false;
+ if(previousFactory!=(unsigned char*)base+0xa07490&&(previousFactory[0]!=0xff||previousFactory[1]!=0x25))return false;
  unsigned char* relay=nullptr;uintptr_t page=(uintptr_t)at&~uintptr_t(0xffff);
  for(uintptr_t step=0x10000;step<0x70000000&&!relay;step+=0x10000)
   relay=(unsigned char*)VirtualAlloc((void*)(page+step),0x1000,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);
@@ -97,7 +97,7 @@ bool factoryHook(){
  VirtualProtect(at,5,old,&old);FlushInstructionCache(GetCurrentProcess(),at,5);return true;
 }
 bool hook(){if(originalShot)return true;if(!supported()||!factoryHook())return false;
- auto at=(unsigned char*)GetModuleHandleW(nullptr)+0x9d0b80;
+ auto at=(unsigned char*)GetModuleHandleW(nullptr)+0x9d0bd0;
  const unsigned char prefix[]={0x48,0x8b,0xc4,0x48,0x89,0x58,0x10,0x48,0x89,0x70,0x20,0x55,0x57,0x41,0x56};
  if(at[0]==0xff&&at[1]==0x25&&*(int*)(at+2)==0){
   // Live revision: chain the earlier local-only hook after its contexts have
@@ -123,9 +123,9 @@ extern "C" __declspec(dllexport)int shot_counts(void* L){ILua b(L);if(!b.ctor)re
 extern "C" __declspec(dllexport)int can_engage(void* L){
  ILua b(L);if(!b.ctor)return 0;auto component=(unsigned char*)b.integer(b.data,1);auto target=(void*)b.integer(b.data,1);bool ignore=b.integer(b.data,1)!=0;
  auto i=contexts.find(component);if(i==contexts.end()||!target){b.push(b.data,0);return 1;}auto base=(uintptr_t)GetModuleHandleW(nullptr);
- float point[3]{},origin[3]{};((void*(*)(void*,void*))(base+0x9f9980))(point,target);call(component,L"K2_GetComponentLocation",origin);
+ float point[3]{},origin[3]{};((void*(*)(void*,void*))(base+0x9f99d0))(point,target);call(component,L"K2_GetComponentLocation",origin);
  int max=field(component,L"MaximumRange"),min=field(component,L"MinimumRange");float distance=0;for(int k=0;k<3;++k)distance+=(point[k]-origin[k])*(point[k]-origin[k]);
- bool ok=max>=0&&min>=0&&distance<=powf(*(float*)(component+max),2)&&distance>=powf(*(float*)(component+min),2)&&((bool(*)(void*,void*))(base+0x9b5fd0))(component,point);
+ bool ok=max>=0&&min>=0&&distance<=powf(*(float*)(component+max),2)&&distance>=powf(*(float*)(component+min),2)&&((bool(*)(void*,void*))(base+0x9b6020))(component,point);
  if(ok&&!ignore){alignas(16)unsigned char hit[256]{};ok=!trace(i->second,origin,point,hit)||weakFn(hit+60+104)==target;}
  b.push(b.data,ok?1:0);return 1;
 }

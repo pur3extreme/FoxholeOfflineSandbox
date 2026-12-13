@@ -65,17 +65,17 @@ function api.equip(number,forBuild)
  item.CodeName=cdo.CodeName;item.StackSize=1;item.PickupCDO=cdo;item.ItemComponent=component
  item.HolderId=math.max(1,holder.NextHolderId);holder.NextHolderId=item.HolderId+1
  pawn:OnRep_EquipmentItemHolderItems()
- local prepare=assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_prepare_hand_weapon'))
+ local prepare=assert(package.loadlib(directory..'foxhole-vehicle-v40-r4.dll','explorer_prepare_hand_weapon'))
  assert(prepare(world:GetAddress(),pc:GetAddress(),component:GetAddress(),created and 1 or 0)>=0,'Weapon activity initialization unavailable')
  if number==1 then component.bCanBuild=true end
  if number==5 then component.bRequiresCoverOrLowStanceToInvoke=false end
  component.bIsEquipped=false
  pawn:ClientSyncActivityStateSequence(0,0)
- local equipNative=assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_equip_hand_weapon'))
+ local equipNative=assert(package.loadlib(directory..'foxhole-vehicle-v40-r4.dll','explorer_equip_hand_weapon'))
  assert(equipNative(world:GetAddress(),pc:GetAddress(),slot-1)>=0,'Native equipment selection unavailable')
  component:OnRep_IsEquipped();component:Activate(true)
  if number>=2 and number<=5 then
-  local fill=assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_load_hand_weapon'))
+  local fill=assert(package.loadlib(directory..'foxhole-vehicle-v40-r4.dll','explorer_load_hand_weapon'))
   local ammo=component.CompatibleAmmoCodeName
   if component:IsA('/Script/War.MultiAmmoItemComponent') then
    assert(component.MultiAmmo.CompatibleAmmoNames:GetArrayNum()>0,'Weapon has no compatible ammunition')
@@ -154,7 +154,7 @@ function api.fire()
   if api.deployed then return end
   api.deployed=true
  end
- local invoke=assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_fire_hand_weapon'))
+ local invoke=assert(package.loadlib(directory..'foxhole-vehicle-v40-r4.dll','explorer_fire_hand_weapon'))
  local status,before,after=invoke(world:GetAddress(),pc:GetAddress(),component:GetAddress())
  if api.number==6 and status==0 then
   local current=component;local token={pc=pc,pawn=pawn};api.deployment=token

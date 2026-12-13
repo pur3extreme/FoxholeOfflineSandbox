@@ -10,13 +10,13 @@ extern "C" __declspec(dllexport)int prepare_aim(void*L){
  ILua b(L);if(!b.ctor)return 0;auto c=(unsigned char*)b.integer(b.data,1);auto world=(unsigned char*)b.integer(b.data,1);auto owner=(unsigned char*)b.integer(b.data,1);
  auto base=(uintptr_t)GetModuleHandleW(nullptr);auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
  const unsigned char signature[]={0x48,0x81,0xec,0x88,0,0,0,0xf3,0x0f,0x10,0x29};
- if(explorerBuildId()==ExplorerBuildUnknown||memcmp((void*)(base+0xa3b5b0),signature,sizeof(signature))||!world||*(void**)(world+0x38)||!c||!owner||*(void**)(c+0xa0)!=owner){b.push(b.data,-1);return 1;}
+ if(explorerBuildId()==ExplorerBuildUnknown||memcmp((void*)(base+0xa3b600),signature,sizeof(signature))||!world||*(void**)(world+0x38)||!c||!owner||*(void**)(c+0xa0)!=owner){b.push(b.data,-1);return 1;}
  int offset=b.at(c,L"GunnerIndex");if(offset<0){b.push(b.data,-2);return 1;}int index=*(int*)(c+offset);
- auto support=((void*(*)(void*,void*))(base+0x15a9480))(owner,((void*(*)())(base+0x1200170))());
+ auto support=((void*(*)(void*,void*))(base+0x15a9550))(owner,((void*(*)())(base+0x1200240))());
  if(!support||index<0||index>31){b.push(b.data,0);return 1;}
  auto sv=*(uintptr_t**)support;auto state=((float*(*)(void*,int))sv[0x18/8])(support,index);
  int changed=0;const float unset=std::numeric_limits<float>::max();
- if(state&&state[0]==unset&&state[1]==unset){uint64_t angles=0;((void*(*)(void*,void*,int))sv[0x10/8])(support,&angles,index);((bool(*)(void*,uint64_t))(base+0xa3b5b0))(state,angles);changed=1;}
+ if(state&&state[0]==unset&&state[1]==unset){uint64_t angles=0;((void*(*)(void*,void*,int))sv[0x10/8])(support,&angles,index);((bool(*)(void*,uint64_t))(base+0xa3b600))(state,angles);changed=1;}
  b.push(b.data,changed);auto push=(void(*)(void*,double))GetProcAddress(b.ue,"?set_number@Lua@LuaMadeSimple@RC@@QEBAXN@Z");if(state&&push){for(int i=0;i<4;++i)push(b.data,state[i]);return 5;}return 1;
 }
 
@@ -37,8 +37,8 @@ extern "C" __declspec(dllexport)int register_animation(void*L){
  if(explorerBuildId()==ExplorerBuildUnknown||!anim||!world||*(void**)(world+0x38)||!component||*(void**)(component+0xa0)!=owner){b.push(b.data,-1);return 1;}
  if(bindings.count(anim)){b.push(b.data,0);return 1;}
  int angle=b.at(anim,L"TrackingAngle"),indexOffset=b.at(component,L"GunnerIndex");auto vt=*(void***)anim;
- if(angle<0||indexOffset<0||vt[0x2a0/8]!=(void*)(base+0xc52b10)){b.push(b.data,-2);return 1;}
- auto support=((void*(*)(void*,void*))(base+0x15a9480))(owner,((void*(*)())(base+0x1200170))());if(!support){b.push(b.data,-3);return 1;}
+ if(angle<0||indexOffset<0||vt[0x2a0/8]!=(void*)(base+0xc52b60)){b.push(b.data,-2);return 1;}
+ auto support=((void*(*)(void*,void*))(base+0x15a9550))(owner,((void*(*)())(base+0x1200240))());if(!support){b.push(b.data,-3);return 1;}
  int index=*(int*)(component+indexOffset);if(index<0||index>31){b.push(b.data,-3);return 1;}
  auto sv=*(uintptr_t**)support;auto state=((float*(*)(void*,int))sv[0x18/8])(support,index);if(!state){b.push(b.data,-3);return 1;}
  auto copy=(void**)VirtualAlloc(nullptr,0x400,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);if(!copy){b.push(b.data,-4);return 1;}

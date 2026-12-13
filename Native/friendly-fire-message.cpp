@@ -1,13 +1,13 @@
-// Sandbox friendly fire: the native friendly-damage tracker (exe rva 0x11a61a0)
-// calls the "excessive friendly fire" chat broadcast (rva 0x11a6340) from rva
-// 0x11a62a8 whenever a running total passes a small limit. While AI hits deal
+// Sandbox friendly fire: the native friendly-damage tracker (exe rva 0x11a6270)
+// calls the "excessive friendly fire" chat broadcast (rva 0x11a6410) from rva
+// 0x11a6378 whenever a running total passes a small limit. While AI hits deal
 // real damage, that one call is replaced by a 5-byte NOP; restoring writes the
 // original call back. Bytes are checked first, so another game build is left alone.
 #include "inventory-lua.h"
 #include "explorer-build.h"
 #include <cstring>
-#define kCallSite ((uintptr_t)0x11a62a8)
-#define kBroadcast ((uintptr_t)0x11a6340)
+#define kCallSite ((uintptr_t)0x11a6378)
+#define kBroadcast ((uintptr_t)0x11a6410)
 static const unsigned char kNop[5]={0x0f,0x1f,0x44,0x00,0x00};
 static bool supported(){auto b=(uintptr_t)GetModuleHandleW(nullptr);auto nt=(IMAGE_NT_HEADERS64*)(b+((IMAGE_DOS_HEADER*)b)->e_lfanew);return explorerBuildId()!=ExplorerBuildUnknown;}
 static void original(unsigned char*out){int32_t rel=(int32_t)(kBroadcast-(kCallSite+5));out[0]=0xe8;memcpy(out+1,&rel,4);}

@@ -87,7 +87,7 @@ local function context(world,pc,vehicle,mode)
 end
 local function request(world,pc,vehicle,seat,mode)
  local pawn=context(world,pc,vehicle,mode)
- if api.nativeRevision~=63 then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v63-r3.dll','vehicle_seat'));api.nativeRevision=63 end
+ if api.nativeRevision~=63 then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v63-r4.dll','vehicle_seat'));api.nativeRevision=63 end
  local result=api.native(world:GetAddress(),pc:GetAddress(),vehicle:GetAddress(),pawn:GetAddress(),seat,mode)
  assert(type(result)=='number' and result>=0,reasons[result] or ('Native seat operation rejected: '..tostring(result)))
  if mode==1 or mode==2 then api.syncThornfallHatch() end
@@ -96,8 +96,8 @@ end
 -- A seat can leave the character's server aim latched after possession returns.
 -- Run once immediately and again after seat callbacks; never alter occupied-seat aim.
 function api.releaseExitAim(world,pc,pawn)
- local release=assert(package.loadlib(directory..'foxhole-vehicle-v46-r3.dll','explorer_release_aim'))
- local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r3.dll','explorer_key_down'))
+ local release=assert(package.loadlib(directory..'foxhole-vehicle-v46-r4.dll','explorer_release_aim'))
+ local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r4.dll','explorer_key_down'))
  local token={};api.exitAimRequest=token
  local function reconcile()
   if api.exitAimRequest~=token or not valid(world) or valid(world.NetDriver)
@@ -168,7 +168,7 @@ function api.enter(world,pc,vehicle,log,seat)
  dofile(directory..'vehicle-setup.lua').prepare(world,pc,vehicle,log)
  local pawn=context(world,pc,vehicle,0)
  if cabin.isParatrooper(vehicle) then
-  local guard=assert(package.loadlib(directory..'foxhole-aircraft-control-v10-r3.dll','aircraft_block_paratrooper_doors'))
+  local guard=assert(package.loadlib(directory..'foxhole-aircraft-control-v10-r4.dll','aircraft_block_paratrooper_doors'))
   assert(guard(vehicle:GetAddress())==1,'Could not protect the paratrooper door action')
   dofile(directory..'native-tools.lua')(world,pc,'pilot-uniform',log)
  end
@@ -200,7 +200,7 @@ function api.resume(world,pc,vehicle,pawn,log,restoreCamera)
  -- this player drives (aircraft-controls does the same for planes).
  local cursorOk,cursorErr=pcall(function()
   if not valid(pc.Pawn) or pc.Pawn:GetAddress()~=vehicle:GetAddress() then return end
-  local feed=assert(package.loadlib(directory..'foxhole-aircraft-camera-input-v2-r3.dll','aircraft_camera_input_prepare'))
+  local feed=assert(package.loadlib(directory..'foxhole-aircraft-camera-input-v2-r4.dll','aircraft_camera_input_prepare'))
   local status=feed(world:GetAddress(),pc:GetAddress(),vehicle:GetAddress())
   assert(status==1,'rejected: '..tostring(status))
  end)

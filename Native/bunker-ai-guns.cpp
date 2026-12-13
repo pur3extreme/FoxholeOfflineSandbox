@@ -26,11 +26,11 @@ extern "C" __declspec(dllexport)int gun_fire(void*L){
  auto c=(unsigned char*)b.integer(b.data,1);auto target=(unsigned char*)b.integer(b.data,1);auto world=(unsigned char*)b.integer(b.data,1);auto owner=(void*)b.integer(b.data,1);auto system=(void*)b.integer(b.data,1);auto math=(void*)b.integer(b.data,1);
  if(!supported()||!c||!target||!world||*(void**)(world+0x38)){b.push(b.data,-1);return 1;}
  auto base=(uintptr_t)GetModuleHandleW(nullptr);
- float period=((float(*)(void*))(base+0x9af2d0))(c);int periodMs=(int)std::clamp(period*1000.f,100.f,60000.f);
- if(!((bool(*)(void*,void*))(base+0x9b6220))(c,nullptr)){b.push(b.data,0);b.push(b.data,periodMs);return 2;}
- alignas(16)float aim[4]{},origin[4]{};((void*(*)(void*,void*))(base+0x9f9980))(aim,target);((void*(*)(void*,void*))(base+0x9af1e0))(c,origin);
- if(!((bool(*)(void*,void*))(base+0x9b5fd0))(c,aim)){b.push(b.data,0);b.push(b.data,periodMs);return 2;}
- auto vt=*(uintptr_t**)c;auto attrs=((void*(*)(void*))vt[0x538/8])(c);float angle=((float(*)(void*,void*))(base+0x9aea50))(c,attrs);
+ float period=((float(*)(void*))(base+0x9af320))(c);int periodMs=(int)std::clamp(period*1000.f,100.f,60000.f);
+ if(!((bool(*)(void*,void*))(base+0x9b6270))(c,nullptr)){b.push(b.data,0);b.push(b.data,periodMs);return 2;}
+ alignas(16)float aim[4]{},origin[4]{};((void*(*)(void*,void*))(base+0x9f99d0))(aim,target);((void*(*)(void*,void*))(base+0x9af230))(c,origin);
+ if(!((bool(*)(void*,void*))(base+0x9b6020))(c,aim)){b.push(b.data,0);b.push(b.data,periodMs);return 2;}
+ auto vt=*(uintptr_t**)c;auto attrs=((void*(*)(void*))vt[0x538/8])(c);float angle=((float(*)(void*,void*))(base+0x9aeaa0))(c,attrs);
  float direction[3]={aim[0]-origin[0],aim[1]-origin[1],aim[2]-origin[2]};float length=std::sqrt(direction[0]*direction[0]+direction[1]*direction[1]+direction[2]*direction[2]);if(length<=0){b.push(b.data,0);return 1;}for(float&v:direction)v/=length;
  auto random=b.find(math,L"RandomUnitVectorInConeInDegrees");alignas(16)unsigned char randomParams[1024]{};
  if(!random||!b.put(random,randomParams,L"ConeHalfAngleInDegrees",angle)){b.push(b.data,-2);return 1;}
@@ -67,7 +67,7 @@ extern "C" __declspec(dllexport)int damage_hit(void*L){
  if(!(damage>0&&std::isfinite(damage))){b.push(b.data,0);return 1;}
  auto fn=b.find(gameplay,L"ApplyPointDamage");alignas(16)unsigned char params[1024]{},hit[136]{};hit[0]=1;
  for(int o:{96,104,112})*(int*)(hit+o)=-1;b.assign(hit+104,target);memcpy(hit+16,point,12);memcpy(hit+28,point,12);
- float origin[3]{};((void*(*)(void*,void*))((uintptr_t)GetModuleHandleW(nullptr)+0x9af1e0))(c,origin);float direction[3];float length=0;for(int k=0;k<3;++k){direction[k]=point[k]-origin[k];length+=direction[k]*direction[k];}length=std::sqrt(length);if(length>0)for(float&x:direction)x/=length;
+ float origin[3]{};((void*(*)(void*,void*))((uintptr_t)GetModuleHandleW(nullptr)+0x9af230))(c,origin);float direction[3];float length=0;for(int k=0;k<3;++k){direction[k]=point[k]-origin[k];length+=direction[k]*direction[k];}length=std::sqrt(length);if(length>0)for(float&x:direction)x/=length;
  bool ok=fn&&b.put(fn,params,L"DamagedActor",target)&&b.put(fn,params,L"BaseDamage",damage)&&b.put(fn,params,L"DamageCauser",owner)&&b.put(fn,params,L"DamageTypeClass",damageType);
  int hi=fn?b.at(fn,L"HitInfo"):-1,di=fn?b.at(fn,L"HitFromDirection"):-1;
  if(ok&&hi>=0&&di>=0){memcpy(params+hi,hit,136);memcpy(params+di,direction,12);b.process(gameplay,fn,params);b.push(b.data,1);}else b.push(b.data,-3);return 1;

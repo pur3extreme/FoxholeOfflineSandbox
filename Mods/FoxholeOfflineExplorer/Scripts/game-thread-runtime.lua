@@ -4,12 +4,12 @@
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 return function(log)
  if _G.FoxholeGameThreadRuntime and _G.FoxholeGameThreadRuntime.revision==7 then return _G.FoxholeGameThreadRuntime end
- local clock=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','clock_ms'))
- local keyDown=assert(package.loadlib(directory..'foxhole-vehicle-v19-r3.dll','explorer_key_down'))
- local keyState=assert(package.loadlib(directory..'foxhole-vehicle-v22-r3.dll','explorer_key_state'))
+ local clock=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','clock_ms'))
+ local keyDown=assert(package.loadlib(directory..'foxhole-vehicle-v19-r4.dll','explorer_key_down'))
+ local keyState=assert(package.loadlib(directory..'foxhole-vehicle-v22-r4.dll','explorer_key_state'))
  local gameContext=dofile(directory..'game-thread-context.lua')()
- local prepare=assert(package.loadlib(directory..'foxhole-scheduler-v3-r3.dll','explorer_runtime_prepare'))
- local start=assert(package.loadlib(directory..'foxhole-scheduler-v3-r3.dll','explorer_runtime_start'))
+ local prepare=assert(package.loadlib(directory..'foxhole-scheduler-v3-r4.dll','explorer_runtime_prepare'))
+ local start=assert(package.loadlib(directory..'foxhole-scheduler-v3-r4.dll','explorer_runtime_start'))
  assert(prepare()==1,'Explorer main Lua state unavailable')
  local api=_G.FoxholeGameThreadRuntime or {timers={},queue={},bindings={},last=-1,running=false,frames=0}
  api.revision=7

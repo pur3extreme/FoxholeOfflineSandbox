@@ -18,9 +18,9 @@ local function pointOK(x,y)
 end
 return function(log)
     if state.version==6 then return end
-    local trace=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
-    local cursor=assert(package.loadlib(directory..'foxhole-vehicle-v24-r3.dll','explorer_map_cursor'))
-    local mapOpen=assert(package.loadlib(directory..'foxhole-vehicle-v24-r3.dll','explorer_map_open'))
+    local trace=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
+    local cursor=assert(package.loadlib(directory..'foxhole-vehicle-v24-r4.dll','explorer_map_cursor'))
+    local mapOpen=assert(package.loadlib(directory..'foxhole-vehicle-v24-r4.dll','explorer_map_open'))
     state.isOpen=function(pc) return localController(pc) and mapOpen(pc:GetAddress())==1 or false end
     -- Remove previous map mouse bindings when refreshing an existing session.
     local runtime=_G.FoxholeGameThreadRuntime

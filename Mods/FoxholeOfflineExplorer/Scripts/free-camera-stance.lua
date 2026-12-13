@@ -19,7 +19,7 @@ function api.enter(world,pc,pawn,seated)
     assert(valid(world) and not valid(world.NetDriver) and pc:IsLocalController() and pc:HasAuthority(),
         'Free camera stance control requires standalone authority')
     if not seated then
-        local stand=assert(package.loadlib(directory..'foxhole-vehicle-v25-r3.dll','explorer_stand'))
+        local stand=assert(package.loadlib(directory..'foxhole-vehicle-v25-r4.dll','explorer_stand'))
         assert(stand(world:GetAddress(),pc:GetAddress(),pawn:GetAddress())>=0,'Native standing transition unavailable')
     end
     api.leave()

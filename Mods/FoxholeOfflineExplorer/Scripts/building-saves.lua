@@ -495,7 +495,7 @@ function api.request(mode,staged)
     if mode=='load' and not onFoot(pc) then log('Exit your vehicle before loading a save or layout');return end
     resetWorld(world)
     if not bridge then
-        local function load(name) return assert(package.loadlib(directory..'foxhole-save-dialogs-v2-r3.dll',name)) end
+        local function load(name) return assert(package.loadlib(directory..'foxhole-save-dialogs-v2-r4.dll',name)) end
         bridge={save=load('save_dialog'),load=load('load_dialog'),plannerSave=load('planner_save_dialog'),plannerLoad=load('planner_load_dialog'),status=load('dialog_state'),reset=load('reset_dialog'),commit=load('commit_save')}
     end
     api.busy=true; operation={mode=mode,planner=planner,phase=staged and 'read' or 'dialog',world=world,pc=pc}

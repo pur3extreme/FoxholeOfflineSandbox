@@ -1,6 +1,6 @@
 // Wind/artillery study probe (diagnostic only, not loaded by the mod).
-// Calls the game's own artillery shot solver, exe rva 0x9fa6c0
-// (reached from ArtilleryGunnerMountComponent vtable slot 0x4f8, rva 0xd22c00).
+// Calls the game's own artillery shot solver, exe rva 0x9fa710
+// (reached from ArtilleryGunnerMountComponent vtable slot 0x4f8, rva 0xd22c50).
 // The solver aims a 2D direction at a horizontal distance, adds a random point
 // inside an accuracy radius lerped over range, solves the launch velocity
 // (SuggestProjectileVelocity, speed sqrt(d*g)+5), adds the SimGameState wind
@@ -44,7 +44,7 @@ extern "C" __declspec(dllexport)int wind_artillery_shot(void*L){
  ILua b(L);if(!b.ctor)return 0;
  if(explorerBuildId()==ExplorerBuildUnknown){b.push(b.data,-1);return 1;}
  auto base=(unsigned char*)GetModuleHandleW(nullptr);
- if(memcmp(base+0x9fa6c0,kPrologue,sizeof kPrologue)!=0){b.push(b.data,-2);return 1;}
+ if(memcmp(base+0x9fa710,kPrologue,sizeof kPrologue)!=0){b.push(b.data,-2);return 1;}
  void*world=(void*)b.integer(b.data,1);
  ShotParams p{};
  p.distance=(float)b.integer(b.data,1);
@@ -56,7 +56,7 @@ extern "C" __declspec(dllexport)int wind_artillery_shot(void*L){
  p.minRange=(float)b.integer(b.data,1);p.maxRange=(float)b.integer(b.data,1);
  p.delayScale=(float)b.integer(b.data,1)/1000.0f;
  alignas(16) unsigned char out[0x200]{};
- bool ok=((Solver)(base+0x9fa6c0))(world,&p,out);
+ bool ok=((Solver)(base+0x9fa710))(world,&p,out);
  float f[16];memcpy(f,out,sizeof f);
  auto at=[&](int off){float v;memcpy(&v,out+off,4);return v;};
  b.push(b.data,ok?1:0);
@@ -77,7 +77,7 @@ extern "C" __declspec(dllexport)int wind_artillery_gravity(void*L){
  float g=(*(G**)obj)[0x638/8](obj);
  b.push(b.data,(int64_t)(g*1000));b.push(b.data,(int64_t)(uintptr_t)obj);return 2;
 }
-// wind_artillery_suggest(world, dx, dz, speed): the solver's SuggestProjectileVelocity call (rva 0x259c600) alone.
+// wind_artillery_suggest(world, dx, dz, speed): the solver's SuggestProjectileVelocity call (rva 0x259c6a0) alone.
 extern "C" __declspec(dllexport)int wind_artillery_suggest(void*L){
  ILua b(L);if(!b.ctor)return 0;
  auto base=(unsigned char*)GetModuleHandleW(nullptr);
@@ -85,7 +85,7 @@ extern "C" __declspec(dllexport)int wind_artillery_suggest(void*L){
  float start[3]={0,0,100000},end[3]={(float)b.integer(b.data,1),0,100000+(float)b.integer(b.data,1)},vel[3]={};
  struct{void*d;int n,m;}ignore{};
  typedef bool(__fastcall*S)(void*,float*,const float*,const float*,float,bool,float,float,int,void*,void*,bool);
- bool ok=((S)(base+0x259c600))(world,vel,start,end,(float)b.integer(b.data,1),false,10.0f,0.0f,0,base+0x4add258,&ignore,false);
+ bool ok=((S)(base+0x259c6a0))(world,vel,start,end,(float)b.integer(b.data,1),false,10.0f,0.0f,0,base+0x4add258,&ignore,false);
  b.push(b.data,ok);b.push(b.data,(int64_t)vel[0]);b.push(b.data,(int64_t)vel[2]);return 3;
 }
 // wind_artillery_suggest2(world, ox, oy, oz, dist, high, radius): replicate the solver's speed and call; returns ok, raw float bits of vx, vz, speed.
@@ -101,7 +101,7 @@ extern "C" __declspec(dllexport)int wind_artillery_suggest2(void*L){
  struct{void*d;int n,m;}ignore{};
  typedef bool(__fastcall*S)(void*,float*,const float*,const float*,float,bool,float,float,int,void*,void*,bool);
  bool high=b.integer(b.data,1)!=0;float radius=(float)b.integer(b.data,1);
- bool ok=((S)(base+0x259c600))(world,vel,start,end,speed,high,radius,0.0f,0,base+0x4add258,&ignore,false);
+ bool ok=((S)(base+0x259c6a0))(world,vel,start,end,speed,high,radius,0.0f,0,base+0x4add258,&ignore,false);
  uint32_t bits[3];memcpy(&bits[0],&vel[0],4);memcpy(&bits[1],&vel[2],4);memcpy(&bits[2],&speed,4);
  b.push(b.data,ok);b.push(b.data,bits[0]);b.push(b.data,bits[1]);b.push(b.data,bits[2]);return 4;
 }

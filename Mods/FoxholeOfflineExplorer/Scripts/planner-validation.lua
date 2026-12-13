@@ -116,7 +116,7 @@ function api.surface(pc,row,system,world,hit,f,scale)
  local rule=rules(row)
  if not rule or not next(rule.forbidden) then return true end
  if not api.materialBridge then
-  api.materialBridge=assert(package.loadlib(d..'foxhole-planner-validation-v3-r3.dll','layout_surface_material'))
+  api.materialBridge=assert(package.loadlib(d..'foxhole-planner-validation-v3-r4.dll','layout_surface_material'))
  end
  local systemAddress,worldAddress,pawnAddress,hitAddress=
   system:GetAddress(),world:GetAddress(),pc.Pawn:GetAddress(),hit:GetAddress()
@@ -139,7 +139,7 @@ function api.surface(pc,row,system,world,hit,f,scale)
  return true
 end
 function api.physics(pc,row)
- if not api.physicsBridge then api.physicsBridge=assert(package.loadlib(d..'foxhole-planner-validation-v3-r3.dll','footprint_check')) end
+ if not api.physicsBridge then api.physicsBridge=assert(package.loadlib(d..'foxhole-planner-validation-v3-r4.dll','footprint_check')) end
  local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')
  local land=StaticFindObject('/Script/Landscape.LandscapeProxy');local hit=StaticFindObject('/Script/Engine.HitResult')
  local world=FindFirstOf('GameEngine').GameViewport.World
@@ -154,7 +154,7 @@ function api.physics(pc,row)
 end
 function api.native(pc,row)
  if (row.code=='PowerLine' or row.kind=='vehicle') then return true,0 end
- if not api.bridge then api.bridge=assert(package.loadlib(d..'foxhole-planner-validation-v3-r3.dll','validate_layout')) end
+ if not api.bridge then api.bridge=assert(package.loadlib(d..'foxhole-planner-validation-v3-r4.dll','validate_layout')) end
  local c=row.connector;local p=row.position;local r=row.rotation
  local target=c and c.TargetLocation or {X=0,Y=0,Z=0};local tr=c and c.TargetRotation or {Pitch=0,Yaw=0,Roll=0}
  local result,status,_,_,_,_,_,_,existing=api.bridge(pc:GetAddress(),FName(row.code):GetComparisonIndex(),p.X,p.Y,p.Z,r.Yaw,r.Pitch,

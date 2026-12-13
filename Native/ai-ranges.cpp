@@ -15,7 +15,7 @@ extern "C" __declspec(dllexport)int coverage_mesh(void* L){
  if(!mesh||!c||!world||*(void**)(world+0x38)||!find||!process||!weak||!isa||!landscape||section<1||explorerBuildId()==ExplorerBuildUnknown){b.push(b.data,-1);return 1;}
  int lo=b.at(c,L"MinimumRange"),hi=b.at(c,L"MaximumRange"),angle=b.at(c,L"FiringConeAngle");auto fn=find(mesh,L"CreateMeshSection_LinearColor"),trace=find(system,L"LineTraceSingle"),loc=find(c,L"K2_GetComponentLocation"),rot=find(c,L"K2_GetComponentRotation");if(lo<0||hi<0||angle<0||!fn||!trace||!loc||!rot){b.push(b.data,-2);return 1;}
  float inner=std::max(0.f,*(float*)(c+lo)),outer=std::min(radius,*(float*)(c+hi)),half=std::clamp(*(float*)(c+angle),0.f,180.f);if(!std::isfinite(outer)||outer<=inner||outer>100000||half<=0){b.push(b.data,0);return 1;}
- struct V{float x,y,z;};struct UV{float x,y;};struct Array{void* data;int num,max;};V origin{},rotation{},muzzle{};process(c,loc,&origin);process(c,rot,&rotation);((void*(*)(void*,void*))(base+0x9af1e0))(c,&muzzle);
+ struct V{float x,y,z;};struct UV{float x,y;};struct Array{void* data;int num,max;};V origin{},rotation{},muzzle{};process(c,loc,&origin);process(c,rot,&rotation);((void*(*)(void*,void*))(base+0x9af230))(c,&muzzle);
  auto cast=[&](V start,V end,std::vector<void*>& ignored,unsigned char* p){memset(p,0,256);memcpy(p,&world,8);memcpy(p+8,&start,12);memcpy(p+20,&end,12);p[33]=1;p[196]=1;Array skip{ignored.data(),(int)ignored.size(),(int)ignored.size()};memcpy(p+40,&skip,16);process(system,trace,p);return p[236]&&(p[60]&1);};
  constexpr int slices=96,rings=32;std::vector<V> vertices,normals;std::vector<UV> uv;std::vector<int> triangles;std::vector<bool> valid;vertices.reserve((rings+1)*(slices+1));
  for(int r=0;r<=rings;r++)for(int s=0;s<=slices;s++){
@@ -28,7 +28,7 @@ extern "C" __declspec(dllexport)int coverage_mesh(void* L){
    auto hit=weak(p+164);if(hit&&isa(hit,landscape)){memcpy(&v.z,p+96,4);ground=true;break;}if(!hit)break;ignore.push_back(hit);
   }
   bool clear=ground;V target{v.x,v.y,v.z+100};v.z+=157.5f;
-  if(clear)clear=((bool(*)(void*,void*))(base+0x9b5fd0))(c,&target);
+  if(clear)clear=((bool(*)(void*,void*))(base+0x9b6020))(c,&target);
   if(clear){ignore={owner,visual};if(cast(muzzle,target,ignore,p)){V hit;memcpy(&hit,p+88,12);float dx=hit.x-target.x,dy=hit.y-target.y,dz=hit.z-target.z;clear=dx*dx+dy*dy+dz*dz<10000;}}
   vertices.push_back(v);normals.push_back({0,0,1});uv.push_back({v.x/1000,v.y/1000});valid.push_back(clear);
  }

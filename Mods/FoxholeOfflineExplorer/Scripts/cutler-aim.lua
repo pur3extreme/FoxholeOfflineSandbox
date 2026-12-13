@@ -19,7 +19,7 @@ function api.stop()
 end
 function api.watch(pc,pawn,component)
  api.stop()
- api.status=api.status or assert(package.loadlib(directory..'foxhole-vehicle-v40-r3.dll','explorer_hand_weapon_status'))
+ api.status=api.status or assert(package.loadlib(directory..'foxhole-vehicle-v40-r4.dll','explorer_hand_weapon_status'))
  local token={};api.token=token;api.pawn=pawn
  LoopAsync(50,function()
   if api.token~=token then return true end

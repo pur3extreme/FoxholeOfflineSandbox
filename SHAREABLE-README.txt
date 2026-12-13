@@ -1,6 +1,9 @@
 FOXHOLE OFFLINE SANDBOX
 
-1. Extract the entire ZIP into a writable folder.
+1. Extract the entire ZIP into a writable folder. If you downloaded the split
+   release, extract both Foxhole-Offline-Sandbox-Runtime.zip and
+   Foxhole-Offline-Sandbox-Mod.zip into the same folder. After a game update
+   only the Mod archive usually changes; extract it over the existing folder.
 2. Optionally edit SandboxConfig.json in Notepad.
 3. Double-click Launch-Offline.cmd. No command-line arguments are needed.
 

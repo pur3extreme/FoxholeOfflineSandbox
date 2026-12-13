@@ -3,7 +3,7 @@ local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local hotkeys=dofile(directory..'hotkeys.lua')
 local api=_G.FoxholeVehicleBrowser or {};_G.FoxholeVehicleBrowser=api
 local game=dofile(directory..'game-thread-context.lua')().call
-local function export(name) return assert(package.loadlib(directory..'foxhole-vehicle-browser-v6-r3.dll',name)) end
+local function export(name) return assert(package.loadlib(directory..'foxhole-vehicle-browser-v6-r4.dll',name)) end
 local open,result,reset=export('vehicle_browser_open'),export('vehicle_browser_result'),export('vehicle_browser_reset')
 function api.releaseInput()
  local runtime=_G.FoxholeGameThreadRuntime

@@ -27,7 +27,7 @@ function api.open(world,pc,actor,log)
     -- The client inventory path establishes active-actor context before opening.
     -- Return to HUD first: native interaction only starts from that screen.
     local src=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
-    local use=assert(package.loadlib(src..'foxhole-world-v20-r3.dll','use_structure'))
+    local use=assert(package.loadlib(src..'foxhole-world-v20-r4.dll','use_structure'))
     log('Facility interaction target='..actor:GetAddress()..'; character='..pc.Pawn:GetAddress()..'; controller='..pc:GetAddress())
     pc:ClientGotoScreen(0)
     assert(use(actor:GetAddress(),pc.Pawn:GetAddress())==1,'Native facility interaction unavailable')

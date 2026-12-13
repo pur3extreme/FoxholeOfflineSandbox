@@ -17,13 +17,13 @@ std::atomic<int> prepared{0},presses{0};
 bool signatures(){
  const unsigned char support[]={0x40,0x53,0x48,0x83,0xec,0x20,0x48,0x81,0xc1,0xf0,0x07,0,0};
  const unsigned char initialize[]={0x48,0x81,0xec,0x88,0,0,0,0xf3,0x0f,0x10,0x29};
- return !memcmp((void*)(base+0xab1f70),support,sizeof(support))
-  &&!memcmp((void*)(base+0xa3b5b0),initialize,sizeof(initialize));
+ return !memcmp((void*)(base+0xab1fc0),support,sizeof(support))
+  &&!memcmp((void*)(base+0xa3b600),initialize,sizeof(initialize));
 }
 // Same steps as vehicle_prepare_gunner_aim: initialize only an unset state.
 void prepare(unsigned char* mount){
  if(!mount||*(void**)(mount+0xa0)!=armedCharacter||!(mount[0x819]&1))return;
- auto support=((void*(*)(void*))(base+0xab1f70))(mount);
+ auto support=((void*(*)(void*))(base+0xab1fc0))(mount);
  const int index=(int)*(int8_t*)(mount+0x818);
  if(!support||index<0||index>31)return;
  auto sv=*(uintptr_t**)support;
@@ -32,7 +32,7 @@ void prepare(unsigned char* mount){
  if(!state||state[0]!=unset||state[1]!=unset)return;
  uint64_t angles=0;
  ((void*(*)(void*,void*,int))sv[0x10/8])(support,&angles,index);
- ((bool(*)(void*,uint64_t))(base+0xa3b5b0))(state,angles);
+ ((bool(*)(void*,uint64_t))(base+0xa3b600))(state,angles);
  ++prepared;
 }
 LRESULT CALLBACK messages(int code,WPARAM removed,LPARAM data){

@@ -6,7 +6,7 @@
 *.log
 *.bak-*
 __pycache__/
-build-r3/
+build-r4/
 runtime/
 OfflineClient/
 dist/

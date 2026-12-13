@@ -41,7 +41,7 @@ extern "C" __declspec(dllexport) int validate_layout(void* L) {
     }
     alignas(16) unsigned char out[128]{};
     using Place=void(*)(void*,void*,void*,void*,void*,void*,float,float,void*);
-    ((Place)(base+0x9e5190))(out,pc,&name,snap,connector,location,rotation,pitch,manual[0]!=255?manual:nullptr);
+    ((Place)(base+0x9e51e0))(out,pc,&name,snap,connector,location,rotation,pitch,manual[0]!=255?manual:nullptr);
     uintptr_t actor=0; memcpy(&actor,out+0x48,8);
     float transform[12]{}; memcpy(transform,out,48);
     const double x=transform[0],y=transform[1],z=transform[2],w=transform[3],deg=180.0/3.141592653589793;

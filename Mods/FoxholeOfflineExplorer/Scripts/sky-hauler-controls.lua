@@ -21,9 +21,9 @@ function api.poll()
   api.c=game(function() return v:GetComponentByClass(StaticFindObject('/Script/War.CraneComponent')) end)
   api.anim=game(function()return v.Mesh:GetAnimInstance()end)
   assert(valid(api.m) and api.m:IsA('/Script/War.RailVehicleMovementComponent') and valid(api.c),'Sky Hauler components unavailable')
-  api.motion=assert(package.loadlib(d..'foxhole-sky-hauler-motion-v4-r3.dll','rail_motion'))
-  api.clock=assert(package.loadlib(d..'foxhole-world-v20-r3.dll','clock_ms'))
-  api.key=assert(package.loadlib(d..'foxhole-vehicle-v53-r3.dll','explorer_key_down'))
+  api.motion=assert(package.loadlib(d..'foxhole-sky-hauler-motion-v4-r4.dll','rail_motion'))
+  api.clock=assert(package.loadlib(d..'foxhole-world-v20-r4.dll','clock_ms'))
+  api.key=assert(package.loadlib(d..'foxhole-vehicle-v53-r4.dll','explorer_key_down'))
   assert(api.motion(e.world:GetAddress(),e.pc:GetAddress(),v:GetAddress(),api.m:GetAddress(),api.c:GetAddress(),0,valid(api.anim) and api.anim:GetAddress() or 0)==1,'Sky Hauler native rail initialization failed')
   api.m.bNetworkPhysicsStateReceived=true
   game(function()api.m:Activate(true);api.m:SetMovementMode(api.c.State==0 and 6 or 0,0);e.pc:ResetIgnoreMoveInput();e.pc:ResetIgnoreLookInput()end)
@@ -49,7 +49,7 @@ function api.poll()
  local r=hotkeys.down('CameraLook') and not blocked and c.State==4
  if r~=api.scoping then api.scoping=r;game(function()c:ServerSetIsScoping(r)end) end
  if r then
-  api.cursor=api.cursor or assert(package.loadlib(d..'foxhole-vehicle-v10-r3.dll','weapon_cursor'))
+  api.cursor=api.cursor or assert(package.loadlib(d..'foxhole-vehicle-v10-r4.dll','weapon_cursor'))
   local hit,x,y,z=api.cursor(e.pc:GetAddress(),v:GetAddress(),e.world:GetAddress())
   if hit==1 then
    local p=game(function()return v:K2_GetActorLocation()end);local rotation=game(function()return v:K2_GetActorRotation()end)

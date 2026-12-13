@@ -13,7 +13,7 @@ void* locationFunction=nullptr;int locationOffset=-1,locationTeleportOffset=-1;
 void* rotateFunction=nullptr;void* controlFunction=nullptr;int rotationOffset=-1,teleportOffset=-1,controlOffset=-1,controlRotationOffset=-1;
 void(*process)(void*,void*,void*)=nullptr;
 struct Rotation{float pitch,yaw,roll;};
-Rotation rotationOf(unsigned char* component){Rotation value{};((void*(*)(void*,void*))(uintptr_t(GetModuleHandleW(nullptr))+0x13648a0))(component+0x1c0,&value);return value;}
+Rotation rotationOf(unsigned char* component){Rotation value{};((void*(*)(void*,void*))(uintptr_t(GetModuleHandleW(nullptr))+0x1364970))(component+0x1c0,&value);return value;}
 // Relative raw deltas only: screen position and cursor recentering are irrelevant.
 HHOOK mouseHook=nullptr;std::atomic<long> rawX{0};std::atomic<int> rawEvents{0};DWORD inputThread=0;HWND inputWindow=nullptr;
 LRESULT CALLBACK mouseMessages(int code,WPARAM removed,LPARAM data){
@@ -190,7 +190,7 @@ void* cursorPosition=nullptr;void* cursorNormalize=nullptr;bool cursorResolved=f
 void feedCursor(){
  if(!cursorResolved){
   cursorResolved=true;auto exe=(uintptr_t)GetModuleHandleW(nullptr);
-  auto site=(unsigned char*)(exe+0xdb5d51);
+  auto site=(unsigned char*)(exe+0xdb5e21);
   if(site[0x27]==0xe8&&site[0x3d]==0xe8){
    cursorPosition=site+0x2c+*(int32_t*)(site+0x28);cursorNormalize=site+0x42+*(int32_t*)(site+0x3e);
   }
@@ -247,7 +247,7 @@ void tick(unsigned char* rig,float delta,int kind,void* function){
    value.yaw=heldYaw;alignas(16) unsigned char params[1024]{};memcpy(params+rotationOffset,&value,sizeof(value));params[teleportOffset]=1;process(rig,rotateFunction,params);}}resultYaw=rotationOf(rig).yaw;record(rig,delta);syncControl();}else if(rig==activeRig){dragging=false;releaseCursor();}
 }
 bool install(uintptr_t base){
- if(originalTick)return true;auto fn=(unsigned char*)(base+0xac53e0);
+ if(originalTick)return true;auto fn=(unsigned char*)(base+0xac5430);
  const unsigned char expected[]={0x40,0x53,0x48,0x83,0xec,0x30,0x0f,0x29,0x74,0x24,0x20,0x48,0x8b,0xd9};
  if(memcmp(fn,expected,14)){
   // Permit live replacement of our previous camera hook only.
@@ -272,7 +272,7 @@ bool install(uintptr_t base){
 bool aimTurnPatched=false;
 bool patchAimTurn(uintptr_t base){
  if(aimTurnPatched)return true;
- auto at=(unsigned char*)(base+0xac64e0);
+ auto at=(unsigned char*)(base+0xac6530);
  const unsigned char expected[]={0xf6,0x87,0x20,0x19,0,0,0x20,0x0f,0x84,0xdd,0x03,0,0};
  const unsigned char done[]={0xe9,0xde,0x03,0,0,0x90};
  if(!memcmp(at+7,done,6)){aimTurnPatched=true;return true;}
@@ -284,12 +284,12 @@ bool patchAimTurn(uintptr_t base){
 bool initialize(uintptr_t base){
  if(update)return true;
  const unsigned char start[]={0x40,0x55,0x53,0x41,0x54};
- if(memcmp((void*)(base+0xac5f20),start,5))return false;
+ if(memcmp((void*)(base+0xac5f70),start,5))return false;
  auto code=(unsigned char*)VirtualAlloc(nullptr,128,MEM_COMMIT|MEM_RESERVE,PAGE_READWRITE);if(!code)return false;
- memcpy(code,(void*)(base+0xac5f20),29);
- code[29]=0x48;code[30]=0xb8;int32_t disp=*(int32_t*)(base+0xac5f40);uint64_t cookie=*(uint64_t*)(base+0xac5f44+disp);memcpy(code+31,&cookie,8);
- memcpy(code+39,(void*)(base+0xac5f44),27);
- code[66]=0xff;code[67]=0x25;memset(code+68,0,4);auto target=base+0xac5f87;memcpy(code+72,&target,8);
+ memcpy(code,(void*)(base+0xac5f70),29);
+ code[29]=0x48;code[30]=0xb8;int32_t disp=*(int32_t*)(base+0xac5f90);uint64_t cookie=*(uint64_t*)(base+0xac5f94+disp);memcpy(code+31,&cookie,8);
+ memcpy(code+39,(void*)(base+0xac5f94),27);
+ code[66]=0xff;code[67]=0x25;memset(code+68,0,4);auto target=base+0xac5fd7;memcpy(code+72,&target,8);
  DWORD old;VirtualProtect(code,128,PAGE_EXECUTE_READ,&old);FlushInstructionCache(GetCurrentProcess(),code,128);update=code;return true;
 }
 }
@@ -312,7 +312,7 @@ extern "C" __declspec(dllexport) int native_camera_probe(void* L){
  bool occupiedProbe=mode==4&&pc&&pawn&&*(void**)(pawn+0xa00)==*(void**)(pc+0x248);
  if(!explorerBuildSupported(base)||!w||!pc||!pawn||*(void**)(w+0x38)||pc[0xf0]!=3||pawn[0xf0]!=3||(!onFoot&&!occupiedProbe&&!occupiedAircraft)){b.push(b.data,-1);return 1;}
  int rigOffset=b.at(pawn,L"CameraRigComponent");auto rig=rigOffset>=0?*(unsigned char**)(pawn+rigOffset):nullptr;int off=b.at(pawn,L"TopDownCameraComponent");auto camera=mode==9?vehicleCamera:(off>=0?*(unsigned char**)(pawn+off):nullptr);
- if(!rig||!camera||(*(uintptr_t**)rig)[0x320/8]!=base+0xac53e0||((void*(*)(void*))(base+0x23006a0))(pawn)!=w||!initialize(base)){b.push(b.data,-2);b.push(b.data,rigOffset);b.push(b.data,rig?(*(uintptr_t**)rig)[0x320/8]-base:0);b.push(b.data,off);return 4;}
+ if(!rig||!camera||(*(uintptr_t**)rig)[0x320/8]!=base+0xac5430||((void*(*)(void*))(base+0x2300740))(pawn)!=w||!initialize(base)){b.push(b.data,-2);b.push(b.data,rigOffset);b.push(b.data,rig?(*(uintptr_t**)rig)[0x320/8]-base:0);b.push(b.data,off);return 4;}
  float before=*(float*)(camera+0x1d8);
  if(mode==2||mode==9){
  auto ue=GetModuleHandleW(L"UE4SS.dll");auto find=(void*(*)(void*,const wchar_t*))GetProcAddress(ue,"?GetFunctionByNameInChain@UObject@Unreal@RC@@QEAAPEAVUFunction@23@PEB_W@Z");

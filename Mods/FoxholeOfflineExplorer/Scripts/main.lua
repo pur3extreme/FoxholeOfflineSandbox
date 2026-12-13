@@ -7,6 +7,7 @@ end
 local source = debug.getinfo(1, 'S').source:sub(2)
 local directory = source:match('^(.*[/\\])')
 local runtime=dofile(directory .. 'game-thread-runtime.lua')(log)
+dofile(directory..'diagnostic-queue.lua')(directory,log)
 local hotkeys=dofile(directory..'hotkeys.lua');hotkeys.initialize(log)
 dofile(directory..'aircraft-landing-gear.lua').install()
 dofile(directory..'bunker-ai.lua').install(log)

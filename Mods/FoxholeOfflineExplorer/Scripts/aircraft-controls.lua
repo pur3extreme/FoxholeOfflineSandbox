@@ -6,7 +6,7 @@ local function valid(object)
 end
 
 local function engineAudio(world,pc,actor,log)
- local update=package.loadlib(directory..'foxhole-aircraft-engine-audio-v3-r3.dll','aircraft_engine_audio')
+ local update=package.loadlib(directory..'foxhole-aircraft-engine-audio-v3-r4.dll','aircraft_engine_audio')
  local worldAddress,pcAddress,aircraftAddress=world:GetAddress(),pc:GetAddress(),actor:GetAddress()
  if not update or update(worldAddress,pcAddress,aircraftAddress,1)~=1 then
   if log then log('Aircraft native engine audio unavailable') end
@@ -55,12 +55,12 @@ function api.prepare(world,pc,actor,log)
  if not actor:IsA('/Script/War.AirVehicle') then return end
  local pilotPawn=pc.Pawn
  if not valid(pilotPawn) or pilotPawn:GetAddress()~=actor:GetAddress() then return end
- local fn=assert(package.loadlib(directory..'foxhole-aircraft-control-v10-r3.dll','aircraft_throttle'))
+ local fn=assert(package.loadlib(directory..'foxhole-aircraft-control-v10-r4.dll','aircraft_throttle'))
  local status=fn(world:GetAddress(),pc:GetAddress(),actor:GetAddress(),0)
  assert(status==1,'Aircraft throttle initialization rejected: '..tostring(status))
- local mouse=assert(package.loadlib(directory..'foxhole-aircraft-mouse-v1-r3.dll','aircraft_mouse_prepare'))
+ local mouse=assert(package.loadlib(directory..'foxhole-aircraft-mouse-v1-r4.dll','aircraft_mouse_prepare'))
  assert(mouse(world:GetAddress(),pc:GetAddress(),actor:GetAddress())==1,'Aircraft native mouse steering initialization rejected')
- local cameraInput=assert(package.loadlib(directory..'foxhole-aircraft-camera-input-v2-r3.dll','aircraft_camera_input_prepare'))
+ local cameraInput=assert(package.loadlib(directory..'foxhole-aircraft-camera-input-v2-r4.dll','aircraft_camera_input_prepare'))
  assert(cameraInput(world:GetAddress(),pc:GetAddress(),actor:GetAddress())==1,'Aircraft native camera input initialization rejected')
  if actor.bHasRetractableLandingGear then
   actor.bCruiseMode=actor.LandingGearState==0

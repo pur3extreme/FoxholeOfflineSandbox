@@ -12,10 +12,10 @@ _G.FoxholeInteractCache=cache
 -- volume covers the water pump next to it), so structures and vehicles must be hit on 0-7.
 local visibleChannels=8
 return function()
-    local trace=assert(package.loadlib(directory..'foxhole-vehicle-v21-r3.dll','explorer_cursor_hits'))
-    local key=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','blueprint_key'))
-    local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
-    local bounds=assert(package.loadlib(directory..'foxhole-vehicle-v20-r3.dll','explorer_collision_bounds'))
+    local trace=assert(package.loadlib(directory..'foxhole-vehicle-v21-r4.dll','explorer_cursor_hits'))
+    local key=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','blueprint_key'))
+    local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
+    local bounds=assert(package.loadlib(directory..'foxhole-vehicle-v20-r4.dll','explorer_collision_bounds'))
     local lastP=-10
     local function rebuild(now)
         cache.time=now;cache.rows={};cache.vehicles={}

@@ -12,7 +12,7 @@ static void railFlying(void* component,float dt,int iterations){
   if(axis)++s.moving;
   auto a=(float*)(s.movement+0x230);a[0]=(float)axis;a[1]=0;a[2]=0;
  }
- ((void(*)(void*,float,int))((uintptr_t)GetModuleHandleW(nullptr)+0xae07d0))(component,dt,iterations);
+ ((void(*)(void*,float,int))((uintptr_t)GetModuleHandleW(nullptr)+0xae0820))(component,dt,iterations);
 }
 extern "C" __declspec(dllexport) int rail_motion(void* L){
  ILua b(L);if(!b.ctor)return 0;auto world=(unsigned char*)b.integer(b.data,1);auto pc=(unsigned char*)b.integer(b.data,1);auto actor=(unsigned char*)b.integer(b.data,1);auto m=(unsigned char*)b.integer(b.data,1);auto c=(unsigned char*)b.integer(b.data,1);bool enabled=b.integer(b.data,1)==1;auto anim=(unsigned char*)b.integer(b.data,1);auto base=(uintptr_t)GetModuleHandleW(nullptr);
@@ -20,10 +20,10 @@ extern "C" __declspec(dllexport) int rail_motion(void* L){
  auto it=motions.find(m);if(it==motions.end()){
   auto vt=*(uintptr_t**)m;auto prior=(uintptr_t)GetModuleHandleW(L"foxhole-sky-hauler-motion-v3.dll");bool oldHook=false;
   if(prior){auto nt=(IMAGE_NT_HEADERS64*)(prior+((IMAGE_DOS_HEADER*)prior)->e_lfanew);oldHook=vt[0x830/8]>=prior&&vt[0x830/8]<prior+nt->OptionalHeader.SizeOfImage;}
-  if(vt[0x830/8]!=base+0xae07d0&&!oldHook){b.push(b.data,-2);return 1;}
-  auto copy=(uintptr_t*)VirtualAlloc(nullptr,0xc00,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);if(!copy){b.push(b.data,-3);return 1;}memcpy(copy,vt,0xc00);copy[0x710/8]=base+0xae2b20;copy[0x830/8]=(uintptr_t)railFlying;motions[m]={world,pc,actor,m,c,vt};DWORD old;VirtualProtect(copy,0xc00,PAGE_READONLY,&old);InterlockedExchangePointer((PVOID volatile*)m,copy);it=motions.find(m);
+  if(vt[0x830/8]!=base+0xae0820&&!oldHook){b.push(b.data,-2);return 1;}
+  auto copy=(uintptr_t*)VirtualAlloc(nullptr,0xc00,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);if(!copy){b.push(b.data,-3);return 1;}memcpy(copy,vt,0xc00);copy[0x710/8]=base+0xae2b70;copy[0x830/8]=(uintptr_t)railFlying;motions[m]={world,pc,actor,m,c,vt};DWORD old;VirtualProtect(copy,0xc00,PAGE_READONLY,&old);InterlockedExchangePointer((PVOID volatile*)m,copy);it=motions.find(m);
  }
  it->second.enabled=enabled;
- if(anim&&(*(uintptr_t**)anim)[0x2a0/8]==base+0xd5e300)((void(*)(void*,void*))(base+0x15c4190))(anim+0x288,c);
+ if(anim&&(*(uintptr_t**)anim)[0x2a0/8]==base+0xd5e350)((void(*)(void*,void*))(base+0x15c4260))(anim+0x288,c);
  b.push(b.data,1);b.push(b.data,it->second.ticks);b.push(b.data,it->second.moving);return 3;
 }

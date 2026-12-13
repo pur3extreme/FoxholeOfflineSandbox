@@ -3,10 +3,10 @@ local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local hotkeys=dofile(directory..'hotkeys.lua')
 local api=_G.FoxholeVehiclePreview or {};_G.FoxholeVehiclePreview=api
 local game=dofile(directory..'game-thread-context.lua')().call
-local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r3.dll','explorer_key_down'))
-local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
-local ground=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
-local clock=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','clock_ms'))
+local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r4.dll','explorer_key_down'))
+local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
+local ground=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
+local clock=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','clock_ms'))
 local boatPlacement=dofile(directory..'boat-placement.lua')
 local function valid(o)return o and o:IsValid()end
 local function key(k)return down(k)==1 end

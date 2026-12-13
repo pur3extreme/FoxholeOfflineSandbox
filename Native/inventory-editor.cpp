@@ -25,7 +25,7 @@ extern "C" __declspec(dllexport) int inventory_activate(void* L){
  if(!world||!pc||!explorerBuildSupported(base)||pc[0xf0]!=3||*(void**)(world+0x38)){b.push(b.data,0);return 1;}
  if(!original){
   // Stockpile retrieval virtual. Its first whole instructions span 15 bytes.
-  auto site=(unsigned char*)(base+0xcab740);
+  auto site=(unsigned char*)(base+0xcab790);
   const unsigned char expectedCurrent[15]={0x48,0x89,0x5c,0x24,0x08,0x48,0x89,0x74,0x24,0x10,0x48,0x89,0x7c,0x24,0x18};
   const size_t n=(sizeof(expectedCurrent));const unsigned char* expected=expectedCurrent;
   if(memcmp(site,expected,n)){b.push(b.data,-1);return 1;}
@@ -45,8 +45,8 @@ extern "C" __declspec(dllexport) int inventory_open(void* L){
  // Hammer mode toggle reads bCanBuild (+0x950 from the +0xb0 interface) and the
  // upgrade-mode byte (+0x96c).
  const unsigned char modeCurrent[]={0x80,0xb9,0x60,0x09,0x00,0x00,0x00,0x74,0x10,0x80,0xb9,0x7c,0x09,0x00,0x00,0x00};
- if(hammer&&hammer[0xa2c]&&memcmp((void*)(base+0xa6bdf0),modeCurrent,sizeof(modeCurrent))==0)((bool(*)(void*))(base+0xa6bdf0))(hammer+0xb0);
- ((void(*)(void*,void*,unsigned char,int))(base+0xb6b9c0))(pc,actor,3,screen);b.push(b.data,*(int*)(pc+0xf90)==screen?1:0);return 1;
+ if(hammer&&hammer[0xa2c]&&memcmp((void*)(base+0xa6be40),modeCurrent,sizeof(modeCurrent))==0)((bool(*)(void*))(base+0xa6be40))(hammer+0xb0);
+ ((void(*)(void*,void*,unsigned char,int))(base+0xb6ba10))(pc,actor,3,screen);b.push(b.data,*(int*)(pc+0xf90)==screen?1:0);return 1;
 }
 extern "C" __declspec(dllexport) int stockpile_set(void* L){
  ILua b(L);if(!b.ctor)return 0;auto world=(unsigned char*)b.integer(b.data,1);auto pc=(unsigned char*)b.integer(b.data,1);auto component=(unsigned char*)b.integer(b.data,1);auto entry=(void*)b.integer(b.data,1);

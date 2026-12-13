@@ -73,8 +73,8 @@ local function describe(err)
 end
 return function(log)
     if state.installed then return state end
-    local selectTarget=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','select_upgrade_target'))
-    local clock=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','clock_ms'))
+    local selectTarget=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','select_upgrade_target'))
+    local clock=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','clock_ms'))
     local native=dofile(directory..'native-controls.lua')()
     local saves=dofile(directory..'building-saves.lua'); saves.install(log)
     local screen

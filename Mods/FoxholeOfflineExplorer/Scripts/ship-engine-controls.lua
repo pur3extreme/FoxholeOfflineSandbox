@@ -13,7 +13,7 @@ function api.toggle(side)
  local map=_G.FoxholeMapTeleport
  if map and map.isOpen and map.isOpen(e.pc) then return end
  if not api.native then
-  api.native=assert(package.loadlib(directory..'foxhole-ship-engine-controls-v1-r3.dll','toggle_ship_engine'))
+  api.native=assert(package.loadlib(directory..'foxhole-ship-engine-controls-v1-r4.dll','toggle_ship_engine'))
  end
  local state=api.native(e.world:GetAddress(),e.pc:GetAddress(),e.vehicle:GetAddress(),side)
  if state~=0 and state~=1 then return end

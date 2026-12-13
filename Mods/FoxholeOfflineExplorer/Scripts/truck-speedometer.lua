@@ -141,8 +141,8 @@ end
 
 local function build(pc,vehicle,top)
  local g={vehicle=vehicle}
- g.setFont=assert(package.loadlib(directory..'foxhole-vehicle-v52-r3.dll','explorer_ui_text_font'))
- g.setColor=assert(package.loadlib(directory..'foxhole-vehicle-v52-r3.dll','explorer_ui_text_color'))
+ g.setFont=assert(package.loadlib(directory..'foxhole-vehicle-v52-r4.dll','explorer_ui_text_font'))
+ g.setColor=assert(package.loadlib(directory..'foxhole-vehicle-v52-r4.dll','explorer_ui_text_color'))
  g.font=LoadAsset('/Game/Fonts/Renner_FontFamily.Renner_FontFamily')
  assert(valid(g.font),'Speed gauge font unavailable')
  g.fontInfo=StaticFindObject('/Script/SlateCore.SlateFontInfo')

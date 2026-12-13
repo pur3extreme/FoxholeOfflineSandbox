@@ -45,7 +45,7 @@ return function(world,pc,cdo,code,position,angles,blueprint,log,shape)
         local cls=cdo.BuildSiteClass
         if not valid(cls) then cls=StaticFindObject('/Script/War.StructureBuildSite') end
         assert(valid(cls),'Native build site class unavailable')
-        local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','spawn_deferred'))
+        local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','spawn_deferred'))
         local address=defer(world:GetAddress(),cls:GetAddress(),x,y,z,rp,ry,rr,pc:GetAddress())
         assert(address~=0,'Deferred blueprint spawn failed')
         local site
@@ -55,9 +55,9 @@ return function(world,pc,cdo,code,position,angles,blueprint,log,shape)
         site.TeamId=((_G.FoxholeBunkerAI or {}).active and _G.FoxholeBunkerAI.buildTeam(pc) or pc.Pawn.TeamId)
         if shape then dofile(directory..'connector-shape.lua').apply(site,shape) end
         site.RemainingExpiryTime=3600
-        local initialize=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','initialize_blueprint'))
+        local initialize=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','initialize_blueprint'))
         assert(initialize(site:GetAddress(),cdo:GetAddress())==1,'Native blueprint default initialization unavailable')
-        local finish=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','finish_connector'))
+        local finish=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','finish_connector'))
         assert(finish(site:GetAddress(),x,y,z,rp,ry,rr)==1,'Native blueprint finish unavailable')
         site.RemainingExpiryTime=3600
         log('Placed local blueprint: '..site:GetFullName())
@@ -86,7 +86,7 @@ return function(world,pc,cdo,code,position,angles,blueprint,log,shape)
         -- Construction/BeginPlay must see the endpoint configuration, rather than
         -- generating the default-length spline and trying to edit meshes afterward.
         local shapes=dofile(directory..'connector-shape.lua')
-        local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','spawn_deferred'))
+        local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','spawn_deferred'))
         -- Visual terrain-cull covers are generated during construction only if
         -- their template does not read as NoCollision (see connector-shape.lua).
         shapes.withVisualCovers(function()
@@ -103,7 +103,7 @@ return function(world,pc,cdo,code,position,angles,blueprint,log,shape)
                 stage='assign connector faction'
                 actor.TeamId=((_G.FoxholeBunkerAI or {}).active and _G.FoxholeBunkerAI.buildTeam(pc) or pc.Pawn.TeamId)
                 stage='finish connector construction'
-                local finish=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','finish_connector'))
+                local finish=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','finish_connector'))
                 assert(finish(actor:GetAddress(),x,y,z,rp,ry,rr)==1,'Native connector finish unavailable')
             end,function(err) return stage..': '..tostring(err)..'\n'..debug.traceback() end)
             if not ok then actor:K2_DestroyActor(); error(err,0) end
@@ -115,14 +115,14 @@ return function(world,pc,cdo,code,position,angles,blueprint,log,shape)
         if ok and valid(spawned) then actor=spawned else
             -- Same native deferred spawn + FinishSpawning route as vehicles and connectors.
             log('UE4SS SpawnActor unavailable for '..code:ToString()..' ('..(ok and 'no actor' or describeError(spawned))..'); using native deferred spawn')
-            local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','spawn_deferred'))
+            local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','spawn_deferred'))
             local address=defer(world:GetAddress(),cdo:GetClass():GetAddress(),x,y,z,rp,ry,rr,pc:GetAddress())
             assert(address and address~=0,'Deferred structure spawn failed')
             for _,o in ipairs(FindAllOf('BuildableStructure') or {}) do
                 if o:GetAddress()==address then actor=o; break end
             end
             assert(valid(actor),'Deferred structure wrapper unavailable')
-            local finish=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','finish_connector'))
+            local finish=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','finish_connector'))
             assert(finish(actor:GetAddress(),x,y,z,rp,ry,rr)==1,'Native structure finish unavailable')
         end
     end
@@ -131,7 +131,7 @@ return function(world,pc,cdo,code,position,angles,blueprint,log,shape)
     local visualsOk,visualsErr=pcall(function() dofile(directory..'structure-visuals.lua')(actor,pc) end)
     if not visualsOk then log('Structure visuals setup failed: '..describeError(visualsErr)) end
     if shape then
-        local rebuild=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','rebuild_connector'))
+        local rebuild=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','rebuild_connector'))
         local generated=false
         for _,component in ipairs(FindAllOf('SplineConnectorComponent') or {}) do
             local owner=component:GetOwner()

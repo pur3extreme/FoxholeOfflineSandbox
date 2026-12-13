@@ -14,7 +14,7 @@ function api.fillFuel(actor)
  local previous={RemainingFuel=fuel.RemainingFuel,FuelCapacity=fuel.FuelCapacity,
   FuelItemCodeName=fuel.FuelItemCodeName,bCanSiphon=fuel.bCanSiphon,
   bCanRefuelFromTanker=fuel.bCanRefuelFromTanker}
- if not api.fuelNative then api.fuelNative=assert(package.loadlib(directory..'foxhole-vehicle-v3-r3.dll','vehicle_fuel')) end
+ if not api.fuelNative then api.fuelNative=assert(package.loadlib(directory..'foxhole-vehicle-v3-r4.dll','vehicle_fuel')) end
  local status=api.fuelNative(actor:GetAddress(),fuel:GetStructAddress(),1)
  assert(status==1,'Native fuel initialization rejected: '..tostring(status))
  actor:OnRep_FuelTank(previous)
@@ -41,8 +41,8 @@ function api.refreshPlace()
  api.place=api.singleInsertPress(function()
   local world,pc=api.context()
   assert(not (_G.FoxholeBuildingSaves or {}).busy,'Wait for save/load to finish')
-  local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
-  local trace=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
+  local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
+  local trace=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
   local hit,x,y,z,dx,dy,dz=ray(pc:GetAddress())
   assert(hit==1 and math.abs(dz)>0.0001,'Cursor does not point at terrain')
   local height=pc.Pawn:K2_GetActorLocation().Z

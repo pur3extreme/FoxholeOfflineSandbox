@@ -7,7 +7,7 @@
 extern "C" __declspec(dllexport) LRESULT CALLBACK explorer_recover_hook(int code,WPARAM value,LPARAM parameter){
  if(code>=0&&value==PM_REMOVE){auto message=(MSG*)parameter;
   if(message&&message->message==WM_APP+0x312&&message->wParam==0x464f58){
-   auto game=(uintptr_t)GetModuleHandleW(nullptr);auto scheduler=GetModuleHandleW(L"foxhole-scheduler-v3-r3.dll");
+   auto game=(uintptr_t)GetModuleHandleW(nullptr);auto scheduler=GetModuleHandleW(L"foxhole-scheduler-v3-r4.dll");
    auto prepare=scheduler?(unsigned char*)GetProcAddress(scheduler,"explorer_runtime_prepare"):nullptr;
    if(explorerBuildSupported(game)&&prepare&&prepare[0x3c]==0x48&&prepare[0x3d]==0x89&&prepare[0x3e]==0x1d){
     auto state=*(void**)(prepare+0x43+*(int32_t*)(prepare+0x3f));

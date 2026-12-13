@@ -33,7 +33,7 @@ function api.rangeLimit(component,world)
  local m=api.manager(world)
  if not m or not m.bIsNight then return end
  if api.radiusManager~=m:GetAddress()or api.radiusAngle~=m.SunAngle then
-  api.radiusNative=api.radiusNative or assert(package.loadlib(d..'foxhole-day-night-v3-r3.dll','visibility_radius'))
+  api.radiusNative=api.radiusNative or assert(package.loadlib(d..'foxhole-day-night-v3-r4.dll','visibility_radius'))
   local status,radius=api.radiusNative(m:GetAddress())
   assert(status==1,'Native nighttime visibility radius unavailable')
   api.radiusManager=m:GetAddress();api.radiusAngle=m.SunAngle;api.radius=radius

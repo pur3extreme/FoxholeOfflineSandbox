@@ -7,7 +7,7 @@ void* volatile pending=nullptr;uint64_t code=0;
 bool scoped(){__try{return world&&pc&&pc[0xf0]==3&&*(int*)(pc+0xc)==index&&!*(void**)(world+0x38);}__except(EXCEPTION_EXECUTE_HANDLER){return false;}}
 void* click(void* ui,void* result,uint64_t item,unsigned char action,bool extra){
  auto base=(uintptr_t)GetModuleHandleW(nullptr);
- if(scoped()&&stockpile&&((void*(*)(void*))(base+0x15c6940))((unsigned char*)ui+0x408)==stockpile){
+ if(scoped()&&stockpile&&((void*(*)(void*))(base+0x15c6a10))((unsigned char*)ui+0x408)==stockpile){
   code=item;InterlockedExchangePointer(&pending,stockpile);return ((void*(*)(void*))(base+0x84f830))(result);
  }
  return original(ui,result,item,action,extra);

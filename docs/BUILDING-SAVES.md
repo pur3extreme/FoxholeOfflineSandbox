@@ -14,6 +14,6 @@ Before replacement, the current layout is written to `building-recovery.json`. F
 
 Stockpile resource amounts, building modifications, and connector endpoint/curve configuration remain preserved. Vehicle creation uses the same native initialization as normal sandbox spawning, including aircraft part meshes, fuel state and default ammunition. Saves do not serialize occupants, velocity, active flight/deployment state, exact vehicle/player inventory contents, production queues, or the whole Unreal world. Building cost totals continue to count structures rather than vehicle rows.
 
-Files contain data-only JSON, limited to 8 MiB and 10,000 objects. The file bridge commits atomically through a temporary file. `Native/Build-R3.cmd` rebuilds the dialog bridge with the other native modules.
+Files contain data-only JSON, limited to 8 MiB and 10,000 objects. The file bridge commits atomically through a temporary file. `Native/Build-R4.cmd` rebuilds the dialog bridge with the other native modules.
 
 Validation includes mixed creation order, deletion, malformed data and class/fuel validation, backward compatibility, cancellation, append isolation, replacement rollback, and Planner round trips. Live tests captured/exported two tracks plus eight vehicles, restored and removed an armored-car copy, and restored an isolated track plus three train cars with both native couplings before removing the test copies. The original scene stayed open.

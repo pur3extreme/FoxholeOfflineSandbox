@@ -19,7 +19,7 @@ extern "C" __declspec(dllexport)int visibility_radius(void*L){
  if(low<0||high<0||offset<0){b.push(b.data,0);return 1;}auto curve=*(void**)(m+offset);auto f=curve?find(curve,L"GetFloatValue"):nullptr;
  int input=f?b.at(f,L"InTime"):-1,result=f?b.at(f,L"ReturnValue"):-1;
  if(input<0||result<0){b.push(b.data,0);return 1;}
- float height=((float(*)(void*))(base+0xa2e700))(m);alignas(16)unsigned char params[128]{};memcpy(params+input,&height,4);process(curve,f,params);
+ float height=((float(*)(void*))(base+0xa2e750))(m);alignas(16)unsigned char params[128]{};memcpy(params+input,&height,4);process(curve,f,params);
  float scale=std::clamp(*(float*)(params+result),0.f,1.f);float min=*(float*)(m+low),max=*(float*)(m+high);float radius=max+(min-max)*scale;
  if(!std::isfinite(radius)||radius<=0){b.push(b.data,0);return 1;}b.push(b.data,1);push(b.data,radius);push(b.data,height);return 3;
 }

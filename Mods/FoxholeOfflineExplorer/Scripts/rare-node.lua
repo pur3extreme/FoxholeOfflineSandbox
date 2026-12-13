@@ -126,8 +126,8 @@ end
 
 local ray,ground
 local function cursorGround(world,pc)
- ray=ray or assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
- ground=ground or assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
+ ray=ray or assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
+ ground=ground or assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
  local hit,x,y,z,dx,dy,dz=ray(pc:GetAddress())
  assert(hit==1 and dz<-0.0001,'Cursor does not point at the ground')
  local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')

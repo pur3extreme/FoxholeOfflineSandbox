@@ -28,7 +28,7 @@ for k,v in pairs(defaults) do if api.config[k]==nil then api.config[k]=v end end
 
 local ground
 local function groundAt(world,x,y)
- if not ground then ground=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height')) end
+ if not ground then ground=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height')) end
  local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')
  local hit,height=ground(system:GetAddress(),world:GetAddress(),x,y)
  if hit==1 then return height end

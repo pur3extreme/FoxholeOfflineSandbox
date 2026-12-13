@@ -13,9 +13,9 @@ function api.prepare(world,pc,actor,log)
     local current=context(pc)
     assert(valid(current) and valid(world) and current:GetAddress()==world:GetAddress(),'Modification upgrades require standalone authority')
     assert(valid(actor) and actor:IsA('/Script/War.BuildableStructure'),'Invalid modification target')
-    local eligibility=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','prepare_upgrade_eligibility'))
+    local eligibility=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','prepare_upgrade_eligibility'))
     assert(valid(pc.Pawn) and eligibility(world:GetAddress(),pc:GetAddress(),pc.Pawn:GetAddress())==1,'Standalone upgrade eligibility unavailable')
-    local clear=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','prepare_modifications'))
+    local clear=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','prepare_modifications'))
     local count=clear(actor:GetAddress())
     assert(type(count)=='number','Native modification costs unavailable')
     -- The native request check (exe 0xa49ce0 -> 0xa6ca60) fails with HUD code 30
@@ -36,7 +36,7 @@ function api.prepare(world,pc,actor,log)
         api.costHook=true
     end
     if not api.installed then
-        local apply=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','apply_modification'))
+        local apply=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','apply_modification'))
         RegisterHook('/Script/War.SimCharacter:ServerModifyStructure',function(ctx,activity,slotArg,typeArg,maskArg)
             local character=ctx:get();local key=character:GetAddress()
             local stack=api.frames[key] or {};api.frames[key]=stack

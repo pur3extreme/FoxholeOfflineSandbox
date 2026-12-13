@@ -1,6 +1,6 @@
 -- The real pawn camera, updated by the native rig tick in standalone mode.
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
-local native=assert(package.loadlib(directory..'foxhole-player-camera-v42-r3.dll','native_camera_probe'))
+local native=assert(package.loadlib(directory..'foxhole-player-camera-v42-r4.dll','native_camera_probe'))
 local game=dofile(directory..'game-thread-context.lua')().call
 local api={}
 function api.disable(world,pc)

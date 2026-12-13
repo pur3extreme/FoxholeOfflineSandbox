@@ -16,7 +16,7 @@ local function localWorld(world,pc,pawn)
 end
 local function spawn(world,pc,pawn,cls,point,angles,baseClass,configure)
  assert(valid(cls),'Native projectile/explosive class unavailable')
- local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','spawn_deferred'))
+ local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','spawn_deferred'))
  local address=defer(world:GetAddress(),cls:GetAddress(),point.X,point.Y,point.Z,angles.Pitch,angles.Yaw,angles.Roll,pawn:GetAddress())
  assert(address~=0,'Native weapon actor spawn failed')
  local actor
@@ -25,7 +25,7 @@ local function spawn(world,pc,pawn,cls,point,angles,baseClass,configure)
  local ok,err=pcall(function()
   actor.Instigator=pawn
   if configure then configure(actor) end
-  local finish=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','finish_connector'))
+  local finish=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','finish_connector'))
   assert(finish(address,point.X,point.Y,point.Z,angles.Pitch,angles.Yaw,angles.Roll)==1,'Weapon actor construction failed')
   actor:SetActorScale3D({X=1,Y=1,Z=1});actor:SetActorHiddenInGame(false)
  end)
@@ -54,7 +54,7 @@ local function explode(entry,point,normal)
  end
  api.ammoTable=table
  if valid(table) then
-  local damage=assert(package.loadlib(directory..'foxhole-vehicle-v10-r3.dll','weapon_impact'))
+  local damage=assert(package.loadlib(directory..'foxhole-vehicle-v10-r4.dll','weapon_impact'))
   -- The game already applied the direct hit (with its armour roll) to whatever
   -- the projectile struck; the blast must not damage that target a second time.
   local struck=entry.struck
@@ -231,16 +231,16 @@ function api.dropVehicleBomb(e,mount)
 end
 function api.launch(world,pc,pawn,component,number,log)
  if not localWorld(world,pc,pawn) then return false end
- local cursor=assert(package.loadlib(directory..'foxhole-vehicle-v10-r3.dll','weapon_cursor'))
+ local cursor=assert(package.loadlib(directory..'foxhole-vehicle-v10-r4.dll','weapon_cursor'))
  local origin=pawn:K2_GetActorLocation()
  local hit,x,y,z=cursor(pc:GetAddress(),pawn:GetAddress(),world:GetAddress())
  if number==6 then
   local forward=pawn:GetActorForwardVector();x,y,z=origin.X+forward.X*200,origin.Y+forward.Y*200,origin.Z;hit=1
  elseif hit~=1 then
-  local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','cursor_ray'))
+  local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
   local ok,rx,ry,rz,dx,dy,dz=ray(pc:GetAddress())
   if ok~=1 or math.abs(dz)<0.0001 then return false end
-  local ground=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
+  local ground=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
   local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary');local height=origin.Z-90
   for i=1,4 do
    local t=(height-rz)/dz;if t<0 or t>100000 then return false end
@@ -258,7 +258,7 @@ function api.launch(world,pc,pawn,component,number,log)
   -- Deploy at the native item's ground offset, after its deployment action.
   local offset=component.GroundItemOffset
   local point={X=origin.X+ux*offset.X-uy*offset.Y,Y=origin.Y+uy*offset.X+ux*offset.Y,Z=origin.Z-90+offset.Z}
-  local ground=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','ground_height'))
+  local ground=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
   local found,height=ground(StaticFindObject('/Script/Engine.Default__KismetSystemLibrary'):GetAddress(),world:GetAddress(),point.X,point.Y)
   if found~=1 then return false end;point.Z=height+5
   local actor=spawn(world,pc,pawn,component.ExplosiveClass,point,angles,'Explosive',function(a) a.TeamId=pawn.TeamId end)
@@ -289,7 +289,7 @@ function api.launch(world,pc,pawn,component,number,log)
   explosion=actor.ExplosionTemplate,rocket=rocket,point={X=point.X+ux*distance,Y=point.Y+uy*distance,Z=z},log=log}
  arm(entry,rocket and 5000 or 5000)
  if rocket then
-  local commit=assert(package.loadlib(directory..'foxhole-vehicle-v41-r3.dll','explorer_commit_hand_projectile'))
+  local commit=assert(package.loadlib(directory..'foxhole-vehicle-v41-r4.dll','explorer_commit_hand_projectile'))
   if commit(world:GetAddress(),pc:GetAddress(),component:GetAddress())~=1 then
    entry.done=true;api.actors[entry.address]=nil;actor:K2_DestroyActor();return false
   end

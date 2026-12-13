@@ -1,7 +1,7 @@
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local function valid(o) return o and o:IsValid() end
 local function address(o) return valid(o) and o:GetAddress() or 0 end
-local native=assert(package.loadlib(directory..'foxhole-vehicle-v42-r3.dll','explorer_hand_weapon_fx'))
+local native=assert(package.loadlib(directory..'foxhole-vehicle-v42-r4.dll','explorer_hand_weapon_fx'))
 return function(world,pc,pawn,component)
  local mesh=component.SkeletalMesh
  if not valid(mesh) or not mesh:IsA('/Script/Engine.SceneComponent') then mesh=pawn.EquippedItemMesh end

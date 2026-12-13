@@ -33,8 +33,8 @@ function api.applyTierPaint(actor,vet)
 end
 function api.spawn(world,pc,cls,point,rotation,log,vet)
  local game=dofile(directory..'game-thread-context.lua')().call
- local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r3.dll','spawn_deferred'))
- local finish=assert(package.loadlib(directory..'foxhole-world-v20-r3.dll','finish_connector'))
+ local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','spawn_deferred'))
+ local finish=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','finish_connector'))
  local address=defer(world:GetAddress(),cls:GetAddress(),point.X,point.Y,point.Z,rotation.Pitch,rotation.Yaw,rotation.Roll,0)
  assert(address and address~=0,'Vehicle deferred spawn failed')
  local actor

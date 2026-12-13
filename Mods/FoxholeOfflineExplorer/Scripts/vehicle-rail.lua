@@ -1,9 +1,9 @@
 -- Native rail arc-length sampling, bogie traversal and standalone rail physics.
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local api={}
-local native=assert(package.loadlib(directory..'foxhole-vehicle-rail-v4-r3.dll','rail_preview'))
-local restoreNative=assert(package.loadlib(directory..'foxhole-rail-state-v2-r3.dll','rail_restore_preview'))
-local bind=assert(package.loadlib(directory..'foxhole-vehicle-rail-v4-r3.dll','rail_bind'))
+local native=assert(package.loadlib(directory..'foxhole-vehicle-rail-v4-r4.dll','rail_preview'))
+local restoreNative=assert(package.loadlib(directory..'foxhole-rail-state-v2-r4.dll','rail_restore_preview'))
+local bind=assert(package.loadlib(directory..'foxhole-vehicle-rail-v4-r4.dll','rail_bind'))
 local game=dofile(directory..'game-thread-context.lua')().call
 local function valid(o)return o and o:IsValid()end
 function api.context(world,row)
