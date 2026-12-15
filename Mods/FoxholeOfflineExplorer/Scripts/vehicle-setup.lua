@@ -103,7 +103,7 @@ function api.prepare(world,pc,actor,log)
  if old and valid(old.actor) and valid(old.world) and old.world:GetAddress()==world:GetAddress() then return end
  local movement=actor:GetMovementComponent()
  if valid(movement) and movement:IsA('/Script/War.RWDVehicleMovementComponent') then
-  if not api.movement then api.movement=assert(package.loadlib(directory..'foxhole-vehicle-v10-r4.dll','vehicle_movement')) end
+  if not api.movement then api.movement=assert(package.loadlib(directory..'foxhole-vehicle-v10-r5.dll','vehicle_movement')) end
   local status,before,after=api.movement(actor:GetAddress(),movement:GetAddress(),1)
   assert(status==1,'Native vehicle movement initialization rejected: '..tostring(status))
   log('Native vehicle movement initialized: engine multiplier '..before..' -> '..after)
@@ -118,7 +118,7 @@ end
 function api.keepSurfaceCurrent(world,actor,pawn)
  local movement=valid(actor) and actor:GetMovementComponent()
  if not valid(movement) or not movement:IsA('/Script/War.RWDVehicleMovementComponent') then return end
- if not api.movement then api.movement=assert(package.loadlib(directory..'foxhole-vehicle-v10-r4.dll','vehicle_movement')) end
+ if not api.movement then api.movement=assert(package.loadlib(directory..'foxhole-vehicle-v10-r5.dll','vehicle_movement')) end
  local token={};api.surfaceToken=token
  local function refresh()
   if api.surfaceToken~=token or not valid(world) or valid(world.NetDriver) or not valid(actor) or not valid(pawn)

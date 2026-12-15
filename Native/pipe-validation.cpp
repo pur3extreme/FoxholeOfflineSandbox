@@ -12,8 +12,8 @@ struct Gate {
  unsigned char signature[12];
 };
 constexpr Gate gatesCurrent[]={
- {0xbff503,0xbff53d,0x1b,{0x83,0xf8,0x03,0x75,0x35,0x83,0xbb,0x48,0x0d,0,0,0}},
- {0xbebc6b,0xbebcb4,0x1f,{0x83,0xf8,0x03,0x75,0x44,0x83,0xbf,0x48,0x0d,0,0,0}},
+ {0xbff9a3,0xbff9dd,0x1b,{0x83,0xf8,0x03,0x75,0x35,0x83,0xbb,0x48,0x0d,0,0,0}},
+ {0xbec10b,0xbec154,0x1f,{0x83,0xf8,0x03,0x75,0x44,0x83,0xbf,0x48,0x0d,0,0,0}},
 };
 
 std::vector<unsigned char> makeStub(uintptr_t base,const Gate& gate) {
@@ -40,8 +40,8 @@ bool install(uintptr_t base) {
  if(installed)return true;
  const Gate* gates=gatesCurrent;
  // The enclosing check verifies the pipe class. Its point sampler has no other callers.
- const unsigned char pipeCheckCurrent[]={0xe8,0x60,0x55,0x62,0x00,0x49,0x8b,0x56,0x10};
- if(memcmp((void*)(base+0xbff42b),pipeCheckCurrent,sizeof(pipeCheckCurrent)))return false;
+ const unsigned char pipeCheckCurrent[]={0xe8,0x30,0x56,0x62,0x00,0x49,0x8b,0x56,0x10};
+ if(memcmp((void*)(base+0xbff8cb),pipeCheckCurrent,sizeof(pipeCheckCurrent)))return false;
  for(size_t i=0;i<2;i++)
   if(memcmp((void*)(base+gates[i].site),gates[i].signature,sizeof(gates[i].signature)))return false;
 
@@ -88,7 +88,7 @@ extern "C" __declspec(dllexport) int pipe_validation_enable(void* L) {
  auto pc=(char*)b.integer(b.data,1);
  auto base=(uintptr_t)GetModuleHandleW(nullptr);
  if(!explorerBuildSupported(base)||!world||!pc||*(void**)(world+0x38)||pc[0xf0]!=3
-    ||((void*(*)(void*))(base+0x2300740))(pc)!=world){b.push(b.data,-1);return 1;}
+    ||((void*(*)(void*))(base+0x2300bb0))(pc)!=world){b.push(b.data,-1);return 1;}
  standaloneWorld=world;
  b.push(b.data,install(base)?1:-2);
  return 1;

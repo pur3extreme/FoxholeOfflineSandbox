@@ -4,7 +4,7 @@ local function valid(o)return o and o:IsValid()end
 return function(api,context)
  dofile(d..'bunker-ai-animation.lua')(api)
  local function guns()
-  if not api.guns then api.guns={fire=assert(package.loadlib(d..'foxhole-bunker-ai-guns-v1-r4.dll','gun_fire')),damage=assert(package.loadlib(d..'foxhole-bunker-ai-guns-v1-r4.dll','damage_hit'))}end
+  if not api.guns then api.guns={fire=assert(package.loadlib(d..'foxhole-bunker-ai-guns-v1-r5.dll','gun_fire')),damage=assert(package.loadlib(d..'foxhole-bunker-ai-guns-v1-r5.dll','damage_hit'))}end
   return api.guns
  end
  function api.confirmedHit(world,pc,target,point,component)

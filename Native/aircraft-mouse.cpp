@@ -10,7 +10,7 @@ unsigned char *world=nullptr,*controller=nullptr,*aircraft=nullptr;
 void* installed=nullptr;
 bool install(uintptr_t base){
  if(installed)return true;
- auto entry=(unsigned char*)(base+0xd1495a);
+ auto entry=(unsigned char*)(base+0xd14dfa);
  // AirVehicle::Tick: autonomous-proxy guard immediately before the native
  // GetMousePosition/deprojection/trace that fills the flight steering vector.
  const unsigned char expected[]={0x80,0xbf,0xf0,0,0,0,2,0x0f,0x85,0x59,2,0,0,0x48,0x85,0xdb};
@@ -26,8 +26,8 @@ bool install(uintptr_t base){
  emit({0x48,0xb8});pointer(&world);emit({0x48,0x8b,0,0x48,0x83,0x78,0x38,0});branch(0x75,rejected);
  emit({0x48,0xb8});pointer(&controller);emit({0x48,0x8b,0,0x48,0x39,0xb8,0x48,2,0,0});branch(0x75,rejected);
  emit({0x48,0x39,0x87,0x58,2,0,0});branch(0x75,rejected);
- const size_t allow=code.size();emit({0x58,0x48,0x85,0xdb});absolute((void*)(base+0xd1496a));
- const size_t deny=code.size();emit({0x58});absolute((void*)(base+0xd14bc0));
+ const size_t allow=code.size();emit({0x58,0x48,0x85,0xdb});absolute((void*)(base+0xd14e0a));
+ const size_t deny=code.size();emit({0x58});absolute((void*)(base+0xd15060));
  for(auto offset:accepted)code[offset]=(unsigned char)(allow-offset-1);
  for(auto offset:rejected)code[offset]=(unsigned char)(deny-offset-1);
  auto memory=(unsigned char*)VirtualAlloc(nullptr,code.size(),MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);
@@ -46,7 +46,7 @@ extern "C" __declspec(dllexport) int aircraft_mouse_prepare(void* L){
  auto base=(uintptr_t)GetModuleHandleW(nullptr);auto nt=(IMAGE_NT_HEADERS64*)(base+((IMAGE_DOS_HEADER*)base)->e_lfanew);
  if(explorerBuildId()==ExplorerBuildUnknown||!w||!pc||!actor||
   *(void**)(w+0x38)||pc[0xf0]!=3||actor[0xf0]!=3||*(void**)(pc+0x248)!=actor||*(void**)(actor+0x258)!=pc||
-  ((void*(*)(void*))(base+0x2300740))(actor)!=w||(*(uintptr_t**)actor)[0x438/8]!=base+0xd13c10){lua.push(lua.data,-1);return 1;}
+  ((void*(*)(void*))(base+0x2300bb0))(actor)!=w||(*(uintptr_t**)actor)[0x438/8]!=base+0xd140b0){lua.push(lua.data,-1);return 1;}
  world=w;controller=pc;aircraft=actor;
  lua.push(lua.data,install(base)?1:-2);return 1;
 }

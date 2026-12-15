@@ -1,8 +1,8 @@
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local planner=dofile(directory..'zombie-path.lua')
-local groundNative=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
-local segment=assert(package.loadlib(directory..'foxhole-vehicle-v43-r4.dll','zombie_segment'))
-local dry=assert(package.loadlib(directory..'foxhole-vehicle-v47-r4.dll','zombie_dry_ground'))
+local groundNative=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','ground_height'))
+local segment=assert(package.loadlib(directory..'foxhole-vehicle-v43-r5.dll','zombie_segment'))
+local dry=assert(package.loadlib(directory..'foxhole-vehicle-v47-r5.dll','zombie_dry_ground'))
 local api={}
 function api.new(world,clock)
  local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')

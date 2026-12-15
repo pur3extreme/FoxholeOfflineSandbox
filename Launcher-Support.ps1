@@ -51,11 +51,11 @@ function Select-FoxholeFolder {
     }
 }
 function Get-FoxholeBuild([string]$Exe) {
-    # Steam build 27293478 (December 11 2026). The native modules carry verified
+    # Steam build 27386789 (December 15 2026). The native modules carry verified
     # addresses for exactly this executable (Native/explorer-build.h).
     # Label is $null for an executable the mod does not support.
     $supported = @{
-        'CC3478CDFAEBA54695B8DC67DA28EDC0FC297A420CA59401A1985384C4CFCD15' = 'Steam build 27293478'
+        '3188251178EEFDFB01FD38F1AD3F4196CFE16C5C65197ED4E840C8851CEF8B43' = 'Steam build 27386789'
     }
     $hash = (Get-FileHash -LiteralPath $Exe -Algorithm SHA256).Hash
     return [pscustomobject]@{ Hash = $hash; Label = $supported[$hash] }
@@ -63,7 +63,7 @@ function Get-FoxholeBuild([string]$Exe) {
 function Assert-SupportedFoxhole([string]$Exe) {
     $build = Get-FoxholeBuild $Exe
     if (-not $build.Label) {
-        throw "Foxhole version mismatch at '$Exe'. This sandbox supports only Steam build 27293478. Found SHA-256 $($build.Hash)."
+        throw "Foxhole version mismatch at '$Exe'. This sandbox supports only Steam build 27386789. Found SHA-256 $($build.Hash)."
     }
     Write-Host "Foxhole executable: $($build.Label)."
 }

@@ -5,10 +5,10 @@ return function(directory,log)
  _G.FoxholeDiagnosticQueue=api
  local root=directory..'diagnostic-queue/'
  local function write(path,text)local f=io.open(root..path,'w');if f then f:write(text);f:close()end end
- local tick=0
- LoopAsync(100,function()
-  tick=tick+1
-  if tick%10==1 then write('heartbeat.txt',api.session..'\n'..os.time()..'\n')end
+ -- Written once: closing a freshly written file can block the game thread for
+ -- hundreds of ms (antivirus scan on close), so there is no periodic heartbeat.
+ write('heartbeat.txt',api.session..'\n'..os.time()..'\n')
+ LoopAsync(250,function()
   local file=io.open(root..'request.txt','r');if not file then return false end
   local id=file:read('*a');file:close();os.remove(root..'request.txt')
   if not id:match('^[%x%-]+$')then log('Invalid diagnostic request identifier');return false end

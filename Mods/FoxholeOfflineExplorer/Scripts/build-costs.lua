@@ -22,8 +22,8 @@ local function refreshWorld(world)
     return true
 end
 local game=dofile(directory..'game-thread-context.lua')().call
-local nativeColor=assert(package.loadlib(directory..'foxhole-vehicle-v52-r4.dll','explorer_ui_text_color'))
-local nativeFont=assert(package.loadlib(directory..'foxhole-vehicle-v52-r4.dll','explorer_ui_text_font'))
+local nativeColor=assert(package.loadlib(directory..'foxhole-vehicle-v52-r5.dll','explorer_ui_text_color'))
+local nativeFont=assert(package.loadlib(directory..'foxhole-vehicle-v52-r5.dll','explorer_ui_text_font'))
 -- Item codenames are historical and often unrelated to their displayed names.
 -- Names checked against https://foxhole.wiki.gg/wiki/Codenames.
 local upgrades=dofile(directory..'upgrade-costs.lua')

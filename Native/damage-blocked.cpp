@@ -1,9 +1,9 @@
 // Damage-off hint: counts vehicle hits that the native damage receiver drops
 // because the game instance has no ServerSettings (the sandbox's "damage off").
-// The receiver (rva 0xd9e080, vtable slot 0x10 of the SimVehicle damage
+// The receiver (rva 0xd9e520, vtable slot 0x10 of the SimVehicle damage
 // interface at vehicle+0x8f8) runs its health, damage-type, ShouldTakeDamage and
 // friendly-fire gates, then reads World->GameInstance->ServerSettings through
-// rva 0x1160c00 and leaves with 0 damage at 0xd9e17b "je 0xd9ed99" when it is
+// rva 0x11610a0 and leaves with 0 damage at 0xd9e61b "je 0xd9f239" when it is
 // null. That branch is pointed at a small stub near the executable which adds
 // one to a counter and continues to the original target, so behaviour is
 // unchanged; Lua polls the counter and shows "Damage is off - H to toggle".
@@ -11,8 +11,8 @@
 #include "inventory-lua.h"
 #include "explorer-build.h"
 #include <cstring>
-#define kBranch ((uintptr_t)0xd9e17b)
-#define kTarget ((uintptr_t)0xd9ed99)
+#define kBranch ((uintptr_t)0xd9e61b)
+#define kTarget ((uintptr_t)0xd9f239)
 static const unsigned char kOriginal[6]={0x0f,0x84,0x18,0x0c,0x00,0x00};
 static unsigned char*stub=nullptr;
 static volatile LONG*counter=nullptr;

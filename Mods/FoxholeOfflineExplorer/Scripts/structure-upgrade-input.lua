@@ -4,8 +4,8 @@ local function valid(o) return o and o:IsValid() end
 return function(state,context,log)
     local native=dofile(directory..'native-controls.lua')()
     local saves=dofile(directory..'building-saves.lua')
-    local selectTarget=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','select_upgrade_target'))
-    local releaseAim=assert(package.loadlib(directory..'foxhole-vehicle-v27-r4.dll','explorer_release_aim'))
+    local selectTarget=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','select_upgrade_target'))
+    local releaseAim=assert(package.loadlib(directory..'foxhole-vehicle-v27-r5.dll','explorer_release_aim'))
     local screen
     StaticFindObject('/Script/War.ESimScreen'):ForEachName(function(name,value)
         if name:ToString()=='ESimScreen::StructureUpgrade' then screen=value end

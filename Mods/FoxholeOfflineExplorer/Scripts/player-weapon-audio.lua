@@ -3,8 +3,8 @@ local hotkeys=dofile(directory..'hotkeys.lua')
 local api=_G.FoxholePlayerWeaponAudio or {}
 _G.FoxholePlayerWeaponAudio=api
 local game=dofile(directory..'game-thread-context.lua')().call
-local clock=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','clock_ms'))
-local key=assert(package.loadlib(directory..'foxhole-vehicle-v19-r4.dll','explorer_key_down'))
+local clock=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','clock_ms'))
+local key=assert(package.loadlib(directory..'foxhole-vehicle-v19-r5.dll','explorer_key_down'))
 local function valid(o) return o and o:IsValid() end
 local function spawn(cue,world)
  if not valid(cue) or not valid(world) then return end
@@ -51,7 +51,7 @@ end
 function api.watch(world,pc,pawn,component)
  local old=api.watcher
  if old and old.component==component and old.world==world then return end
- local ammo=assert(package.loadlib(directory..'foxhole-vehicle-v48-r4.dll','explorer_hand_ammo'))
+ local ammo=assert(package.loadlib(directory..'foxhole-vehicle-v48-r5.dll','explorer_hand_ammo'))
  local entry={component=component,world=world,last=ammo(world:GetAddress(),pc:GetAddress(),component:GetAddress()),untilTime=0,created=clock(),armed=false,readAt=0}
  api.watcher=entry
  LoopAsync(16,function()

@@ -12,7 +12,7 @@ local function rebuild(world,actor,code)
  local components=actor:K2_GetComponentsByClass(class)
  if #components==0 then return end
  assert(#components==1,'Ambiguous pipe spline')
- local native=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','rebuild_connector'))
+ local native=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','rebuild_connector'))
  local rebuilt=native(actor:GetAddress(),components[1]:get():GetAddress())
  assert(rebuilt==1 or code=='FacilityPipeUnderground','Could not rebuild the overhead pipe end meshes')
 end

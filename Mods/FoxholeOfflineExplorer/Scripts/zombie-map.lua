@@ -3,8 +3,8 @@ local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local api=_G.FoxholeZombieMap or {markers={}}
 _G.FoxholeZombieMap=api
 local game=dofile(directory..'game-thread-context.lua')().call
-local project=assert(package.loadlib(directory..'foxhole-vehicle-v46-r4.dll','zombie_map_project'))
-local mapOpen=assert(package.loadlib(directory..'foxhole-vehicle-v24-r4.dll','explorer_map_open'))
+local project=assert(package.loadlib(directory..'foxhole-vehicle-v46-r5.dll','zombie_map_project'))
+local mapOpen=assert(package.loadlib(directory..'foxhole-vehicle-v24-r5.dll','explorer_map_open'))
 local function valid(o) return o and o:IsValid() end
 local function make(class,outer)
  local o=StaticConstructObject(StaticFindObject('/Script/UMG.'..class),outer,0,0,0,nil,false,false,nil)

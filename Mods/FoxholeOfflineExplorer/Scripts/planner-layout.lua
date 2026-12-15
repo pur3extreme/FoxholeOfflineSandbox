@@ -47,7 +47,7 @@ end
 function api.applyMods(actor,mods)
  if not mods or #mods==0 then return end
  initEnums();local slots=actor.ModificationSlots
- local apply=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','apply_modification'))
+ local apply=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','apply_modification'))
  for _,mod in ipairs(mods) do
   assert(enums[mod.kind] and enums[mod.kind]~=0,'Unknown layout modification: '..tostring(mod.kind))
   local chosen

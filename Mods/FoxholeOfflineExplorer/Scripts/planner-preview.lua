@@ -6,12 +6,12 @@ local layout=dofile(directory..'planner-layout.lua')
 local game=dofile(directory..'game-thread-context.lua')().call
 local validation=dofile(directory..'planner-validation.lua')
 local powerLines=dofile(directory..'power-lines.lua')
-local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r4.dll','explorer_key_down'))
-local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
-local ground=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
-local wheelInput=assert(package.loadlib(directory..'foxhole-layout-input-v4-r4.dll','layout_input'))
-local wheelDelta=assert(package.loadlib(directory..'foxhole-layout-input-v4-r4.dll','layout_wheel'))
-local clock=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','clock_ms'))
+local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r5.dll','explorer_key_down'))
+local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r5.dll','cursor_ray'))
+local ground=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','ground_height'))
+local wheelInput=assert(package.loadlib(directory..'foxhole-layout-input-v4-r5.dll','layout_input'))
+local wheelDelta=assert(package.loadlib(directory..'foxhole-layout-input-v4-r5.dll','layout_wheel'))
+local clock=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','clock_ms'))
 local function valid(o) return o and o:IsValid() end
 local function key(k) return down(k)==1 end
 local cube='/Engine/BasicShapes/Cube.Cube'

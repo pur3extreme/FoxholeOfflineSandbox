@@ -109,9 +109,9 @@ end
 
 function api.install(log)
  api.log=log
- api.screen=api.screen or assert(package.loadlib(directory..'foxhole-inventory-v1-r4.dll','inventory_screen'))
- api.keyDown=api.keyDown or assert(package.loadlib(directory..'foxhole-vehicle-v54-r4.dll','explorer_key_down'))
- api.ray=api.ray or assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
+ api.screen=api.screen or assert(package.loadlib(directory..'foxhole-inventory-v1-r5.dll','inventory_screen'))
+ api.keyDown=api.keyDown or assert(package.loadlib(directory..'foxhole-vehicle-v54-r5.dll','explorer_key_down'))
+ api.ray=api.ray or assert(package.loadlib(directory..'foxhole-placement-v10-r5.dll','cursor_ray'))
  if api.installed then return api end
  api.installed=true
  LoopAsync(100,function()

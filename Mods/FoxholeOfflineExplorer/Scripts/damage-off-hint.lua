@@ -28,8 +28,8 @@ function api.show(pc)
 end
 function api.start(log)
  if api.running then return api.status end
- api.install=api.install or assert(package.loadlib(directory..'foxhole-damage-blocked-v1-r4.dll','damage_blocked_install'))
- api.count=api.count or assert(package.loadlib(directory..'foxhole-damage-blocked-v1-r4.dll','damage_blocked_count'))
+ api.install=api.install or assert(package.loadlib(directory..'foxhole-damage-blocked-v1-r5.dll','damage_blocked_install'))
+ api.count=api.count or assert(package.loadlib(directory..'foxhole-damage-blocked-v1-r5.dll','damage_blocked_count'))
  api.status=api.install(1)
  if api.status~=1 then
   if log then log('Damage-off hint unavailable for vehicles: '..tostring(api.status))end

@@ -14,11 +14,11 @@ extern "C" __declspec(dllexport) int toggle_ship_engine(void* L) {
  const unsigned char reverseWrite[]={0x0f,0xb6,0x8b,0x84,0x0e,0,0,0x0f,0xbb,0xf9};
  auto result=[&](int state){lua.push(lua.data,state);return 1;};
  if(!explorerBuildSupported(base)
-    ||memcmp((void*)(base+0xdb7860),toggleEntry,sizeof(toggleEntry))
-    ||memcmp((void*)(base+0xdb789d),reverseWrite,sizeof(reverseWrite))
+    ||memcmp((void*)(base+0xdb7d00),toggleEntry,sizeof(toggleEntry))
+    ||memcmp((void*)(base+0xdb7d3d),reverseWrite,sizeof(reverseWrite))
     ||side<0||side>1||!world||!pc||!ship||*(void**)(world+0x38)
     ||pc[0xf0]!=3||ship[0xf0]!=3)return result(-1);
- auto getWorld=(void*(*)(void*))(base+0x2300740);
+ auto getWorld=(void*(*)(void*))(base+0x2300bb0);
  if(getWorld(pc)!=world||getWorld(ship)!=world||lua.at(ship,L"PropellerPositions")!=0x1358)return result(-1);
 
  auto seats=*(unsigned char***)(ship+0xe68);
@@ -33,7 +33,7 @@ extern "C" __declspec(dllexport) int toggle_ship_engine(void* L) {
  const int left=first<second?0:1;
  const int index=side==0?left:1-left;
  const unsigned char before=movement[0xe84];
- ((void(*)(void*,unsigned char))(base+0xdb7860))(ship,(unsigned char)index);
+ ((void(*)(void*,unsigned char))(base+0xdb7d00))(ship,(unsigned char)index);
  const unsigned char after=movement[0xe84];
  if((before^after)!=(1<<index))return result(-3);
  return result((after>>index)&1);

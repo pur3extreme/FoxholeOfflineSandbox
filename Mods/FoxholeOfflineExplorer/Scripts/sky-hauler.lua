@@ -12,7 +12,7 @@ function api.fund(world,pc,site,blueprint,log)
  assert(context(pc) and context(pc):GetAddress()==world:GetAddress(),'Sky Hauler funding requires standalone authority')
  assert(valid(site) and site:IsA('/Script/War.RailVehicleBuildSite') and site.VehicleCodeName:ToString()=='LargeCrane','Not a Sky Hauler rail build site')
  local expected=blueprint and 1 or 250
- local fund=assert(package.loadlib(d..'foxhole-sky-hauler-v1-r4.dll','fund_rail_site'))
+ local fund=assert(package.loadlib(d..'foxhole-sky-hauler-v1-r5.dll','fund_rail_site'))
  local status,address,remaining,paid=fund(world:GetAddress(),pc:GetAddress(),site:GetAddress(),FName('LargeCrane'):GetComparisonIndex(),FName('FacilityMaterials2'):GetComparisonIndex(),expected)
  assert(status==1 or status==2,'Native Sky Hauler funding failed: '..tostring(status))
  if status==1 then

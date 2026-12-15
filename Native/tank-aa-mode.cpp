@@ -3,14 +3,14 @@
 // ProjectileGunnerMountComponent keeps FAntiAircraftMode at +0x918:
 //   +0x00 float transition start time, +0x04 bIsEnabled, +0x05 State
 //   (0 normal, 1 transitioning, 2 anti-aircraft), +0x28/+0x2c transition pitches.
-// The game's client input (rva 0xab9c10) starts the character's 3 s activity 0x46
+// The game's client input (rva 0xaba0b0) starts the character's 3 s activity 0x46
 // and sends ServerTransitionAntiAircraftMode; the server then moves State through
 // 1 to 2 (or back to 0) and replication runs OnRep_AntiAircraftMode (struct rva
-// 0xd36bd0), which records the start time and pitches that the mount tick
-// (struct rva 0xd3e3e0) animates. In the sandbox the input never reaches the mount
+// 0xd37070), which records the start time and pitches that the mount tick
+// (struct rva 0xd3e880) animates. In the sandbox the input never reaches the mount
 // and no server sets State, so the explorer does those two steps itself:
 //   tank_aa_begin(mount)          -> starts the 3 s activity (server implementation
-//                                    rva 0xabf600), sets State 1 and runs the OnRep
+//                                    rva 0xabfaa0), sets State 1 and runs the OnRep
 //   tank_aa_finish(mount, target) -> sets State 0 or 2 and runs the OnRep
 // Only BPBattleTank-style ProjectileGunnerMountComponents are accepted (vtable slot
 // 0x4b8 must be the known implementation); prologue bytes are checked first.
@@ -28,11 +28,11 @@ static const size_t kModeOffset=0x918,kModeSize=0x40;
 static int check(ILua&b,void*&mount,unsigned char*&base){
  if(explorerBuildId()==ExplorerBuildUnknown)return -1;
  base=(unsigned char*)GetModuleHandleW(nullptr);
- if(memcmp(base+0xabf600,kTransition,sizeof kTransition)!=0||memcmp(base+0xd36bd0,kOnRep,sizeof kOnRep)!=0)return -2;
+ if(memcmp(base+0xabfaa0,kTransition,sizeof kTransition)!=0||memcmp(base+0xd37070,kOnRep,sizeof kOnRep)!=0)return -2;
  mount=(void*)b.integer(b.data,1);
  if(!mount)return -3;
  void**vt=*(void***)mount;
- if((unsigned char*)vt[0x4b8/8]!=base+0xabf600)return -4;
+ if((unsigned char*)vt[0x4b8/8]!=base+0xabfaa0)return -4;
  uint8_t*mode=(uint8_t*)mount+kModeOffset;
  if(!mode[4])return -5;
  return 1;
@@ -40,7 +40,7 @@ static int check(ILua&b,void*&mount,unsigned char*&base){
 static void setState(unsigned char*base,uint8_t*mode,uint8_t state){
  uint8_t previous[kModeSize];memcpy(previous,mode,kModeSize);
  mode[5]=state;
- ((OnRepMode)(base+0xd36bd0))(mode,previous);
+ ((OnRepMode)(base+0xd37070))(mode,previous);
 }
 // tank_aa_state(mount) -> status, enabled, state
 extern "C" __declspec(dllexport)int tank_aa_state(void*L){
@@ -59,7 +59,7 @@ extern "C" __declspec(dllexport)int tank_aa_begin(void*L){
  uint8_t previous=mode[5];
  if(previous==1){b.push(b.data,-6);return 1;}
  uint8_t change[4]={0,0,0,0};
- ((Transition)(base+0xabf600))(mount,change);
+ ((Transition)(base+0xabfaa0))(mount,change);
  setState(base,mode,1);
  b.push(b.data,1);b.push(b.data,previous);return 2;
 }
@@ -93,8 +93,8 @@ extern "C" __declspec(dllexport)int tank_aa_elevation(void*L){
 // tank_aa_burst(effect, x, y, z) -> status
 // Mid-air detonation visuals for the AA rocket's BPAARocketExplosion
 // (ShrapnelExplosionEffect). vehicle-native's weapon_explosion_fx accepts only the
-// base WarExplosionEffect vtable630 (rva 0xde01d0); the shrapnel override (rva
-// 0xb1f6a0) calls it first and then adds its shrapnel effects. Airbursts have no
+// base WarExplosionEffect vtable630 (rva 0xde0670); the shrapnel override (rva
+// 0xb1fb40) calls it first and then adds its shrapnel effects. Airbursts have no
 // surface, so the hit result is a plain upward hit at the point.
 // status: 1 ok, -1 unsupported build, -2 unexpected bytes, -3 no effect,
 // -4 not a known explosion effect, -5 UE4SS exports missing, -6 MulticastDetonate missing
@@ -112,13 +112,13 @@ extern "C" __declspec(dllexport)int tank_aa_burst(void*L){
  if(!number||!find||!process){b.push(b.data,-5);return 1;}
  if(explorerBuildId()==ExplorerBuildUnknown){b.push(b.data,-1);return 1;}
  unsigned char*base=(unsigned char*)GetModuleHandleW(nullptr);
- if(memcmp(base+0xde01d0,kExplosion,sizeof kExplosion)!=0||memcmp(base+0xb1f6a0,kShrapnel,sizeof kShrapnel)!=0){b.push(b.data,-2);return 1;}
+ if(memcmp(base+0xde0670,kExplosion,sizeof kExplosion)!=0||memcmp(base+0xb1fb40,kShrapnel,sizeof kShrapnel)!=0){b.push(b.data,-2);return 1;}
  auto effect=(unsigned char*)b.integer(b.data,1);
  float point[3]={(float)number(b.data,1),(float)number(b.data,1),(float)number(b.data,1)};
  if(!effect){b.push(b.data,-3);return 1;}
  void**vt=*(void***)effect;
  void*fx=vt[0x630/8];
- if(fx!=base+0xde01d0&&fx!=base+0xb1f6a0){b.push(b.data,-4);return 1;}
+ if(fx!=base+0xde0670&&fx!=base+0xb1fb40){b.push(b.data,-4);return 1;}
  void*detonate=find(effect,L"MulticastDetonate");
  if(!detonate){b.push(b.data,-6);return 1;}
  // FHitResult at +0x29c, laid out as vehicle-native's weapon_explosion_fx fills it.

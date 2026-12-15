@@ -27,7 +27,7 @@ local function codeFor(m)
  return m.AmmoName
 end
 local function native(e,m,mode,code)
- if not api.nativeMagazineV58 then api.nativeMagazineV58=assert(package.loadlib(directory..'foxhole-vehicle-v58-r4.dll','vehicle_weapon')) end
+ if not api.nativeMagazineV58 then api.nativeMagazineV58=assert(package.loadlib(directory..'foxhole-vehicle-v58-r5.dll','vehicle_weapon')) end
  local status,before,after,capacity,fire,reload,range=api.nativeMagazineV58(e.world:GetAddress(),e.pc:GetAddress(),
   e.vehicle:GetAddress(),e.character:GetAddress(),m:GetAddress(),mode,code:GetComparisonIndex())
  assert(status==1,'Native mounted weapon rejected: '..tostring(status))
@@ -44,7 +44,7 @@ local function stopFlame(state)
  end
 end
 local function flame(e,m,point,hit,t,duration)
- if not api.flameFx then api.flameFx=assert(package.loadlib(directory..'foxhole-vehicle-v67-r4.dll','vehicle_flame_fx')) end
+ if not api.flameFx then api.flameFx=assert(package.loadlib(directory..'foxhole-vehicle-v67-r5.dll','vehicle_flame_fx')) end
  local state=api.flameStream
  if state and not same(state.mount,m) then
   api.flameStream=nil;stopFlame(state);state=nil
@@ -132,7 +132,7 @@ local function effects()
  return api.effects
 end
 local function impact(e,code,point,radial)
- if not api.impact then api.impact=assert(package.loadlib(directory..'foxhole-vehicle-v10-r4.dll','weapon_impact')) end
+ if not api.impact then api.impact=assert(package.loadlib(directory..'foxhole-vehicle-v10-r5.dll','weapon_impact')) end
  local table=api.ammoTable or StaticFindObject('/Game/Blueprints/Data/BPAmmoDynamicData.BPAmmoDynamicData')
  if not valid(table) then table=FindFirstOf('BPAmmoDynamicData') end
  if not valid(table) then
@@ -149,7 +149,7 @@ end
 local function fireShipArtillery(e,m,code,point,normal)
  local pickup=m.CachedAmmoPickupCDO
  if not valid(pickup) or not pickup:IsA('/Script/War.ExplosiveAmmoPickup') or not valid(pickup.ExplosionClass) then return false end
- if not api.shipMuzzle then api.shipMuzzle=assert(package.loadlib(directory..'foxhole-vehicle-v66-r4.dll','weapon_muzzle_fx')) end
+ if not api.shipMuzzle then api.shipMuzzle=assert(package.loadlib(directory..'foxhole-vehicle-v66-r5.dll','weapon_muzzle_fx')) end
  local flash,sound=m.MuzzleFlashPS,pickup.ShotSoundCue
  local status=api.shipMuzzle(e.world:GetAddress(),e.pc:GetAddress(),e.vehicle:GetAddress(),e.character:GetAddress(),m:GetAddress(),
   valid(flash) and flash:GetAddress() or 0,valid(sound) and sound:GetAddress() or 0,0)
@@ -198,15 +198,15 @@ function api.fire()
  local count,_,_,duration,_,range=native(e,m,0,code)
  local t=now(e);local id=m:GetAddress()
  if count<=0 or t<(api.nextShot[id] or 0) then return fail(4) end
- if not api.cursor then api.cursor=assert(package.loadlib(directory..'foxhole-vehicle-v10-r4.dll','weapon_cursor')) end
+ if not api.cursor then api.cursor=assert(package.loadlib(directory..'foxhole-vehicle-v10-r5.dll','weapon_cursor')) end
  local hit,x,y,z,nx,ny,nz=api.cursor(e.pc:GetAddress(),e.vehicle:GetAddress(),e.world:GetAddress())
  local start=e.vehicle:K2_GetActorLocation()
  if hit~=1 then
   -- Match the placement cursor's terrain fallback when the visibility query misses.
-  local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
+  local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r5.dll','cursor_ray'))
   local ok,rx,ry,rz,dx,dy,dz=ray(e.pc:GetAddress())
   if ok~=1 or math.abs(dz)<0.0001 then return fail(5) end
-  local ground=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
+  local ground=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','ground_height'))
   local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')
   local height=start.Z
   for i=1,4 do
@@ -220,7 +220,7 @@ function api.fire()
  if aaState then
   -- The AA aim point is where the cursor ray crosses the burst altitude above the
   -- tank, so the burst sits under the cursor on screen rather than above its ground point.
-  if not api.cursorRay then api.cursorRay=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray')) end
+  if not api.cursorRay then api.cursorRay=assert(package.loadlib(directory..'foxhole-placement-v10-r5.dll','cursor_ray')) end
   local plane=start.Z+aaElevation
   local okRay,rx,ry,rz,ddx,ddy,ddz=api.cursorRay(e.pc:GetAddress())
   local t=okRay==1 and ddz<-0.0001 and (plane-rz)/ddz
@@ -243,7 +243,7 @@ function api.fire()
  end
  if rocket then
   if not api.rocketMuzzle then
-   api.rocketMuzzle=assert(package.loadlib(directory..'foxhole-vehicle-v58-r4.dll','vehicle_rocket_muzzle'))
+   api.rocketMuzzle=assert(package.loadlib(directory..'foxhole-vehicle-v58-r5.dll','vehicle_rocket_muzzle'))
   end
   local function muzzle(particle,sound)
    return api.rocketMuzzle(e.world:GetAddress(),e.pc:GetAddress(),e.vehicle:GetAddress(),
@@ -293,8 +293,8 @@ function api.fire()
 end
 local function startShipTraverse(e,m)
  if api.shipTraverseActive or not m.bCanRotate then return end
- if not api.shipTraverse then api.shipTraverse=assert(package.loadlib(directory..'foxhole-vehicle-v66-r4.dll','vehicle_ship_traverse')) end
- if not api.shipRay then api.shipRay=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray')) end
+ if not api.shipTraverse then api.shipTraverse=assert(package.loadlib(directory..'foxhole-vehicle-v66-r5.dll','vehicle_ship_traverse')) end
+ if not api.shipRay then api.shipRay=assert(package.loadlib(directory..'foxhole-placement-v10-r5.dll','cursor_ray')) end
  api.shipTraverseActive=true
  local dataStruct=StaticFindObject('/Script/War.MountDynamicData'):GetAddress()
  local last=now(e)
@@ -323,11 +323,11 @@ function api.prepareAim()
  local e,m=context();if not e then return false end
  local prepare=api.nativePrepareAim
  if shipArtillery(e,m) then
-  if not api.shipPrepareAim then api.shipPrepareAim=assert(package.loadlib(directory..'foxhole-vehicle-v66-r4.dll','vehicle_prepare_gunner_aim')) end
+  if not api.shipPrepareAim then api.shipPrepareAim=assert(package.loadlib(directory..'foxhole-vehicle-v66-r5.dll','vehicle_prepare_gunner_aim')) end
   prepare=api.shipPrepareAim
   startShipTraverse(e,m)
  elseif not prepare then
-  prepare=assert(package.loadlib(directory..'foxhole-vehicle-v56-r4.dll','vehicle_prepare_gunner_aim'))
+  prepare=assert(package.loadlib(directory..'foxhole-vehicle-v56-r5.dll','vehicle_prepare_gunner_aim'))
   api.nativePrepareAim=prepare
  end
  local status=prepare(e.world:GetAddress(),e.pc:GetAddress(),e.vehicle:GetAddress(),
@@ -342,7 +342,7 @@ api.fireContext=context
 local AA_TRANSITION_MS=3000
 local function aaNative()
  if not api.aaNative or not api.aaNative.elevation then
-  local dll=directory..'foxhole-tank-aa-mode-v4-r4.dll'
+  local dll=directory..'foxhole-tank-aa-mode-v4-r5.dll'
   api.aaNative={begin=assert(package.loadlib(dll,'tank_aa_begin')),finish=assert(package.loadlib(dll,'tank_aa_finish')),
    elevation=assert(package.loadlib(dll,'tank_aa_elevation'))}
  end
@@ -410,7 +410,7 @@ function api.install()
  -- WM_RBUTTONDOWN itself; Lua only tells it which gunner mount is current.
  api.armTick=function()
   if not api.armAim then
-   api.armAim=assert(package.loadlib(directory..'foxhole-gunner-aim-input-v1-r4.dll','gunner_aim_arm'))
+   api.armAim=assert(package.loadlib(directory..'foxhole-gunner-aim-input-v1-r5.dll','gunner_aim_arm'))
   end
   local e,m=context()
   local mount,character=0,0

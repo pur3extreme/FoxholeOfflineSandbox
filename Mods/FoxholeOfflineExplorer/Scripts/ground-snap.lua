@@ -28,7 +28,7 @@ for k,v in pairs(defaults) do if api.config[k]==nil then api.config[k]=v end end
 
 local ground
 local function groundAt(world,x,y)
- if not ground then ground=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height')) end
+ if not ground then ground=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','ground_height')) end
  local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')
  local hit,height=ground(system:GetAddress(),world:GetAddress(),x,y)
  if hit==1 then return height end
@@ -114,7 +114,9 @@ end
 
 local function sample()
  if not api.enabled then api.state=nil;return end
- local engine=FindFirstOf('GameEngine')
+ -- FindFirstOf scans every object (~20 ms); this runs several times a second.
+ local engine=api.engine
+ if not valid(engine) then engine=FindFirstOf('GameEngine');api.engine=engine end
  local world=valid(engine) and valid(engine.GameViewport) and engine.GameViewport.World
  if not valid(world) then api.state=nil;return end
  local statics=StaticFindObject('/Script/Engine.Default__GameplayStatics')

@@ -5,18 +5,18 @@ local state = _G.FoxholeNativeCameraState or {mode='native', started=false}
 _G.FoxholeNativeCameraState=state
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local hotkeys=dofile(directory..'hotkeys.lua')
-local cameraInput=assert(package.loadlib(directory..'foxhole-vehicle-v54-r4.dll','explorer_camera_input'))
-local freeScroll=assert(package.loadlib(directory..'foxhole-layout-input-v4-r4.dll','free_camera_scroll'))
-local freeWheel=assert(package.loadlib(directory..'foxhole-layout-input-v4-r4.dll','free_camera_wheel'))
-local vehicleScroll=assert(package.loadlib(directory..'foxhole-layout-input-v4-r4.dll','vehicle_zoom_scroll'))
-local vehicleWheel=assert(package.loadlib(directory..'foxhole-layout-input-v4-r4.dll','vehicle_zoom_wheel'))
-local cursorRay=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
-local cameraBasis=assert(package.loadlib(directory..'foxhole-vehicle-v29-r4.dll','explorer_camera_basis'))
+local cameraInput=assert(package.loadlib(directory..'foxhole-vehicle-v54-r5.dll','explorer_camera_input'))
+local freeScroll=assert(package.loadlib(directory..'foxhole-layout-input-v4-r5.dll','free_camera_scroll'))
+local freeWheel=assert(package.loadlib(directory..'foxhole-layout-input-v4-r5.dll','free_camera_wheel'))
+local vehicleScroll=assert(package.loadlib(directory..'foxhole-layout-input-v4-r5.dll','vehicle_zoom_scroll'))
+local vehicleWheel=assert(package.loadlib(directory..'foxhole-layout-input-v4-r5.dll','vehicle_zoom_wheel'))
+local cursorRay=assert(package.loadlib(directory..'foxhole-placement-v10-r5.dll','cursor_ray'))
+local cameraBasis=assert(package.loadlib(directory..'foxhole-vehicle-v29-r5.dll','explorer_camera_basis'))
 local stance=dofile(directory..'free-camera-stance.lua')
 local loadout=dofile(directory..'player-loadout.lua')
 local playerCamera=dofile(directory..'player-camera.lua')
 local function valid(o) return o ~= nil and o:IsValid() end
-local keyDown=assert(package.loadlib(directory..'foxhole-vehicle-v54-r4.dll','explorer_key_down'))
+local keyDown=assert(package.loadlib(directory..'foxhole-vehicle-v54-r5.dll','explorer_key_down'))
 local codes={W=0x57,S=0x53,A=0x41,D=0x44,Q=0x51,E=0x45,Z=0x5a,X=0x58,LeftShift=0xa0}
 local cameraActions={W='FreeCameraForward',S='FreeCameraBack',A='FreeCameraLeft',D='FreeCameraRight',Q='FreeCameraRotateLeft',E='FreeCameraRotateRight',Z='FreeCameraUp',X='FreeCameraDown',LeftShift='FreeCameraFast'}
 local function down(name) return hotkeys.down(cameraActions[name]) end

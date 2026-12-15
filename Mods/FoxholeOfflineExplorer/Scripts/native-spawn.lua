@@ -9,7 +9,7 @@ return function(world,pc,code,location,rotation,pitch,snap,connector,manual,blue
     if (_G.FoxholeBuildingSaves or {}).busy then log('Placement paused during save/load'); return end
     if not bridge then
         dofile(directory .. 'placement-version.lua')(directory .. '../../../War-Win64-Shipping.exe')
-        local err; bridge,err=package.loadlib(directory .. 'foxhole-placement-v10-r4.dll','validate'); assert(bridge,err)
+        local err; bridge,err=package.loadlib(directory .. 'foxhole-placement-v10-r5.dll','validate'); assert(bridge,err)
     end
     local result,status,x,y,z,rp,ry,rr,existing=bridge(pc:GetAddress(),code:GetComparisonIndex(),
         location:GetStructAddress(),rotation,pitch,snap:GetStructAddress(),connector:GetStructAddress(),manual:GetStructAddress())

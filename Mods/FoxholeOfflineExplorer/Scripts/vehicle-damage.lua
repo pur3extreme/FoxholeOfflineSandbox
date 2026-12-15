@@ -26,7 +26,7 @@ end
 -- The native tracker still posts "excessive friendly fire" in chat; the DLL skips
 -- that one broadcast call while real damage is on and puts it back afterwards.
 local function friendlyFireMessage(suppress)
- if not api.message then api.message=assert(package.loadlib(directory..'foxhole-friendly-fire-message-v1-r4.dll','suppress_friendly_fire_message'))end
+ if not api.message then api.message=assert(package.loadlib(directory..'foxhole-friendly-fire-message-v1-r5.dll','suppress_friendly_fire_message'))end
  local status=api.message(suppress and 1 or 0)
  assert(status==1,'Friendly fire message patch unavailable: '..tostring(status))
 end

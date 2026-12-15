@@ -1,16 +1,16 @@
 @echo off
-rem Native modules for Foxhole Steam build 27293478 (see explorer-build.h).
-rem Every DLL gets an "-r4" name so binaries built for an earlier game build are
-rem never loaded by the current scripts. Version names map 1:1 to "<name>-r4.dll";
+rem Native modules for Foxhole Steam build 27386789 (see explorer-build.h).
+rem Every DLL gets an "-r5" name so binaries built for an earlier game build are
+rem never loaded by the current scripts. Version names map 1:1 to "<name>-r5.dll";
 rem the vehicle module keeps one copy per old version name, as before, because
 rem input-config treats the v19/v22 copies (physical keys) differently.
 setlocal
 where cl >nul 2>&1 || call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" >nul
 where cl >nul 2>&1 || (echo Run from the x64 Native Tools Command Prompt for Visual Studio 2022.& exit /b 1)
 pushd "%~dp0"
-if not exist build-r4 mkdir build-r4
+if not exist build-r5 mkdir build-r5
 set "OUT=..\Mods\FoxholeOfflineExplorer\Scripts"
-set "CLFLAGS=/std:c++17 /nologo /LD /EHsc /O2 /W1 /Fobuild-r4\"
+set "CLFLAGS=/std:c++17 /nologo /LD /EHsc /O2 /W1 /Fobuild-r5\"
 call :one aircraft-control.cpp aircraft-control-v10 user32.lib || goto fail
 call :one aircraft-camera-input.cpp aircraft-camera-input-v2 || goto fail
 call :one aircraft-mouse.cpp aircraft-mouse-v1 || goto fail
@@ -50,17 +50,17 @@ call :one stockpile-tooltip.cpp stockpile-tooltip-v3 user32.lib || goto fail
 call :one track-validation.cpp track-validation-v1 || goto fail
 call :one vehicle-rail.cpp vehicle-rail-v4 user32.lib || goto fail
 call :one explorer-world.cpp world-v28 || goto fail
-copy /y "%OUT%\foxhole-world-v28-r4.dll" "%OUT%\foxhole-world-v20-r4.dll" >nul || goto fail
-cl %CLFLAGS% /utf-8 vehicle-browser.cpp /link user32.lib gdi32.lib comctl32.lib /IMPLIB:build-r4\vehicle-browser.lib /OUT:%OUT%\foxhole-vehicle-browser-v6-r4.dll || goto fail
+copy /y "%OUT%\foxhole-world-v28-r5.dll" "%OUT%\foxhole-world-v20-r5.dll" >nul || goto fail
+cl %CLFLAGS% /utf-8 vehicle-browser.cpp /link user32.lib gdi32.lib comctl32.lib /IMPLIB:build-r5\vehicle-browser.lib /OUT:%OUT%\foxhole-vehicle-browser-v6-r5.dll || goto fail
 call :one vehicle-native.cpp vehicle-v68 user32.lib || goto fail
-for %%v in (3 10 16 19 20 21 22 24 25 26 27 29 40 41 42 43 44 46 47 48 52 53 54 56 58 62 63 66 67) do copy /y "%OUT%\foxhole-vehicle-v68-r4.dll" "%OUT%\foxhole-vehicle-v%%v-r4.dll" >nul || goto fail
+for %%v in (3 10 16 19 20 21 22 24 25 26 27 29 40 41 42 43 44 46 47 48 52 53 54 56 58 62 63 66 67) do copy /y "%OUT%\foxhole-vehicle-v68-r5.dll" "%OUT%\foxhole-vehicle-v%%v-r5.dll" >nul || goto fail
 popd
-echo Native r4 build complete.
+echo Native r5 build complete.
 exit /b 0
 :one
-cl %CLFLAGS% %1 /link %~3 /IMPLIB:build-r4\%~n1.lib /OUT:%OUT%\foxhole-%2-r4.dll
+cl %CLFLAGS% %1 /link %~3 /IMPLIB:build-r5\%~n1.lib /OUT:%OUT%\foxhole-%2-r5.dll
 exit /b %errorlevel%
 :fail
 popd
-echo Native r4 build FAILED.
+echo Native r5 build FAILED.
 exit /b 1

@@ -5,7 +5,7 @@ local function valid(o) return o and o:IsValid() end
 local loaded={}
 local function native(name)
  if not loaded[name] then
-  local file=name:find('request_') and 'foxhole-inventory-request-v1-r4.dll' or name=='render_refresh' and 'foxhole-inventory-render-v2-r4.dll' or (name:find('hover_') or name=='known_item') and 'foxhole-stockpile-tooltip-v3-r4.dll' or name:find('quantity_') and 'foxhole-quantity-dialog-v2-r4.dll' or name:find('slot_') and 'foxhole-stockpile-click-v3-r4.dll' or 'foxhole-inventory-v1-r4.dll'
+  local file=name:find('request_') and 'foxhole-inventory-request-v1-r5.dll' or name=='render_refresh' and 'foxhole-inventory-render-v2-r5.dll' or (name:find('hover_') or name=='known_item') and 'foxhole-stockpile-tooltip-v3-r5.dll' or name:find('quantity_') and 'foxhole-quantity-dialog-v2-r5.dll' or name:find('slot_') and 'foxhole-stockpile-click-v3-r5.dll' or 'foxhole-inventory-v1-r5.dll'
   loaded[name]=assert(package.loadlib(d..file,name))
  end
  return loaded[name]

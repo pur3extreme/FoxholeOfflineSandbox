@@ -3,7 +3,7 @@ local api={}
 local directory=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local function capture(config)
     if config and config.GetStructAddress then
-        local read=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','read_connector'))
+        local read=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','read_connector'))
         local socket,x,y,z,pitch,yaw,roll,custom,flags=read(config:GetStructAddress())
         assert(type(socket)=='number','Native connector data unavailable')
         if socket<0 or socket==255 then return end
@@ -25,7 +25,7 @@ end
 function api.apply(actor,config)
     local target=actor.ConnectorConfiguration
     if target.GetStructAddress then
-        local write=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','write_connector'))
+        local write=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','write_connector'))
         local p,r=config.TargetLocation,config.TargetRotation
         assert(write(target:GetStructAddress(),config.SocketIndex,p.X,p.Y,p.Z,r.Pitch,r.Yaw,r.Roll,config.CustomData,config.Flags)==1,
             'Native connector configuration write failed')
@@ -144,7 +144,7 @@ function api.restoreSpline(world,actor,code)
     local component=components[1]:get()
     local parent=component.AttachParent
     assert(parent and parent:IsValid(),'Saved spline has no attachment parent for '..code)
-    local initialize=assert(package.loadlib(directory..'foxhole-world-v28-r4.dll','initialize_saved_connector'))
+    local initialize=assert(package.loadlib(directory..'foxhole-world-v28-r5.dll','initialize_saved_connector'))
     local reverseEndTangent=actor:IsA('/Script/War.RailwayTrack')
         or api.pipeUsesSocketFacing(code,actor.ConnectorConfiguration.SocketIndex)
     assert(initialize(world:GetAddress(),actor:GetAddress(),component:GetAddress(),parent:GetAddress(),reverseEndTangent and 1 or 0)==1,

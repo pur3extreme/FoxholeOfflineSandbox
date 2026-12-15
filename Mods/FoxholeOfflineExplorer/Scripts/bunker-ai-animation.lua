@@ -4,9 +4,9 @@ local d=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 local function valid(o)return o and o:IsValid()end
 return function(api)
  api.animations=api.animations or {}
- local prepare=assert(package.loadlib(d..'foxhole-bunker-ai-animation-v2-r4.dll','prepare_aim'))
- local register=assert(package.loadlib(d..'foxhole-bunker-ai-animation-v2-r4.dll','register_animation'))
- local unregister=assert(package.loadlib(d..'foxhole-bunker-ai-animation-v2-r4.dll','unregister_animation'))
+ local prepare=assert(package.loadlib(d..'foxhole-bunker-ai-animation-v2-r5.dll','prepare_aim'))
+ local register=assert(package.loadlib(d..'foxhole-bunker-ai-animation-v2-r5.dll','register_animation'))
+ local unregister=assert(package.loadlib(d..'foxhole-bunker-ai-animation-v2-r5.dll','unregister_animation'))
  function api.prepareAim(row,world)
   if row.aimInitialized then return end
   local status=prepare(row.object:GetAddress(),world:GetAddress(),row.actor:GetAddress())

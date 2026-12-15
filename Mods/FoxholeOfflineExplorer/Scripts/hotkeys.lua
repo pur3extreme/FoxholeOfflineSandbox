@@ -113,9 +113,9 @@ function api.adoptBindings()
 end
 function api.initialize(log)
  if api.inputRevision==2 then return end
- api.state=assert(package.loadlib(directory..'foxhole-input-config-v2-r4.dll','input_physical_state'))
- api.set=assert(package.loadlib(directory..'foxhole-input-config-v2-r4.dll','input_config_set'))
- api.patch=assert(package.loadlib(directory..'foxhole-input-config-v2-r4.dll','input_config_patch'))
+ api.state=assert(package.loadlib(directory..'foxhole-input-config-v2-r5.dll','input_physical_state'))
+ api.set=assert(package.loadlib(directory..'foxhole-input-config-v2-r5.dll','input_config_set'))
+ api.patch=assert(package.loadlib(directory..'foxhole-input-config-v2-r5.dll','input_config_patch'))
  api.reload()
  api.inputRevision=2
  if api.initialized then return end

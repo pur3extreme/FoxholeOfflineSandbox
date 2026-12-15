@@ -3,7 +3,7 @@ local d=debug.getinfo(1,'S').source:sub(2):match('^(.*[/\\])')
 return function(api)
  local cycle=dofile(d..'day-night.lua')
  local engine=FindFirstOf('GameEngine')
- local check=assert(package.loadlib(d..'foxhole-bunker-ai-targeting-v1-r4.dll','target_check'))
+ local check=assert(package.loadlib(d..'foxhole-bunker-ai-targeting-v1-r5.dll','target_check'))
  return function(id,target,ignore,retaliating)
   local row=api.turrets[id]
   if not row or not row.actor:IsValid()then return 0 end

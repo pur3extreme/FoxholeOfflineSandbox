@@ -87,7 +87,7 @@ local function context(world,pc,vehicle,mode)
 end
 local function request(world,pc,vehicle,seat,mode)
  local pawn=context(world,pc,vehicle,mode)
- if api.nativeRevision~=63 then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v63-r4.dll','vehicle_seat'));api.nativeRevision=63 end
+ if api.nativeRevision~=63 then api.native=assert(package.loadlib(directory..'foxhole-vehicle-v63-r5.dll','vehicle_seat'));api.nativeRevision=63 end
  local result=api.native(world:GetAddress(),pc:GetAddress(),vehicle:GetAddress(),pawn:GetAddress(),seat,mode)
  assert(type(result)=='number' and result>=0,reasons[result] or ('Native seat operation rejected: '..tostring(result)))
  if mode==1 or mode==2 then api.syncThornfallHatch() end
@@ -96,8 +96,8 @@ end
 -- A seat can leave the character's server aim latched after possession returns.
 -- Run once immediately and again after seat callbacks; never alter occupied-seat aim.
 function api.releaseExitAim(world,pc,pawn)
- local release=assert(package.loadlib(directory..'foxhole-vehicle-v46-r4.dll','explorer_release_aim'))
- local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r4.dll','explorer_key_down'))
+ local release=assert(package.loadlib(directory..'foxhole-vehicle-v46-r5.dll','explorer_release_aim'))
+ local down=assert(package.loadlib(directory..'foxhole-vehicle-v19-r5.dll','explorer_key_down'))
  local token={};api.exitAimRequest=token
  local function reconcile()
   if api.exitAimRequest~=token or not valid(world) or valid(world.NetDriver)
@@ -168,7 +168,7 @@ function api.enter(world,pc,vehicle,log,seat)
  dofile(directory..'vehicle-setup.lua').prepare(world,pc,vehicle,log)
  local pawn=context(world,pc,vehicle,0)
  if cabin.isParatrooper(vehicle) then
-  local guard=assert(package.loadlib(directory..'foxhole-aircraft-control-v10-r4.dll','aircraft_block_paratrooper_doors'))
+  local guard=assert(package.loadlib(directory..'foxhole-aircraft-control-v10-r5.dll','aircraft_block_paratrooper_doors'))
   assert(guard(vehicle:GetAddress())==1,'Could not protect the paratrooper door action')
   dofile(directory..'native-tools.lua')(world,pc,'pilot-uniform',log)
  end
@@ -179,10 +179,21 @@ function api.enter(world,pc,vehicle,log,seat)
  log('Local vehicle entry: '..vehicle:GetFullName()..', seat '..(result+1))
  return api.resume(world,pc,vehicle,pawn,log,true)
 end
+-- Steam build 27386789 leaves a vehicle possessed offline at RemoteRole SimulatedProxy.
+-- The authority vehicle tick then treats it as a remote driver that stopped sending
+-- moves and forces a second position update every frame (double speed). Mark the
+-- vehicle the local player drives as AutonomousProxy, as a network server would.
+function api.markDriven(pc,vehicle)
+ if valid(pc) and valid(vehicle) and valid(pc.Pawn) and pc.Pawn:GetAddress()==vehicle:GetAddress()
+  and vehicle.RemoteRole~=2 then
+  vehicle.RemoteRole=2
+ end
+end
 function api.switchSeat(index)
  if not valid(api.pc) or not valid(api.character) or not same(api.character.CurrentVehicle,api.vehicle) then return end
  assert(not (_G.FoxholeBuildingSaves or {}).busy,'Wait until save/load has finished before switching seats')
  local seat=request(api.world,api.pc,api.vehicle,index,1)
+ api.markDriven(api.pc,api.vehicle)
  dofile(directory..'aircraft-weapons.lua').prepare(api.world,api.pc,api.vehicle)
  api.log('Local vehicle seat: '..(seat+1))
 end
@@ -194,13 +205,14 @@ function api.resume(world,pc,vehicle,pawn,log,restoreCamera)
   and pawn.CurrentVehicle:GetAddress()==vehicle:GetAddress(),'Cannot resume a different/local-unowned seat')
  api.world,api.pc,api.vehicle,api.character,api.log=world,pc,vehicle,pawn,log
  api.syncThornfallHatch()
+ api.markDriven(pc,vehicle)
  dofile(directory..'aircraft-controls.lua').prepare(world,pc,vehicle,log)
  -- The vehicle camera leans toward the cursor like the on-foot camera, but the
  -- game feeds it the cursor only on network clients. Feed it for the vehicle
  -- this player drives (aircraft-controls does the same for planes).
  local cursorOk,cursorErr=pcall(function()
   if not valid(pc.Pawn) or pc.Pawn:GetAddress()~=vehicle:GetAddress() then return end
-  local feed=assert(package.loadlib(directory..'foxhole-aircraft-camera-input-v2-r4.dll','aircraft_camera_input_prepare'))
+  local feed=assert(package.loadlib(directory..'foxhole-aircraft-camera-input-v2-r5.dll','aircraft_camera_input_prepare'))
   local status=feed(world:GetAddress(),pc:GetAddress(),vehicle:GetAddress())
   assert(status==1,'rejected: '..tostring(status))
  end)

@@ -16,12 +16,12 @@ extern "C" __declspec(dllexport)int target_check(void* L){
  if(explorerBuildId()==ExplorerBuildUnknown||!component||!target||!world||*(void**)(world+0x38)||!find||!process||!weak||!number){b.push(b.data,-1);return 1;}
  auto call=[&](void* o,const wchar_t* name,void* p){auto f=find(o,name);if(!f)return false;process(o,f,p);return true;};
  alignas(16)float point[4]{},origin[4]{},root[4]{};
- ((void*(*)(void*,void*))(base+0x9f99d0))(point,target);
- ((void*(*)(void*,void*))(base+0x9af230))(component,origin);
+ ((void*(*)(void*,void*))(base+0x9f9d90))(point,target);
+ ((void*(*)(void*,void*))(base+0x9af5f0))(component,origin);
  call(component,L"K2_GetComponentLocation",root);
  int max=b.at(component,L"MaximumRange"),min=b.at(component,L"MinimumRange");float dist=0;for(int k=0;k<3;++k)dist+=(point[k]-root[k])*(point[k]-root[k]);
  bool range=max>=0&&min>=0&&dist<=powf(*(float*)(component+max),2)&&dist>=powf(*(float*)(component+min),2);
- bool arc=((bool(*)(void*,void*))(base+0x9b6020))(component,point);
+ bool arc=((bool(*)(void*,void*))(base+0x9b63e0))(component,point);
  alignas(16)unsigned char trace[256]{};memcpy(trace,&world,8);memcpy(trace+8,origin,12);memcpy(trace+20,point,12);trace[33]=1;trace[196]=1;
  void* ignored[]={owner};struct Array{void* data;int num,max;}skip{ignored,1,1};memcpy(trace+40,&skip,16);
  bool called=call(system,L"LineTraceSingle",trace);bool blocked=called&&trace[236]&&(trace[60]&1);auto obstacle=blocked?weak(trace+60+104):nullptr;

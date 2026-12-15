@@ -98,7 +98,7 @@ function api.finish(world,pc,rows,entries,log)
   local a,b=math.min(row.order,other),math.max(row.order,other);local key=a..':'..b
   if not linked[key] and not unbound[a] and not unbound[b] then
    linked[key]=true;local actor,partner=assert(byOrder[a],'Linked car missing'),assert(byOrder[b],'Linked car missing')
-   couple=couple or assert(package.loadlib(d..'foxhole-rail-coupling-v2-r4.dll','rail_couple'))
+   couple=couple or assert(package.loadlib(d..'foxhole-rail-coupling-v2-r5.dll','rail_couple'))
    assert(couple(world:GetAddress(),actor:GetAddress(),partner:GetAddress(),0)==0,'Restored train cars could not be coupled')
   end
  end end end

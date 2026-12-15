@@ -7,8 +7,8 @@ local function standalone(world,pc)
         and world.AuthorityGameMode:IsA('/Script/War.SimGameMode') and valid(pc)
         and pc:IsLocalController() and pc:HasAuthority() and pc.Role==3
 end
-local clear=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','clear_base_requirements'))
-local restore=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','restore_base_requirements'))
+local clear=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','clear_base_requirements'))
+local restore=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','restore_base_requirements'))
 function api.restore(log)
     for address,object in pairs(api.saved) do
         if valid(object) then assert(restore(address)==1,'Could not restore base upgrade requirements') end

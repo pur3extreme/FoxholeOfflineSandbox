@@ -37,8 +37,8 @@ function api.apply(world,pc,log)
  local cls=StaticFindObject(path)
  if not valid(cls) then cls=LoadAsset(path) end
  assert(valid(cls) and cls:GetCDO():IsA('/Script/War.AircraftRunway'),'Completed runway class unavailable')
- local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','spawn_deferred'))
- local finish=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','finish_connector'))
+ local defer=assert(package.loadlib(directory..'foxhole-placement-v10-r5.dll','spawn_deferred'))
+ local finish=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','finish_connector'))
  local count=0
  for _,ruin in ipairs(ruins) do
   local p,r,scale=ruin:K2_GetActorLocation(),ruin:K2_GetActorRotation(),ruin:GetActorScale3D()

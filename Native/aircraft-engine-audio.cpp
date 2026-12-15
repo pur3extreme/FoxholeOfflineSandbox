@@ -3,7 +3,7 @@
 
 namespace {
 bool enableEngineAudio(uintptr_t base) {
-    auto site = reinterpret_cast<unsigned char*>(base + 0xd17322);
+    auto site = reinterpret_cast<unsigned char*>(base + 0xd177c2);
     static bool installed = false;
     if (installed) return true;
 
@@ -26,7 +26,7 @@ bool enableEngineAudio(uintptr_t base) {
         0xff, 0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     };
     memcpy(code + 9, expected + 9, 8); // the build's own sound asset check
-    const uintptr_t resume = base + 0xd17333, skip = base + 0xd17ae2;
+    const uintptr_t resume = base + 0xd177d3, skip = base + 0xd17f82;
     memcpy(code + 23, &resume, sizeof(resume));
     memcpy(code + 37, &skip, sizeof(skip));
     if (memcmp(site, expected, sizeof(expectedCurrent))) {
@@ -70,16 +70,16 @@ extern "C" __declspec(dllexport) int aircraft_engine_audio(void* L) {
     const bool localWorld = explorerBuildSupported(base) && world && !*reinterpret_cast<void**>(world + 0x38);
     if (!localWorld || !pc || !aircraft || pc[0xf0] != 3 || aircraft[0xf0] != 3 ||
         *reinterpret_cast<void**>(pc + 0x248) != aircraft || *reinterpret_cast<void**>(aircraft + 0x258) != pc ||
-        reinterpret_cast<void*(*)(void*)>(base + 0x2300740)(aircraft) != world || !enableEngineAudio(base)) {
+        reinterpret_cast<void*(*)(void*)>(base + 0x2300bb0)(aircraft) != world || !enableEngineAudio(base)) {
         lua.push(lua.data, 0);
         return 1;
     }
     if (initialize) {
         // Possession in standalone skips the normal engine state refresh.
-        reinterpret_cast<void(*)(void*)>(base + 0xdba830)(aircraft);
+        reinterpret_cast<void(*)(void*)>(base + 0xdbacd0)(aircraft);
     }
     // The standalone actor tick does not dispatch the client audio callback.
-    reinterpret_cast<void(*)(void*)>(base + 0xd172d0)(aircraft);
+    reinterpret_cast<void(*)(void*)>(base + 0xd17770)(aircraft);
     lua.push(lua.data, 1);
     return 1;
 }

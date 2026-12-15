@@ -111,7 +111,7 @@ function api.update(row,w,pc)
   api.material:SetScalarParameterValue(FName('Fade Distance'),2)
   api.material:SetScalarParameterValue(FName('Opacity'),0.35)
  end
- api.draw=api.draw or assert(package.loadlib(d..'foxhole-ai-ranges-v11-r4.dll','coverage_mesh'))
+ api.draw=api.draw or assert(package.loadlib(d..'foxhole-ai-ranges-v11-r5.dll','coverage_mesh'))
  if not row.section then
   row.section=table.remove(api.freeSections or {})
   if not row.section then api.nextSection=(api.nextSection or 0)+1;row.section=api.nextSection end

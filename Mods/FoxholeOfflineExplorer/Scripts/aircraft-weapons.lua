@@ -16,20 +16,20 @@ end
 
 local function native(world,pc,aircraft,mode)
  if not api.native then
-  api.native=assert(package.loadlib(directory..'foxhole-aircraft-weapons-v3-r4.dll','aircraft_weapon'))
+  api.native=assert(package.loadlib(directory..'foxhole-aircraft-weapons-v3-r5.dll','aircraft_weapon'))
  end
  return api.native(world:GetAddress(),pc:GetAddress(),aircraft:GetAddress(),mode)
 end
 
 -- Ground point under the mouse cursor (the same lookup the vehicle gunners use).
 local function cursorPoint(entry,from)
- api.cursor=api.cursor or assert(package.loadlib(directory..'foxhole-vehicle-v10-r4.dll','weapon_cursor'))
+ api.cursor=api.cursor or assert(package.loadlib(directory..'foxhole-vehicle-v10-r5.dll','weapon_cursor'))
  local hit,x,y,z=api.cursor(entry.pc:GetAddress(),entry.vehicle:GetAddress(),entry.world:GetAddress())
  if hit==1 then return {X=x,Y=y,Z=z} end
- local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r4.dll','cursor_ray'))
+ local ray=assert(package.loadlib(directory..'foxhole-placement-v10-r5.dll','cursor_ray'))
  local ok,rx,ry,rz,dx,dy,dz=ray(entry.pc:GetAddress())
  if ok~=1 or math.abs(dz)<0.0001 then return nil end
- local ground=assert(package.loadlib(directory..'foxhole-world-v20-r4.dll','ground_height'))
+ local ground=assert(package.loadlib(directory..'foxhole-world-v20-r5.dll','ground_height'))
  local system=StaticFindObject('/Script/Engine.Default__KismetSystemLibrary')
  local height=from.Z-5000
  for _=1,4 do
